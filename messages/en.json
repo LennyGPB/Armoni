@@ -1,0 +1,2242 @@
+{
+  "app": {
+    "name": "FLUID",
+    "tagline": "Your second brain, tidying up for you.",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "modules": "Modules",
+    "brain": "My brain",
+    "progress": "Progress",
+    "capture": "Talk to FLUID",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome",
+      "subtitle": "Sign in to get back to your brain.",
+      "google": "Continue with Google",
+      "or": "or",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "emailSubmit": "Email me a sign-in link",
+      "emailHint": "No password: we'll send you a magic link.",
+      "errors": {
+        "default": "Sign-in failed. Please try again in a moment.",
+        "InvalidEmail": "This email address isn't valid.",
+        "OAuthAccountNotLinked": "This email is already linked to another sign-in method.",
+        "Verification": "This link has expired or was already used. Request a new one.",
+        "AccessDenied": "Access denied.",
+        "Configuration": "Sign-in is misconfigured on the server."
+      }
+    },
+    "verify": {
+      "title": "Check your inbox",
+      "body": "We just sent you a sign-in link. Open it on this device to get in.",
+      "hint": "Nothing there? Check your spam folder, the link is valid for 24 hours.",
+      "back": "Use another address"
+    },
+    "signOut": "Sign out"
+  },
+  "onboarding": {
+    "progress": "Step {current} of {total}",
+    "back": "Back",
+    "continue": "Continue",
+    "finish": "Let's go",
+    "retry": "Try again",
+    "other": "Other",
+    "welcome": {
+      "title": "Hi, I'm FLUID. Shall we get to know each other?",
+      "cta": "Let's start"
+    },
+    "identity": {
+      "title": "Who are you?",
+      "hint": "Pick as many as you like."
+    },
+    "aspirations": {
+      "title": "Who do you want to become?",
+      "hint": "1 to 3 choices. This is what will guide FLUID.",
+      "max": "{max} choices max.",
+      "otherPlaceholder": "E.g. more patient"
+    },
+    "interests": {
+      "title": "Your interests",
+      "hint": "Pick as many as you like.",
+      "otherPlaceholder": "E.g. astronomy"
+    },
+    "rhythm": {
+      "title": "Your rhythm",
+      "chronotype": "You're more of a…",
+      "dailyTime": "Time for yourself each day",
+      "hint": "So my reminders fit your day."
+    },
+    "tone": {
+      "title": "FLUID's tone",
+      "hint": "How should I talk to you?",
+      "exampleLabel": "Sample brief",
+      "popular": "Most popular"
+    },
+    "modules": {
+      "title": "Your modules",
+      "hint": "At least one. You can change this later."
+    },
+    "generating": {
+      "title": "Getting to know you…",
+      "line1": "Reading your answers…",
+      "line2": "Connecting your goals and your days…",
+      "line3": "Finding your starting title…",
+      "line4": "Writing your portrait…"
+    },
+    "reveal": {
+      "title": "Here's how I see you",
+      "startTitle": "Your starting title",
+      "habits": "3 habits to start with",
+      "habitsHint": "Keep the ones that speak to you. You can change them later.",
+      "portrait": "Your portrait"
+    },
+    "errors": {
+      "save": "Couldn't save this step. Try again.",
+      "generate": "I couldn't write your portrait. Try again in a moment.",
+      "invalid": "Incomplete answer: check this step."
+    },
+    "skip": "Skip",
+    "counter": "{current}/{total}",
+    "moduleScreen": "{current} of {total}",
+    "identityDetail": {
+      "title": "Tell me a bit more",
+      "hint": "Your job, your situation, what keeps you busy right now. You can skip this step.",
+      "label": "Tell me more about you",
+      "placeholder": "E.g. front-end dev at a startup, studying for an exam…"
+    },
+    "identitySkip": {
+      "title": "Are you sure?",
+      "body": "Knowing who you are helps me suggest reminders, habits and a portrait that really fit you. One tap is enough, and you can change it anytime.",
+      "choose": "I'll pick",
+      "skip": "Skip anyway"
+    },
+    "moduleLabel": "Module"
+  },
+  "home": {
+    "greeting": "Hello {name}",
+    "greetingAnonymous": "Hello",
+    "placeholder": "Your morning brief will show up here."
+  },
+  "modules": {
+    "title": "Your modules",
+    "description": "Reading, Food, Travel, Sport, Routines, Budget: turn on the ones you need.",
+    "count": "{active} of {total} active",
+    "active": "Active",
+    "discover": "Discover",
+    "discoverHint": "Turn a module on in one tap. You can adjust its answers in your profile.",
+    "enable": "Turn on {name}",
+    "enabled": "{name} turned on",
+    "settings": "Settings",
+    "soonBadge": "Soon",
+    "allActive": "All modules are active.",
+    "error": "Couldn't turn on this module. Try again."
+  },
+  "brain": {
+    "title": "My brain",
+    "description": "Everything you gave FLUID, organized and easy to find.",
+    "history": "Dump history",
+    "askTitle": "Ask your brain",
+    "askHint": "I answer from what you saved in FLUID, and show you where it comes from.",
+    "placeholder": "Ask a question…",
+    "inputLabel": "Your question",
+    "send": "Send",
+    "stop": "Stop",
+    "newChat": "New conversation",
+    "conversations": "Conversations",
+    "noConversations": "Your conversations will show up here.",
+    "messages": "{count, plural, =1 {# message} other {# messages}}",
+    "back": "Back to My brain",
+    "rename": "Rename",
+    "renameLabel": "Conversation name",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this conversation?",
+    "deleteConfirmYes": "Yes, delete",
+    "options": "Conversation options",
+    "you": "You",
+    "fluid": "FLUID",
+    "sources": "Sources",
+    "thinking": "Looking through your data…",
+    "actionReady": "Ready to review",
+    "actionOpen": "Review and confirm",
+    "actionHint": "Nothing changes until you confirm.",
+    "quotaLeft": "{count, plural, =0 {No questions left today} =1 {# question left today} other {# questions left today}}",
+    "footnote": "Answers come from your data. No medical, financial or legal advice.",
+    "status": {
+      "search": "Searching your notes…",
+      "expenses": "Adding up your spending…",
+      "budget_status": "Checking your envelopes…",
+      "activity": "Counting your activities…",
+      "habits": "Checking your habits…",
+      "day_plan": "Checking your schedule…",
+      "reading": "Checking your reading…",
+      "trips": "Checking your trips…",
+      "progress": "Checking your progress…",
+      "patterns": "Looking for trends…",
+      "correlate": "Comparing your days…",
+      "propose_actions": "Preparing the action…"
+    },
+    "errors": {
+      "quota": "You've asked all your questions for today. See you tomorrow!",
+      "network": "Connection lost. Try again in a moment.",
+      "overloaded": "I'm a bit busy. Try again in a moment.",
+      "generic": "I couldn't answer. Try again.",
+      "notFound": "This conversation no longer exists."
+    },
+    "retry": "Try again",
+    "kinds": {
+      "dump": "Dump",
+      "note": "Note",
+      "quote": "Quote",
+      "thought": "Thought",
+      "task": "Task",
+      "expense": "Expense",
+      "meal": "Meal",
+      "workout": "Workout",
+      "habit": "Habit",
+      "trip": "Trip",
+      "tripMoment": "Trip moment",
+      "booking": "Booking",
+      "brief": "Brief",
+      "checkin": "Evening check-in",
+      "book": "Book",
+      "reading": "Reading"
+    },
+    "suggestions": {
+      "title": "To get started",
+      "budgetWeek": "How much is left in my budget this week?",
+      "spentRestaurants": "How much did I spend on restaurants this month?",
+      "workoutsMonth": "How many workouts did I do this month?",
+      "tonight": "What am I eating tonight?",
+      "thirtyMinutes": "I have 30 minutes, what should I do?",
+      "recentNotes": "What did I note this week?",
+      "whatToRead": "What could I read next?",
+      "whenRead": "When do I read the most?",
+      "habitStreak": "How am I doing with “{habit}”?",
+      "nextBook": "What do I read after “{book}”?",
+      "tripPrep": "What's left to prepare for {trip}?"
+    }
+  },
+  "progress": {
+    "title": "Progress",
+    "description": "Your XP, levels and streaks.",
+    "level": "Level {level}",
+    "levelShort": "Lv. {level}",
+    "xpLeft": "{xp} XP to level {level}",
+    "xpTotal": "{xp} XP in total",
+    "maxLevel": "Max level reached",
+    "gaugeLabel": "Progress to level {level}",
+    "streak": {
+      "title": "Your streak",
+      "days": "{count, plural, =0 {No streak yet} one {# day in a row} other {# days in a row}}",
+      "best": "Best: {count, plural, one {# day} other {# days}}",
+      "jokers": "{count, plural, =0 {No joker left this month} one {# joker this month} other {# jokers this month}}",
+      "jokerLabel": "Joker",
+      "multiplier": "XP x{value}",
+      "nextMultiplier": "x{value} in {count, plural, one {# day} other {# days}}",
+      "todayDone": "Today already counts.",
+      "todayPending": "One action today keeps it going.",
+      "explain": "An active day = at least one useful action. A missed day uses a joker (2 a month): the streak goes on."
+    },
+    "quests": {
+      "title": "This week's quests",
+      "empty": "Your quests arrive on Monday.",
+      "done": "Done",
+      "failed": "Not this time",
+      "reward": "+{xp} XP",
+      "progress": "{value} of {target}",
+      "allDone": "All your quests this week are done.",
+      "metric": {
+        "READING_DAYS": "{target, plural, one {Read on # day} other {Read on # different days}}",
+        "WORKOUTS": "{target, plural, one {# workout} other {# workouts}}",
+        "HABIT_CHECKS": "{target, plural, one {# habit checked} other {# habits checked}}",
+        "MEALS_COOKED": "{target, plural, one {# planned meal cooked} other {# planned meals cooked}}",
+        "TASKS_DONE": "{target, plural, one {# task done} other {# tasks done}}",
+        "CHECKINS": "{target, plural, one {# evening check-in} other {# evening check-ins}}",
+        "ACTIVE_DAYS": "{target, plural, one {# active day} other {# active days}}",
+        "NO_SPEND_WEEKEND": "No spending this weekend"
+      },
+      "noSpend": {
+        "food": "No restaurants or cafés this weekend",
+        "leisure": "No paid outings this weekend",
+        "shopping": "No shopping this weekend"
+      },
+      "defaultTitle": {
+        "READING_DAYS": "Reading time",
+        "WORKOUTS": "On the move",
+        "HABIT_CHECKS": "True to your habits",
+        "MEALS_COOKED": "Home cooking",
+        "TASKS_DONE": "One thing at a time",
+        "CHECKINS": "Evening reflection",
+        "ACTIVE_DAYS": "Show up every day",
+        "NO_SPEND_WEEKEND": "A mindful weekend"
+      },
+      "howItCounts": {
+        "READING_DAYS": "Each day with at least one logged reading session counts once.",
+        "WORKOUTS": "Every logged workout counts, planned or free.",
+        "HABIT_CHECKS": "Every habit you check counts, across all habits.",
+        "MEALS_COOKED": "Every planned meal marked \"cooked\" counts.",
+        "TASKS_DONE": "Every task checked as done counts.",
+        "CHECKINS": "Every completed evening check-in counts.",
+        "ACTIVE_DAYS": "A day counts from the first useful action.",
+        "NO_SPEND_WEEKEND": "Done if no expense is logged on Saturday and Sunday in this category."
+      },
+      "detail": {
+        "week": "Week of {from} to {to}",
+        "counted": "What already counts",
+        "nothingYet": "Nothing yet: your first action will fill the gauge.",
+        "rewardLabel": "Reward",
+        "realistic": "Target set from what you usually do."
+      }
+    },
+    "badges": {
+      "title": "Badges",
+      "count": "{count} of {total}",
+      "earnedOn": "Earned on {date}",
+      "locked": "Locked",
+      "progress": "{value} of {target}",
+      "items": {
+        "firstBook": {
+          "name": "First book",
+          "desc": "Finish a first book."
+        },
+        "tenBooks": {
+          "name": "Living library",
+          "desc": "Finish 10 books."
+        },
+        "readingThirty": {
+          "name": "Steady reader",
+          "desc": "Log 30 reading sessions."
+        },
+        "firstWorkout": {
+          "name": "First step",
+          "desc": "Do a first workout."
+        },
+        "tenWorkouts": {
+          "name": "In rhythm",
+          "desc": "Do 10 workouts."
+        },
+        "fiftyWorkouts": {
+          "name": "Endurance",
+          "desc": "Do 50 workouts."
+        },
+        "meditation30": {
+          "name": "Calm mind",
+          "desc": "Meditate on 30 days."
+        },
+        "hundredHabits": {
+          "name": "Centurion",
+          "desc": "Check 100 habits."
+        },
+        "tenMeals": {
+          "name": "Chef's hat",
+          "desc": "Cook 10 planned meals."
+        },
+        "firstSavingsGoal": {
+          "name": "Goal reached",
+          "desc": "Reach a first savings goal."
+        },
+        "envelopeMonth": {
+          "name": "On budget",
+          "desc": "Keep your weekly envelope 4 times."
+        },
+        "firstTrip": {
+          "name": "First trip",
+          "desc": "Go on a trip planned with FLUID."
+        },
+        "thirtyCheckins": {
+          "name": "Evening ritual",
+          "desc": "Do 30 evening check-ins."
+        },
+        "fiftyTasks": {
+          "name": "Effective",
+          "desc": "Complete 50 tasks."
+        },
+        "streak7": {
+          "name": "One week",
+          "desc": "Be active 7 days in a row."
+        },
+        "streak30": {
+          "name": "One month",
+          "desc": "Be active 30 days in a row."
+        },
+        "streak100": {
+          "name": "A hundred days",
+          "desc": "Be active 100 days in a row."
+        },
+        "firstQuest": {
+          "name": "First quest",
+          "desc": "Complete a weekly quest."
+        },
+        "tenQuests": {
+          "name": "Adventurer",
+          "desc": "Complete 10 quests."
+        },
+        "level10": {
+          "name": "Level 10",
+          "desc": "Reach level 10."
+        },
+        "level25": {
+          "name": "Level 25",
+          "desc": "Reach level 25."
+        }
+      }
+    },
+    "titles": {
+      "title": "Your titles",
+      "current": "Current title",
+      "next": "Next title",
+      "atLevel": "Level {level}",
+      "fallback": {
+        "1": "Awakened",
+        "3": "Curious",
+        "5": "Apprentice",
+        "8": "Steady",
+        "12": "Consistent",
+        "16": "Assertive",
+        "20": "Seasoned",
+        "25": "Grounded",
+        "30": "Inspiring",
+        "40": "Accomplished",
+        "50": "Wise",
+        "65": "Luminous",
+        "80": "Radiant",
+        "99": "Master of self"
+      }
+    },
+    "rewards": {
+      "title": "Themes",
+      "hint": "Unlocked with levels: the accent and the FLUID entity change hue.",
+      "unlockAt": "Level {level}",
+      "selected": "Selected",
+      "entity": "Your entity gains nuance and motion as you level up.",
+      "accent": {
+        "green": "Sage",
+        "ocean": "Ocean",
+        "lavender": "Lavender",
+        "sand": "Sand",
+        "rose": "Dusty rose",
+        "moss": "Moss"
+      }
+    },
+    "history": {
+      "title": "Recent XP",
+      "empty": "Your first useful action will show up here.",
+      "backfill": "history",
+      "revoked": "cancelled",
+      "bonus": "aligned",
+      "sources": {
+        "BRIEF_READ": "Morning brief read",
+        "CHECKIN": "Evening check-in",
+        "HABIT": "Habit",
+        "MEAL_COOKED": "Meal cooked",
+        "TASK_DONE": "Task done",
+        "READING": "Reading session",
+        "WORKOUT": "Workout",
+        "BOOK_FINISHED": "Book finished",
+        "ENVELOPE_WEEK": "Weekly envelope kept",
+        "SAVINGS_GOAL": "Savings goal reached",
+        "TRIP": "Trip",
+        "QUEST": "Quest completed",
+        "REVIEW": "Weekly review"
+      }
+    },
+    "rules": {
+      "title": "How XP works",
+      "perDay": "{count, plural, one {up to # time a day} other {up to # times a day}}",
+      "streakBonus": "Streak: x1.5 after 7 days, x2 after 30 days.",
+      "alignedBonus": "Actions tied to one of your aspirations earn a little more.",
+      "never": "You never lose XP or levels. Only a cancelled action takes back the XP it gave."
+    },
+    "feedback": {
+      "gain": "+{xp} XP",
+      "levelUp": "Level {level}",
+      "newTitle": "New title",
+      "close": "Close"
+    },
+    "home": {
+      "questOfWeek": "Quest of the week",
+      "open": "See your progress"
+    },
+    "back": "Back to progress"
+  },
+  "placeholder": {
+    "soon": "Coming soon"
+  },
+  "settings": {
+    "title": "Settings",
+    "account": "Account",
+    "signedInAs": "Signed in with {email}",
+    "appearance": "Appearance",
+    "theme": {
+      "label": "Theme",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "language": {
+      "label": "Language",
+      "fr": "Français",
+      "en": "English"
+    }
+  },
+  "common": {
+    "loading": "Loading…",
+    "percent": "{value, number, ::percent}"
+  },
+  "dev": {
+    "title": "Design system",
+    "description": "Every component, in light and dark. This page only exists in development.",
+    "light": "Light",
+    "dark": "Dark",
+    "sections": {
+      "colors": "Colors",
+      "typography": "Typography",
+      "buttons": "Buttons",
+      "cards": "Cards",
+      "chips": "Chips",
+      "inputs": "Inputs",
+      "progress": "Liquid gauges",
+      "entity": "FLUID entity",
+      "nav": "Mobile navigation",
+      "formatting": "Locale-aware formatting"
+    },
+    "samples": {
+      "display": "Your brain, in fluid",
+      "body": "You talk, FLUID sorts and follows up. You confirm with one tap.",
+      "primary": "Confirm",
+      "secondary": "Later",
+      "ghost": "Cancel",
+      "cardTitle": "Morning brief",
+      "cardBody": "3 things to do, 1 reminder, 0 stress.",
+      "inputLabel": "Your first name",
+      "inputPlaceholder": "Alex",
+      "inputHint": "Only visible to you.",
+      "inputErrorLabel": "Email",
+      "inputError": "This email address isn't valid.",
+      "progressLabel": "Today's goal",
+      "listening": "Listening",
+      "date": "Date",
+      "currency": "Currency",
+      "percent": "Percent",
+      "compact": "Compact"
+    },
+    "modules": {
+      "read": "Reading",
+      "food": "Food",
+      "trip": "Travel",
+      "sport": "Sport",
+      "routine": "Routines",
+      "budget": "Budget"
+    }
+  },
+  "dump": {
+    "title": "Tell me everything",
+    "inputLabel": "Your message",
+    "placeholder": "Spent $12 on coffee, remind me to call mom on Saturday, and I read 20 pages of Dune…",
+    "counter": "{count} / {max}",
+    "submit": "Sort it",
+    "close": "Close",
+    "analyzing": "Sorting…",
+    "reviewTitle": "Here's what I understood",
+    "reviewHint": "Fix anything that's off, then confirm.",
+    "confirmAll": "Confirm all",
+    "cancel": "Cancel",
+    "editText": "Edit text",
+    "deleteAction": "Delete: {summary}",
+    "editAction": "Edit: {summary}",
+    "empty": "I couldn't find anything to sort in this message. Tell me what you did, spent or need to do.",
+    "allDeleted": "No actions left to confirm.",
+    "dropped": "{count, plural, one {# item couldn't be understood.} other {# items couldn't be understood.}}",
+    "toast": "{count, plural, =0 {Nothing was sorted} one {# item sorted} other {# items sorted}}",
+    "general": "General",
+    "fieldInvalid": "Invalid value",
+    "errors": {
+      "empty": "Write something first.",
+      "too_long": "Your message is longer than {max} characters.",
+      "quota": "You've reached the limit of 30 dumps per hour. Try again a bit later.",
+      "unauthorized": "Your session has expired. Please sign in again.",
+      "not_found": "This dump no longer exists or was already handled.",
+      "invalid_actions": "Some actions are incomplete: check the highlighted fields.",
+      "timeout": "FLUID took too long to answer. Your text is kept, try again.",
+      "rate_limited": "Too many requests at once. Your text is kept, try again in a moment.",
+      "overloaded": "The AI service is overloaded. Your text is kept, try again in a moment.",
+      "refused": "FLUID couldn't process this message. Rephrase it and try again.",
+      "invalid_response": "FLUID's answer was incomplete. Your text is kept, try again.",
+      "config": "AI isn't configured on the server (API key).",
+      "unknown": "Something went wrong. Your text is kept, try again."
+    },
+    "tools": {
+      "createTask": "Task",
+      "createNote": "Note",
+      "logExpense": "Expense",
+      "addShoppingItem": "Shopping",
+      "logReading": "Reading",
+      "logWorkout": "Workout",
+      "logMeal": "Meal",
+      "checkHabit": "Habit",
+      "saveTripIdea": "Trip idea",
+      "suggestProfileUpdate": "Profile",
+      "saveBookNote": "Reading note",
+      "addBookToList": "Library",
+      "createHabit": "New habit",
+      "updateSportProfile": "Sport profile",
+      "addSavings": "Savings",
+      "updateFoodProfile": "Food profile",
+      "addBooking": "Booking",
+      "addTripMoment": "Highlight"
+    },
+    "moduleNames": {
+      "READING": "Reading",
+      "FOOD": "Food",
+      "TRAVEL": "Travel",
+      "SPORT": "Sport",
+      "ROUTINES": "Routines",
+      "BUDGET": "Budget"
+    },
+    "fields": {
+      "title": "Title",
+      "date": "Date",
+      "time": "Time",
+      "priority": "Priority",
+      "content": "Content",
+      "tags": "Tags (comma-separated)",
+      "amount": "Amount",
+      "currency": "Currency",
+      "category": "Category",
+      "label": "Label",
+      "name": "Item",
+      "quantity": "Quantity",
+      "book": "Book",
+      "author": "Author",
+      "pages": "Pages read",
+      "percent": "Progress (%)",
+      "note": "Remark",
+      "activity": "Activity",
+      "durationMin": "Duration (min)",
+      "details": "Details",
+      "description": "Description",
+      "meal": "Meal",
+      "habit": "Habit",
+      "destination": "Destination",
+      "period": "When",
+      "notes": "Notes",
+      "none": "Not specified",
+      "event": "What happened",
+      "page": "Page",
+      "kind": "Type",
+      "status": "Status",
+      "habitName": "Habit name",
+      "frequency": "Frequency",
+      "timesPerWeek": "Times a week",
+      "moment": "Time of day",
+      "minutes": "Duration (min)",
+      "distanceKm": "Distance (km)",
+      "sets": "Sets",
+      "reps": "Reps",
+      "weightKg": "Load (kg)",
+      "exercise": "Exercise",
+      "goal": "Goal",
+      "equipment": "Equipment",
+      "sessionsPerWeek": "Sessions a week",
+      "savingsGoal": "Goal",
+      "diet": "Diet",
+      "avoid": "To avoid",
+      "dislike": "Dislikes",
+      "reference": "Reference",
+      "text": "Moment"
+    },
+    "priorities": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "categories": {
+      "groceries": "Groceries",
+      "food": "Restaurants & cafés",
+      "leisure": "Outings",
+      "transport": "Transport",
+      "housing": "Housing",
+      "subscriptions": "Subscriptions",
+      "shopping": "Shopping",
+      "health": "Health",
+      "travel": "Travel",
+      "gifts": "Gifts",
+      "other": "Other"
+    },
+    "meals": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Snack"
+    },
+    "summary": {
+      "createTask": "To do: {title}",
+      "createNote": "Note: {content}",
+      "logExpense": "{amount} spent · {label}",
+      "addShoppingItem": "To buy: {name}",
+      "addShoppingItemQuantity": "To buy: {name} ({quantity})",
+      "logReading": "Reading: {book}",
+      "logReadingPages": "{pages, plural, one {# page read} other {# pages read}} · {book}",
+      "logReadingPercent": "{book} at {percent}%",
+      "logWorkout": "Workout: {activity}",
+      "logWorkoutDuration": "Workout: {activity} · {duration} min",
+      "logMeal": "Meal: {description}",
+      "checkHabit": "Habit done: {habit}",
+      "saveTripIdea": "Trip idea: {destination}",
+      "saveTripIdeaPeriod": "Trip idea: {destination} ({period})",
+      "whenDate": "{date}",
+      "whenDateTime": "{date} at {time}",
+      "suggestIdentity": "Profile · who you are: {value}",
+      "suggestAspiration": "Profile · new aspiration: {value}",
+      "suggestInterest": "Profile · new interest: {value}",
+      "suggestRhythm": "Profile · rhythm: {value, select, early {early riser} late {night owl} lt30 {under 30 min a day} 30to60 {30 to 60 min a day} gt60 {over 1 h a day} other {{value}}}",
+      "logReadingAtPage": "{book} · page {page}",
+      "logReadingStarted": "Started: {book}",
+      "logReadingFinished": "Finished: {book}",
+      "logReadingAbandoned": "Abandoned: {book}",
+      "saveBookNoteQuote": "Quote · {book}: “{content}”",
+      "saveBookNoteThought": "Note · {book}: {content}",
+      "addBookToList": "{status, select, READING {Add {book} to your library (reading)?} READ {Add {book} to your books read?} other {Add {book} to your reading list?}}",
+      "checkHabitNew": "New habit, done: {habit}",
+      "checkHabitChoose": "Which habit? “{habit}”",
+      "createHabitDaily": "{name}, every day",
+      "createHabitWeekly": "{name}, {count, plural, one {# time} other {# times}} a week",
+      "createHabitWeekdays": "{name}, on {days}",
+      "logWorkoutDistance": "{activity}: {distance} km{duration, plural, =0 {} other { in # min}}",
+      "logWorkoutSets": "{sets} × {reps} {exercise}",
+      "logWorkoutPlanned": "Program session done: {activity}",
+      "updateSportGoal": "New sport goal: {value, select, fitness {getting fit} muscle {building muscle} weightLoss {losing weight} endurance {endurance} flexibility {flexibility} other {{value}}}",
+      "updateSportEquipment": "You now train {value, select, gym {at the gym} dumbbells {with dumbbells} none {without equipment} other {{value}}}",
+      "updateSportSessions": "{count} sessions a week",
+      "logRefund": "Refund: {amount} ({label})",
+      "addSavings": "{amount} put aside for {goal}",
+      "updateFoodDiet": "New diet: {value, select, omnivore {omnivore} vegetarian {vegetarian} vegan {vegan} halal {halal} kosher {kosher} noPork {no pork} other {{value}}}",
+      "updateFoodAvoid": "To avoid from now on: {value}",
+      "updateFoodDislike": "You don't like: {value}",
+      "addBooking": "Booking: {title}",
+      "addBookingDate": "Booking: {title}, {date}",
+      "addTripMoment": "Highlight: {text}"
+    },
+    "suggestionTitle": "Shall I update your profile?",
+    "suggestionHint": "Keep this card to accept, delete it to dismiss.",
+    "profileFields": {
+      "identity": "Who you are",
+      "aspirations": "Aspiration",
+      "interests": "Interest",
+      "chronotype": "Rhythm",
+      "dailyTime": "Time for yourself"
+    },
+    "suggestionValue": "New value",
+    "readingEvents": {
+      "pages_read": "Pages read",
+      "at_page": "Page reached",
+      "percent": "Percentage reached",
+      "session": "Reading session",
+      "started": "Started",
+      "finished": "Finished",
+      "abandoned": "Abandoned"
+    },
+    "noteKinds": {
+      "QUOTE": "Quote",
+      "THOUGHT": "Thought"
+    },
+    "listStatuses": {
+      "TO_READ": "To read",
+      "READING": "Reading",
+      "READ": "Read"
+    },
+    "notInLibrary": "Not in your library yet",
+    "inLibrary": "In your library",
+    "habitFrequencies": {
+      "DAILY": "Every day",
+      "WEEKLY": "X times a week",
+      "WEEKDAYS": "Specific days"
+    },
+    "habitMoments": {
+      "MORNING": "Morning",
+      "AFTERNOON": "Afternoon",
+      "EVENING": "Evening"
+    },
+    "habitChoose": "Which one?",
+    "habitCreateOption": "New habit: “{name}”",
+    "habitWillBeCreated": "This habit doesn't exist yet: it will be created (every day).",
+    "sportGoals": {
+      "fitness": "Getting fit",
+      "muscle": "Building muscle",
+      "weightLoss": "Losing weight",
+      "endurance": "Endurance",
+      "flexibility": "Flexibility"
+    },
+    "sportEquipment": {
+      "none": "None",
+      "dumbbells": "Dumbbells",
+      "gym": "Gym"
+    },
+    "expenseKinds": {
+      "EXPENSE": "Expense",
+      "REFUND": "Refund"
+    },
+    "foodDiets": {
+      "omnivore": "Omnivore",
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "halal": "Halal",
+      "kosher": "Kosher",
+      "noPork": "No pork"
+    },
+    "bookingKinds": {
+      "FLIGHT": "Flight",
+      "LODGING": "Lodging",
+      "ACTIVITY": "Activity",
+      "TRANSPORT": "Transport",
+      "OTHER": "Other"
+    }
+  },
+  "dumps": {
+    "title": "History",
+    "description": "Everything you told FLUID, and what got sorted.",
+    "empty": "No dumps yet. Tap the center button to start.",
+    "status": {
+      "PENDING": "Pending",
+      "CONFIRMED": "Sorted",
+      "CANCELLED": "Cancelled",
+      "FAILED": "Failed"
+    },
+    "items": "{count, plural, =0 {No items created} one {# item created} other {# items created}}",
+    "proposed": "{count, plural, =0 {No actions proposed} one {# action proposed} other {# actions proposed}}"
+  },
+  "devAi": {
+    "title": "AI: cost and latency",
+    "description": "Development page. Every dump in the database, all users.",
+    "count": "Dumps",
+    "totalCost": "Total cost",
+    "avgCost": "Average cost per dump",
+    "avgLatency": "Average latency",
+    "tokens": "Input / output tokens",
+    "recent": "Latest dumps",
+    "input": "Input",
+    "output": "Raw output",
+    "actions": "Normalized actions",
+    "empty": "No dumps recorded.",
+    "ms": "{value} ms",
+    "avgProfileCost": "Average portrait cost",
+    "cached": "{count} cached"
+  },
+  "registry": {
+    "READING": {
+      "name": "Reading",
+      "description": "Track your books, pages and reading wishes.",
+      "questions": {
+        "favoriteBooks": {
+          "label": "2 or 3 books you loved",
+          "short": "favorite books",
+          "hint": "It helps me recommend what to read next.",
+          "placeholder": "Type a title…"
+        },
+        "format": {
+          "label": "You mostly read…",
+          "short": "format",
+          "options": {
+            "paper": "Paper",
+            "ereader": "E-reader",
+            "audio": "Audio"
+          }
+        },
+        "pace": {
+          "label": "Your reading pace",
+          "short": "pace",
+          "options": {
+            "weekly": "A book a week",
+            "monthly": "A book a month",
+            "less": "Less than that"
+          }
+        }
+      }
+    },
+    "FOOD": {
+      "name": "Food",
+      "description": "Meals, groceries and recipe ideas that fit you.",
+      "questions": {
+        "diet": {
+          "label": "Your diet",
+          "short": "diet",
+          "options": {
+            "omnivore": "Omnivore",
+            "vegetarian": "Vegetarian",
+            "vegan": "Vegan",
+            "halal": "Halal",
+            "kosher": "Kosher",
+            "noPork": "No pork"
+          }
+        },
+        "avoid": {
+          "label": "Any foods to avoid?",
+          "short": "avoids",
+          "placeholder": "E.g. mushrooms, peanuts…"
+        },
+        "goal": {
+          "label": "Your goal",
+          "short": "goal",
+          "options": {
+            "healthy": "Eat healthy",
+            "bulk": "Bulk up",
+            "weightLoss": "Lose weight",
+            "cheapFast": "Quick and cheap",
+            "pleasure": "Enjoy myself"
+          }
+        },
+        "cookingLevel": {
+          "label": "Your cooking level",
+          "short": "cooking level",
+          "options": {
+            "beginner": "Beginner",
+            "intermediate": "Comfortable",
+            "advanced": "Confident"
+          }
+        },
+        "maxTime": {
+          "label": "Max time per meal",
+          "short": "max time",
+          "options": {
+            "lt15": "Under 15 min",
+            "15to30": "15 to 30 min",
+            "30to60": "30 to 60 min",
+            "gt60": "Over 1 h"
+          }
+        }
+      }
+    },
+    "TRAVEL": {
+      "name": "Travel",
+      "description": "Keep your travel wishes and plan the next trips.",
+      "questions": {
+        "style": {
+          "label": "Your travel style",
+          "short": "style",
+          "options": {
+            "adventure": "Adventure",
+            "relax": "Relaxing",
+            "culture": "Culture",
+            "nature": "Nature",
+            "city": "City"
+          }
+        },
+        "budget": {
+          "label": "Your usual budget per trip",
+          "short": "budget",
+          "options": {
+            "lt500": "Under 500",
+            "500to1500": "500 to 1,500",
+            "1500to3000": "1,500 to 3,000",
+            "gt3000": "Over 3,000"
+          }
+        },
+        "frequency": {
+          "label": "You travel…",
+          "short": "frequency",
+          "options": {
+            "rarely": "Rarely",
+            "yearly": "Once a year",
+            "fewPerYear": "A few times a year",
+            "monthly": "Almost every month"
+          }
+        }
+      }
+    },
+    "SPORT": {
+      "name": "Sport",
+      "description": "Your workouts, your progress and plans that fit you.",
+      "questions": {
+        "goal": {
+          "label": "Your goal",
+          "short": "goal",
+          "options": {
+            "fitness": "Stay fit",
+            "muscle": "Build muscle",
+            "weightLoss": "Lose weight",
+            "endurance": "Endurance",
+            "flexibility": "Flexibility"
+          }
+        },
+        "level": {
+          "label": "Your level",
+          "short": "level",
+          "options": {
+            "beginner": "Beginner",
+            "intermediate": "Intermediate",
+            "advanced": "Advanced"
+          }
+        },
+        "equipment": {
+          "label": "Your equipment",
+          "short": "equipment",
+          "options": {
+            "none": "None",
+            "dumbbells": "Dumbbells",
+            "gym": "Gym"
+          }
+        },
+        "sessionsPerWeek": {
+          "label": "Target sessions per week",
+          "short": "sessions per week",
+          "unit": "sessions"
+        }
+      }
+    },
+    "ROUTINES": {
+      "name": "Routines",
+      "description": "Simple habits, checked off every day.",
+      "questions": {}
+    },
+    "BUDGET": {
+      "name": "Budget",
+      "description": "Your spending, what to keep an eye on and your savings.",
+      "questions": {
+        "currency": {
+          "label": "Your currency",
+          "short": "currency",
+          "options": {
+            "EUR": "Euro (€)",
+            "USD": "Dollar ($)",
+            "GBP": "Pound (£)",
+            "CHF": "Swiss franc",
+            "CAD": "Canadian dollar"
+          }
+        },
+        "watch": {
+          "label": "What to keep an eye on",
+          "short": "watching",
+          "options": {
+            "groceries": "Groceries",
+            "outings": "Going out",
+            "subscriptions": "Subscriptions",
+            "transport": "Transport",
+            "shopping": "Shopping",
+            "other": "Other"
+          }
+        },
+        "savingsGoal": {
+          "label": "A savings goal?",
+          "short": "savings goal",
+          "hint": "Optional. I won't ask about your income."
+        }
+      }
+    }
+  },
+  "registryCommon": {
+    "other": "Other",
+    "otherLabel": "Tell me more",
+    "otherPlaceholder": "Type your answer",
+    "booksAdd": "Add",
+    "booksRemove": "Remove {title}",
+    "booksSuggestions": "Suggestions",
+    "goalName": "Goal name",
+    "goalNamePlaceholder": "E.g. Trip to Japan",
+    "goalAmount": "Amount",
+    "goalDeadline": "Deadline",
+    "decrease": "Fewer",
+    "increase": "More",
+    "goalIn3": "In 3 months",
+    "goalIn6": "In 6 months",
+    "goalIn12": "In 1 year",
+    "goalIn24": "In 2 years",
+    "goalDeadlineValue": "Deadline: {date}",
+    "booksSearching": "Searching for books…"
+  },
+  "profile": {
+    "options": {
+      "identity": {
+        "student": "Student",
+        "employee": "Employee",
+        "freelancer": "Freelancer",
+        "entrepreneur": "Entrepreneur",
+        "developer": "Developer",
+        "trader": "Trader",
+        "parent": "Parent",
+        "manager": "Manager",
+        "creative": "Creative",
+        "careerChange": "Changing careers",
+        "jobSeeker": "Job seeker",
+        "athlete": "Athlete",
+        "retired": "Retired",
+        "teacher": "Teacher",
+        "healthcare": "Healthcare worker",
+        "craftsman": "Craftsperson",
+        "civilServant": "Civil servant",
+        "intern": "Intern / apprentice",
+        "creator": "Content creator"
+      },
+      "aspirations": {
+        "disciplined": "More disciplined",
+        "serene": "Calmer",
+        "fit": "Fit",
+        "cultured": "More cultured",
+        "investor": "Better investor",
+        "creative": "More creative",
+        "organized": "More organized",
+        "entrepreneur": "Entrepreneur",
+        "focused": "More focused",
+        "confident": "More confident",
+        "balanced": "More balanced",
+        "financiallyFree": "Financially free",
+        "healthier": "Healthier",
+        "sociable": "More sociable",
+        "leader": "A better leader",
+        "curious": "More curious"
+      },
+      "interests": {
+        "spirituality": "Spirituality",
+        "finance": "Finance",
+        "psychology": "Psychology",
+        "business": "Business",
+        "philosophy": "Philosophy",
+        "health": "Health",
+        "science": "Science",
+        "history": "History",
+        "tech": "Tech",
+        "art": "Art",
+        "fiction": "Fiction",
+        "music": "Music",
+        "sport": "Sport",
+        "travel": "Travel",
+        "cooking": "Cooking",
+        "cinema": "Movies",
+        "nature": "Nature",
+        "gaming": "Gaming",
+        "selfImprovement": "Self-improvement",
+        "languages": "Languages",
+        "design": "Design",
+        "photography": "Photography",
+        "crypto": "Crypto",
+        "astronomy": "Astronomy",
+        "fashion": "Fashion",
+        "parenting": "Parenting"
+      },
+      "chronotype": {
+        "early": "Early riser",
+        "late": "Night owl"
+      },
+      "dailyTime": {
+        "lt30": "Under 30 min",
+        "30to60": "30 to 60 min",
+        "gt60": "Over 1 h"
+      },
+      "tone": {
+        "COACH": {
+          "name": "Coach",
+          "description": "Blunt and motivating",
+          "example": "Up you get. 3 tasks today, hardest one first. No excuses, let's move."
+        },
+        "BUDDY": {
+          "name": "Buddy",
+          "description": "Relaxed and kind",
+          "example": "Hey! Easy day ahead: 3 things on the list, and remember to take a breather."
+        },
+        "SAGE": {
+          "name": "Sage",
+          "description": "Calm and reflective",
+          "example": "A new day begins. Three intentions await you; which one truly matters?"
+        },
+        "ASSISTANT": {
+          "name": "Assistant",
+          "description": "Neutral and efficient",
+          "example": "Today: 3 tasks, 1 meeting at 2 pm. Monthly budget: 62% used."
+        }
+      }
+    }
+  },
+  "profilePage": {
+    "title": "Profile",
+    "portrait": "Your portrait",
+    "noPortrait": "No portrait yet.",
+    "regenerate": "Regenerate my portrait",
+    "regenerateError": "Generation failed. Try again in a moment.",
+    "identity": "Who you are",
+    "aspirations": "Who you want to become",
+    "interests": "Interests",
+    "rhythm": "Rhythm",
+    "tone": "FLUID's tone",
+    "empty": "Not set",
+    "edit": "Edit",
+    "editSection": "Edit: {section}",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saveError": "Couldn't save. Check your answers.",
+    "modules": "Modules",
+    "modulesHint": "Turn on what helps you. Answers of turned-off modules are kept.",
+    "toggleModule": "Turn on {name}",
+    "editAnswers": "Edit answers",
+    "habits": "Your habits",
+    "noHabits": "No habits yet.",
+    "removeHabit": "Remove {name}",
+    "lastModule": "Keep at least one module on.",
+    "suggestions": "Suggestions from FLUID",
+    "suggestionsHint": "Updates suggested from your dumps. Nothing changes without your OK.",
+    "accept": "Accept",
+    "dismiss": "Dismiss",
+    "preferences": "Preferences",
+    "timeZone": "Time zone",
+    "timeZoneDetected": "Detected on this device: {timeZone}",
+    "useDetected": "Use this one",
+    "account": "Account",
+    "signedInAs": "Signed in as {email}",
+    "signOut": "Sign out",
+    "suggestedHabits": "Suggested by FLUID",
+    "addHabit": "Add {name}",
+    "restartOnboarding": "Redo onboarding (test)"
+  },
+  "reading": {
+    "title": "Reading",
+    "current": "Currently reading",
+    "eveningsLeft": "{count, plural, =0 {Almost done} one {About # more evening} other {About # more evenings}}",
+    "progress": "{percent}%",
+    "progressLabel": "Progress on {title}",
+    "noCurrentTitle": "Nothing in progress",
+    "noCurrentBody": "Pick a recommendation below or a book from your list to get started.",
+    "recos": {
+      "title": "For you",
+      "refresh": "New picks",
+      "loading": "Finding books for you…",
+      "failed": "I couldn't find recommendations. Try again in a moment.",
+      "empty": "No recommendations yet.",
+      "add": "Add it",
+      "alreadyRead": "Already read",
+      "dismiss": "Not for me",
+      "categories": {
+        "GOAL": "For your goal",
+        "WORK": "For your work",
+        "PLEASURE": "For fun"
+      },
+      "categoryLegend": "Recommendation category",
+      "refreshing": "Searching…",
+      "all": "All",
+      "short": {
+        "GOAL": "Goal",
+        "WORK": "Work",
+        "PLEASURE": "Pleasure"
+      },
+      "addTitle": "Add {title} to my list",
+      "why": "Why this book",
+      "seeBook": "See the book",
+      "addToList": "Add to my list"
+    },
+    "library": {
+      "title": "Library",
+      "tabs": {
+        "TO_READ": "To read",
+        "READ": "Read",
+        "ABANDONED": "Abandoned"
+      },
+      "empty": {
+        "TO_READ": "Your reading list is empty.",
+        "READ": "No books read yet.",
+        "ABANDONED": "No abandoned books."
+      },
+      "tabsLegend": "Library section",
+      "tabLabel": "{label} · {count}",
+      "total": "{count, plural, =0 {no books} one {# book} other {# books}}"
+    },
+    "statuses": {
+      "TO_READ": "To read",
+      "READING": "Reading",
+      "READ": "Read",
+      "ABANDONED": "Abandoned"
+    },
+    "detail": {
+      "back": "Library",
+      "pages": "{count} pages",
+      "published": "Published in {year}",
+      "status": "Status",
+      "rating": "Your rating",
+      "rateLabel": "{count, plural, one {# star} other {# stars}}",
+      "clearRating": "Clear rating",
+      "progress": "Progress",
+      "pageInput": "Page reached",
+      "save": "Save",
+      "notInLibrary": "This book isn't in your library.",
+      "addToList": "Add to my list",
+      "notes": "Notes and quotes",
+      "noNotes": "No notes yet. You can also dictate them in a dump.",
+      "addNote": "Add",
+      "notePlaceholder": "A quote or an idea…",
+      "notePage": "Page",
+      "deleteNote": "Delete this note",
+      "sessions": "Reading sessions",
+      "noSessions": "No sessions recorded.",
+      "sessionPages": "{count, plural, one {# page} other {# pages}}",
+      "sessionNoPages": "Reading",
+      "showMore": "Read more",
+      "showLess": "Show less",
+      "ofPages": "of {count} pages",
+      "statPages": "pages",
+      "statYear": "published",
+      "about": "About",
+      "pagePlaceholder": "Page",
+      "changeStatus": "Status: {status}. Change",
+      "communityCount": "· {count, plural, one {# reader rating} other {# reader ratings}}"
+    },
+    "card": {
+      "label": "Reading",
+      "reading": "Reading",
+      "recoFor": "Picked for you",
+      "emptyTitle": "Your first book",
+      "emptyDetail": "Add a book or see your picks",
+      "books": "{count, plural, one {# book} other {# books}}"
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again."
+    },
+    "onboardingHighlight": "Your first reading picks",
+    "moduleLabel": "Module",
+    "summary": {
+      "label": "Your reading at a glance",
+      "reading": "reading",
+      "read": "read",
+      "toRead": "to read"
+    },
+    "pageOf": "p. {page} / {total}",
+    "add": {
+      "trigger": "Search for a book to add…",
+      "title": "Add a book",
+      "target": "Add to",
+      "searchLabel": "Title or author",
+      "placeholder": "Title or author…",
+      "results": "Books found",
+      "addTitle": "Add {title}",
+      "added": "{title} added",
+      "searching": "Searching for books…"
+    }
+  },
+  "homeModules": {
+    "brief": "Your morning brief",
+    "briefSoon": "Every morning, FLUID will sum up your day here.",
+    "progress": "Your progress",
+    "progressSoon": "XP, levels and streaks are coming soon.",
+    "title": "Your modules",
+    "manage": "Manage",
+    "soon": "Soon",
+    "soonDetail": "This module is coming soon.",
+    "none": "Turn on modules in your profile to see them here."
+  },
+  "daily": {
+    "brief": {
+      "greeting": "Hi {name}.",
+      "greetingAnonymous": "Hi.",
+      "loading": "Preparing your brief…",
+      "fallback": {
+        "tasks": "{count, plural, =0 {Nothing planned today: the day is yours.} one {One thing on the schedule today.} other {# things on the schedule today.}}",
+        "overdue": "{count, plural, one {One task has been waiting for a few days.} other {# tasks have been waiting for a few days.}}",
+        "reading": "“{book}” is waiting for you, you are at {percent}%.",
+        "calm": "A day at your own pace."
+      },
+      "highlights": "Key points",
+      "program": "Today's schedule",
+      "overdue": "Overdue",
+      "overdueSince": "since {date}",
+      "markDone": "Mark “{title}” as done",
+      "markTodo": "Mark “{title}” as to do",
+      "history": "History",
+      "hello": "Hi {name}, happy {weekday}!",
+      "helloAnonymous": "Hi, happy {weekday}!",
+      "label": "Your brief",
+      "today": "Today",
+      "todayCount": "{done}/{total}",
+      "readyAt": "ready at {time}",
+      "freeDay": "Free day, zero tasks",
+      "freeDayHint": "Nothing scheduled. Tell me what you have planned and I'll sort it.",
+      "habits": "Habits"
+    },
+    "checkin": {
+      "ctaTitle": "Your evening check-in",
+      "ctaBody": "10 seconds to wrap up your day.",
+      "start": "Let's go",
+      "done": "Check-in done. Have a good evening.",
+      "sheetTitle": "Evening check-in",
+      "progress": "Step {current} of {total}",
+      "mood": {
+        "title": "Your day in one word?",
+        "other": "Another word",
+        "otherLabel": "Your day in one word",
+        "otherPlaceholder": "E.g. intense",
+        "options": {
+          "productive": "Productive",
+          "calm": "Calm",
+          "busy": "Busy",
+          "tiring": "Tiring",
+          "great": "Great",
+          "meh": "Meh"
+        }
+      },
+      "energy": {
+        "title": "Your energy?",
+        "low": "Drained",
+        "high": "Full",
+        "value": "Energy {value} out of 5"
+      },
+      "reading": {
+        "title": "Did you read tonight?",
+        "options": {
+          "no": "No",
+          "little": "A bit",
+          "yes": "Yes"
+        },
+        "pages": "How many pages? (optional)",
+        "pagesPlaceholder": "Pages"
+      },
+      "tasks": {
+        "title": "What about these tasks?",
+        "hint": "Anything you leave stays to do.",
+        "done": "Done",
+        "postpone": "Tomorrow",
+        "skip": "Drop",
+        "outcome": "{title}: {outcome}"
+      },
+      "more": {
+        "title": "Anything else?",
+        "hint": "I'll sort it like a dump, you confirm.",
+        "placeholder": "An idea, something not to forget…"
+      },
+      "next": "Next",
+      "skip": "Skip",
+      "finish": "Finish",
+      "error": "I couldn't save it. Try again.",
+      "back": "Back"
+    },
+    "progress": {
+      "title": "Your progress",
+      "soon": "Coming here soon: your streaks, trends and small wins."
+    },
+    "history": {
+      "title": "History",
+      "subtitle": "Your briefs and check-ins, day after day.",
+      "empty": "Your history starts with your first brief.",
+      "checkin": "Check-in",
+      "energy": "Energy {value}/5",
+      "noBrief": "No brief that day.",
+      "noCheckin": "No check-in.",
+      "back": "Home"
+    },
+    "times": {
+      "title": "Daily moments",
+      "hint": "Your brief is ready in the morning, your check-in waits for you in the evening.",
+      "brief": "Morning brief",
+      "checkin": "Evening check-in",
+      "saved": "Saved",
+      "error": "Invalid time"
+    }
+  },
+  "routines": {
+    "card": {
+      "label": "Routines",
+      "emptyTitle": "Your first habit",
+      "emptyDetail": "Create it, or let me suggest some",
+      "restDay": "Rest day",
+      "allDone": "All done",
+      "todo": "{count, plural, one {# habit to do} other {# habits to do}}",
+      "bestDays": "{name}: {count, plural, one {# day} other {# days}} in a row",
+      "bestWeeks": "{name}: {count, plural, one {# week} other {# weeks}} in a row"
+    },
+    "title": "Routines",
+    "today": "Today",
+    "todayLabel": "Habits done today",
+    "todayCount": "{done} of {total}",
+    "restDay": "Nothing planned today. Enjoy.",
+    "moments": {
+      "MORNING": "Morning",
+      "AFTERNOON": "Afternoon",
+      "EVENING": "Evening",
+      "ANYTIME": "Anytime"
+    },
+    "mine": "My habits",
+    "new": "New habit",
+    "markDone": "Mark “{name}” as done",
+    "markUndo": "Undo “{name}”",
+    "streakDays": "{count, plural, =0 {No streak yet} one {# day in a row} other {# days in a row}}",
+    "streakWeeks": "{count, plural, =0 {No streak yet} one {# week in a row} other {# weeks in a row}}",
+    "streakShortDays": "{count} d",
+    "streakShortWeeks": "{count} wk",
+    "jokers": "{count, plural, =0 {No joker left this month} one {# joker this month} other {# jokers this month}}",
+    "jokersLabel": "Jokers left",
+    "frequencyDaily": "Every day",
+    "frequencyWeekly": "{count, plural, one {# time} other {# times}} a week",
+    "frequencyWeekdays": "On {days}",
+    "minutes": "{count} min",
+    "paused": "Paused",
+    "calendarLabel": "Last 4 weeks of “{name}”",
+    "legend": {
+      "done": "Done",
+      "joker": "Joker",
+      "missed": "Missed"
+    },
+    "adjust": {
+      "title": "What if we made it lighter?",
+      "frequency": "“{name}” is hard to keep up right now. Switch to {count} times a week?",
+      "duration": "“{name}” is hard to keep up right now. Switch to {minutes} min?",
+      "pause": "“{name}” is hard to keep up right now. Pause it for a while?",
+      "apply": "Yes, lighten it",
+      "dismiss": "No thanks"
+    },
+    "ideas": {
+      "title": "To get started",
+      "hint": "Three simple habits, designed for who you want to become.",
+      "loading": "Thinking of habits for you…",
+      "add": "Add “{name}”",
+      "added": "“{name}” added",
+      "failed": "I couldn't suggest habits. Create your own.",
+      "retry": "Try again"
+    },
+    "empty": "No habits yet.",
+    "sheet": {
+      "createTitle": "New habit",
+      "editTitle": "Edit habit",
+      "name": "Habit name",
+      "namePlaceholder": "E.g. Meditate 10 min",
+      "frequency": "Frequency",
+      "times": "How many times a week?",
+      "days": "Which days?",
+      "moment": "When?",
+      "duration": "Duration",
+      "aspiration": "To become…",
+      "none": "Free",
+      "save": "Create habit",
+      "update": "Save",
+      "error": "Check the name and frequency."
+    },
+    "frequencyOptions": {
+      "DAILY": "Every day",
+      "WEEKLY": "X times / week",
+      "WEEKDAYS": "Specific days"
+    },
+    "timesOption": "{count} times",
+    "detail": {
+      "back": "Routines",
+      "best": "Best streak",
+      "regularity": "Consistency (30 d)",
+      "jokers": "Jokers this month",
+      "calendar": "Last 3 months",
+      "history": "History",
+      "noHistory": "No check yet.",
+      "edit": "Edit",
+      "pause": "Pause",
+      "resume": "Resume",
+      "archive": "Archive",
+      "archived": "Archived",
+      "linkedTo": "To become: {aspiration}",
+      "source": {
+        "TAP": "With a tap",
+        "DUMP": "From a dump",
+        "CHECKIN": "At check-in"
+      },
+      "undo": "Undo"
+    },
+    "checkin": {
+      "title": "And your habits?",
+      "hint": "Anything you leave doesn't count as missed until tomorrow.",
+      "done": "Done",
+      "notToday": "Not today"
+    },
+    "streakUnitDays": "{count, plural, one {day} other {days}} in a row",
+    "streakUnitWeeks": "{count, plural, one {week} other {weeks}} in a row",
+    "regularityShort": "{percent}% consistency"
+  },
+  "sport": {
+    "title": "Sport",
+    "card": {
+      "label": "Sport",
+      "noPlan": "Your program",
+      "noPlanDetail": "I'll build it in a few seconds",
+      "done": "Session done",
+      "rest": "Rest day",
+      "minutes": "{count} min"
+    },
+    "today": {
+      "label": "Today's session",
+      "start": "Start the session",
+      "minutes": "{count} min",
+      "exercises": "{count, plural, one {# exercise} other {# exercises}}",
+      "catchUp": "Catch-up",
+      "light": "Lighter version: your energy was low yesterday",
+      "done": "Session done. Well played.",
+      "doneHint": "Recover well, more is coming.",
+      "rest": "Rest day",
+      "restHint": "Next session: {title}, {day}.",
+      "restNone": "Nothing planned this week."
+    },
+    "week": {
+      "title": "This week",
+      "count": "{done} of {planned}",
+      "label": "This week's sessions",
+      "status": {
+        "done": "Done",
+        "free": "Free sport",
+        "today": "Today",
+        "upcoming": "Planned",
+        "missed": "Not done",
+        "rest": "Rest"
+      }
+    },
+    "progress": {
+      "title": "Your progress",
+      "records": "Recent records",
+      "empty": "Your progress will show here after a few sessions.",
+      "distance": "Distance",
+      "unit": {
+        "kg": "{value} kg",
+        "reps": "{value} reps",
+        "s": "{value} s",
+        "km": "{value} km"
+      },
+      "chartLabel": "{name} over time",
+      "tooltip": "{date}: {value}"
+    },
+    "links": {
+      "program": "Full program",
+      "history": "History"
+    },
+    "empty": {
+      "title": "Your sport coach",
+      "body": "I'll build a program for you: your goal, level, equipment and time.",
+      "cta": "Create my program",
+      "generating": "Building your program…",
+      "failed": "I couldn't build your program. Try again in a moment."
+    },
+    "session": {
+      "close": "Leave the session",
+      "of": "Exercise {current} of {total}",
+      "set": "Set {index}",
+      "setDone": "Set {index} done",
+      "reps": "Reps",
+      "weight": "Load (kg)",
+      "duration": "Duration (s)",
+      "less": "Less",
+      "more": "More",
+      "rest": "Rest",
+      "skipRest": "Skip",
+      "restLeft": "{seconds} s",
+      "previous": "Previous exercise",
+      "next": "Next exercise",
+      "finish": "Finish the session",
+      "saving": "Saving…",
+      "recapTitle": "Session complete",
+      "recapDuration": "Duration",
+      "recapSets": "Sets done",
+      "recapProgressed": "What improved",
+      "recapRecord": "New record: {name}, {value}",
+      "recapNone": "No new record today, but every session counts.",
+      "back": "Back to Sport",
+      "error": "I couldn't save the session. Try again.",
+      "noSession": "No session planned today."
+    },
+    "program": {
+      "title": "Program",
+      "back": "Sport",
+      "day": "{day}",
+      "rest": "{seconds} s rest",
+      "setsReps": "{sets} × {reps}",
+      "setsDuration": "{sets} × {seconds} s",
+      "change": "Change the program",
+      "changeHint": "Just say it: “less legs”, “only 30-minute sessions”…",
+      "changePlaceholder": "What you want to change…",
+      "apply": "Apply",
+      "regenerate": "Regenerate the program",
+      "working": "Updating your program…",
+      "failed": "I couldn't update the program. Try again.",
+      "since": "Program from {date}",
+      "asked": "Your request: “{text}”",
+      "prefs": "Your preferences",
+      "prefsHint": "They're used for the next generated program.",
+      "days": "Preferred days",
+      "maxMinutes": "Max session length",
+      "noLimit": "Free",
+      "care": "Areas to be careful with",
+      "carePlaceholder": "E.g. back, right knee…",
+      "careHint": "Only to adapt exercises: this is not medical advice.",
+      "save": "Save",
+      "saved": "Saved"
+    },
+    "history": {
+      "title": "History",
+      "back": "Sport",
+      "empty": "No session yet.",
+      "free": "Free",
+      "planned": "Program",
+      "sets": "{count, plural, one {# set} other {# sets}}",
+      "minutes": "{count} min",
+      "km": "{value} km",
+      "delete": "Delete this session"
+    },
+    "checkin": {
+      "title": "Session done?",
+      "hint": "“{title}” was planned today.",
+      "yes": "Yes",
+      "no": "Not today"
+    }
+  },
+  "budget": {
+    "title": "Budget",
+    "card": {
+      "label": "Budget",
+      "spentOf": "{spent} of {envelope}",
+      "spent": "{spent} this week",
+      "week": "This week",
+      "goal": "{name}: {percent}%"
+    },
+    "period": {
+      "legend": "Period",
+      "WEEK": "Week",
+      "MONTH": "Month"
+    },
+    "hero": {
+      "spent": "Spent",
+      "of": "of {amount}",
+      "left": "{amount} left",
+      "over": "Over by {amount}",
+      "warning": "You're getting close to your envelope. Nothing serious, just keep an eye on it.",
+      "overHint": "Envelope exceeded. No stress: the next one starts fresh.",
+      "noEnvelope": "No envelope for this period yet.",
+      "setEnvelope": "Set an envelope",
+      "editEnvelope": "Edit the envelope",
+      "change": "{value, plural, =0 {Same as} other {{value}%}} {period, select, WEEK {vs last week} other {vs last month}}",
+      "gauge": "Share of the envelope spent"
+    },
+    "suggestion": {
+      "title": "An envelope for you?",
+      "week": "Based on your last weeks: {amount} a week.",
+      "month": "And {amount} a month for {category}.",
+      "accept": "Yes, keep it"
+    },
+    "categories": {
+      "title": "Where your money goes",
+      "empty": "Nothing to break down yet.",
+      "detail": "See {name} details"
+    },
+    "expenses": {
+      "title": "Latest expenses",
+      "empty": "No expenses in this period. Tell me what you spend, I'll sort it.",
+      "refund": "Refund",
+      "subscription": "Subscription",
+      "edit": "Edit “{label}”",
+      "add": "Add an expense"
+    },
+    "goals": {
+      "title": "Savings goals",
+      "new": "New goal",
+      "saved": "{saved} of {target}",
+      "perMonth": "{amount} a month to get there",
+      "reached": "Goal reached, well done.",
+      "noTarget": "Amount to set",
+      "deposit": "Put aside",
+      "depositAmount": "Amount put aside",
+      "gauge": "{name} progress",
+      "empty": "Got a project in mind? Create a goal and I'll work out the pace.",
+      "edit": "Edit"
+    },
+    "subscriptions": {
+      "title": "Subscriptions",
+      "monthly": "{amount} a month",
+      "day": "on the {day}",
+      "today": "Charged today",
+      "new": "New subscription",
+      "stop": "Stop “{name}”",
+      "empty": "No subscription declared.",
+      "recurring": "“{label}” comes back every month ({amount}, around the {day}). Add it to subscriptions?",
+      "recurringAccept": "Add"
+    },
+    "sheet": {
+      "expenseCreate": "New expense",
+      "expenseEdit": "Edit expense",
+      "amount": "Amount",
+      "currency": "Currency",
+      "label": "Label",
+      "labelPlaceholder": "E.g. Tesco, coffee, Uber…",
+      "category": "Category",
+      "kind": "Type",
+      "date": "Date",
+      "save": "Save",
+      "delete": "Delete",
+      "envelopeTitle": "Envelope",
+      "envelopePeriod": "Per",
+      "envelopeCategory": "For",
+      "all": "Everything",
+      "subscriptionTitle": "Subscription",
+      "name": "Name",
+      "namePlaceholder": "E.g. Netflix, gym…",
+      "day": "Billing day",
+      "goalTitle": "Savings goal",
+      "goalNamePlaceholder": "E.g. Bali, car…",
+      "target": "Target amount",
+      "deadline": "Deadline (optional)",
+      "archive": "Archive the goal",
+      "error": "Check the fields."
+    },
+    "summary": {
+      "link": "Monthly summary",
+      "title": "{month} summary",
+      "back": "Budget",
+      "total": "Month total",
+      "previous": "Previous month",
+      "biggest": "Biggest expense",
+      "count": "Expenses logged",
+      "noData": "No expenses this month.",
+      "noText": "The written summary isn't available right now, but here are your numbers."
+    },
+    "category": {
+      "back": "Budget",
+      "total": "This month",
+      "empty": "No expenses in this category this month."
+    },
+    "checkin": {
+      "title": "Any spending today?",
+      "hint": "Say it any way you like, I'll sort it like a dump.",
+      "placeholder": "E.g. $12 coffee, $45 groceries…"
+    }
+  },
+  "food": {
+    "title": "Food",
+    "card": {
+      "label": "Food",
+      "nothing": "Nothing planned tonight",
+      "noPlan": "Your meal plan",
+      "toBuy": "{count, plural, one {# item to buy} other {# items to buy}}",
+      "minutes": "{count} min"
+    },
+    "tonight": {
+      "label": "Tonight",
+      "minutes": "{count} min",
+      "missing": "Missing: {list}",
+      "ready": "You have everything you need.",
+      "recipe": "See the recipe",
+      "other": "Another idea",
+      "out": "Eating out tonight",
+      "outDone": "Eating out tonight, enjoy.",
+      "cooked": "Cooked. Enjoy your meal.",
+      "other_done": "You ate something else tonight.",
+      "none": "Nothing planned tonight.",
+      "ideas": "Suggest 3 ideas",
+      "ideasLoading": "Looking at what you have at hand…",
+      "ideasFailed": "I couldn't find ideas right now.",
+      "wish": "Not in the mood? Tell me what you'd like",
+      "wishPlaceholder": "E.g. something quick and warm…",
+      "working": "Looking for something else…",
+      "failed": "I couldn't find another idea. Try again."
+    },
+    "week": {
+      "title": "This week",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "status": {
+        "PLANNED": "Planned",
+        "COOKED": "Cooked",
+        "OTHER": "Something else",
+        "OUT": "Out"
+      },
+      "today": "Today"
+    },
+    "links": {
+      "shopping": "Shopping list",
+      "favorites": "Favorite recipes"
+    },
+    "shoppingCount": "{count, plural, =0 {Everything bought} one {# item} other {# items}}",
+    "change": {
+      "title": "Change the week",
+      "hint": "Just say it: “more fish”, “nothing long on Tuesday”…",
+      "placeholder": "What you want to change…",
+      "apply": "Apply",
+      "regenerate": "Redo the plan",
+      "working": "Redoing your plan…",
+      "failed": "I couldn't redo the plan. Try again."
+    },
+    "empty": {
+      "title": "Your meal plan",
+      "body": "I'll plan your week's meals around your tastes, time and cooking level, with the shopping list.",
+      "cta": "Create my plan",
+      "generating": "Planning your week's meals…",
+      "failed": "I couldn't build your plan. Try again in a moment."
+    },
+    "stale": "This plan is from another week.",
+    "recipe": {
+      "back": "Food",
+      "minutes": "{count} min",
+      "servings": "{count, plural, one {# person} other {# people}}",
+      "ingredients": "Ingredients",
+      "steps": "Steps",
+      "cook": "Cooking mode",
+      "favorite": "Save as favorite",
+      "unfavorite": "Remove from favorites",
+      "move": "Move to",
+      "moveLegend": "Move this meal",
+      "protein": "More protein (sport day)",
+      "time": "Time",
+      "for": "For"
+    },
+    "cook": {
+      "close": "Leave cooking mode",
+      "step": "Step {current} of {total}",
+      "previous": "Previous step",
+      "next": "Next step",
+      "done": "It's ready",
+      "doneTitle": "Enjoy your meal!",
+      "back": "Back to the recipe",
+      "ingredients": "Ingredients"
+    },
+    "shopping": {
+      "title": "Shopping list",
+      "back": "Food",
+      "empty": "Your list is empty.",
+      "have": "I already have it",
+      "haveUndo": "Put back on the list",
+      "owned": "Already at home",
+      "add": "Add an item",
+      "addPlaceholder": "E.g. milk, eggs…",
+      "clear": "Remove bought items",
+      "check": "Bought: {name}",
+      "aisles": {
+        "produce": "Fruit & vegetables",
+        "bakery": "Bakery",
+        "meat": "Meat",
+        "fish": "Fish",
+        "dairy": "Dairy",
+        "grocery": "Pantry",
+        "frozen": "Frozen",
+        "drinks": "Drinks",
+        "household": "Household",
+        "other": "Other"
+      }
+    },
+    "favorites": {
+      "title": "Favorite recipes",
+      "back": "Food",
+      "empty": "No favorites yet. Save a recipe from its page.",
+      "use": "Have it tonight",
+      "minutes": "{count} min"
+    },
+    "prefs": {
+      "title": "Your preferences",
+      "hint": "They're used for the next plan.",
+      "people": "How many people?",
+      "slots": "Meals to plan",
+      "slotOptions": {
+        "DINNER": "Dinner",
+        "LUNCH": "Lunch",
+        "BOTH": "Both"
+      },
+      "likes": "What you like",
+      "likesPlaceholder": "E.g. Thai food, pasta…",
+      "dislikes": "What you don't like",
+      "dislikesPlaceholder": "E.g. mushrooms, coriander…",
+      "budget": "Weekly groceries budget (indicative)",
+      "save": "Save",
+      "saved": "Saved"
+    },
+    "checkin": {
+      "title": "Did you cook the planned meal?",
+      "hint": "“{title}” was planned tonight.",
+      "COOKED": "Yes",
+      "OTHER": "Something else",
+      "OUT": "Ate out"
+    }
+  },
+  "travel": {
+    "title": "Travel",
+    "card": {
+      "label": "Travel",
+      "none": "Your next trip",
+      "noneDetail": "{count, plural, =0 {Let's dream it up} one {# trip idea} other {# trip ideas}}",
+      "ongoing": "Traveling",
+      "countdown": "{count, plural, =0 {Leaving today} one {Leaving tomorrow} other {Leaving in # days}}"
+    },
+    "phase": {
+      "IDEA": "Idea",
+      "UPCOMING": "Upcoming",
+      "ONGOING": "Ongoing",
+      "DONE": "Past"
+    },
+    "countdown": "{count, plural, =0 {Leaving today} one {Leaving tomorrow} other {D-#}}",
+    "dates": "{start} → {end}",
+    "page": {
+      "next": "Next trip",
+      "ideas": "Trip ideas",
+      "past": "Past trips",
+      "find": "Find a destination",
+      "prep": "Preparation",
+      "open": "Open {name}"
+    },
+    "empty": {
+      "title": "Where would you like to go?",
+      "body": "Tell me your wishes, time and budget: I'll suggest 3 destinations, then we'll prepare everything together."
+    },
+    "assistant": {
+      "title": "Find a destination",
+      "back": "Travel",
+      "days": "How many days?",
+      "daysOption": "{count} days",
+      "month": "When?",
+      "monthPlaceholder": "E.g. in March, this summer…",
+      "budget": "Budget per person (optional)",
+      "wishes": "What you'd like",
+      "wishesPlaceholder": "E.g. nature, good food, not too much driving…",
+      "from": "Leaving from (optional)",
+      "fromPlaceholder": "E.g. London",
+      "search": "Suggest 3 destinations",
+      "searching": "Looking for destinations for you…",
+      "failed": "I couldn't find suggestions. Try again in a moment.",
+      "bestPeriod": "Best period: {period}",
+      "estimate": "Indicative estimate: {min} to {max}",
+      "estimateHint": "An estimate, not a quote: real prices vary.",
+      "choose": "Choose {name}",
+      "again": "Other suggestions"
+    },
+    "trip": {
+      "back": "Travel",
+      "tabs": {
+        "legend": "Trip section",
+        "itinerary": "Itinerary",
+        "prep": "Preparation",
+        "bookings": "Bookings",
+        "budget": "Budget",
+        "journal": "Journal"
+      },
+      "settings": "Dates and budget",
+      "start": "Departure",
+      "end": "Return",
+      "budget": "Budget",
+      "save": "Save",
+      "delete": "Delete this trip",
+      "noDates": "No dates yet: add them to start preparing."
+    },
+    "itinerary": {
+      "create": "Create the itinerary",
+      "working": "Preparing the itinerary…",
+      "failed": "I couldn't prepare the itinerary. Try again.",
+      "day": "Day {day}",
+      "off": "Day off",
+      "change": "Adjust the itinerary",
+      "changeHint": "E.g. “fewer museums, more nature”, “a day off in the middle”.",
+      "apply": "Apply",
+      "empty": "No itinerary yet.",
+      "free": "I have some free time, what should I do?",
+      "hours": "{count} h",
+      "freeLoading": "Looking at what's possible…",
+      "freeFailed": "No idea right now."
+    },
+    "prep": {
+      "gauge": "Trip preparation",
+      "generate": "Prepare the checklist",
+      "working": "Preparing your checklist…",
+      "failed": "I couldn't prepare the checklist. Try again.",
+      "packing": "Packing",
+      "papers": "Documents to check",
+      "papersHint": "Always check entry requirements on official websites: I can't guarantee them.",
+      "book": "To read before you go",
+      "bookLink": "See the book",
+      "categories": {
+        "clothes": "Clothes",
+        "toiletries": "Toiletries",
+        "tech": "Tech",
+        "health": "Health",
+        "documents": "Documents",
+        "gear": "Gear",
+        "other": "Other"
+      }
+    },
+    "bookings": {
+      "empty": "No bookings. Add them here or say them in a dump.",
+      "add": "Add a booking",
+      "title": "Title",
+      "titlePlaceholder": "E.g. Flight London → Kyoto",
+      "kind": "Type",
+      "date": "Date",
+      "time": "Time",
+      "reference": "Reference",
+      "save": "Add",
+      "delete": "Delete {title}"
+    },
+    "budget": {
+      "estimate": "Indicative estimate",
+      "estimateHint": "An estimate, not a quote.",
+      "envelope": "Trip envelope",
+      "spent": "Spent there",
+      "left": "{amount} left",
+      "over": "Over by {amount}",
+      "none": "Set a budget in “Dates and budget”.",
+      "link": "Create a savings goal",
+      "linked": "Linked to your savings goal",
+      "goal": "See in Budget"
+    },
+    "journal": {
+      "moments": "Highlights",
+      "noMoments": "No highlights yet. Say them in a dump during the trip, or add them here.",
+      "add": "Add a highlight",
+      "placeholder": "E.g. the temple this morning was amazing",
+      "generate": "Write my journal",
+      "working": "Writing your journal…",
+      "failed": "I need highlights to write the journal.",
+      "title": "Your journal",
+      "liked": "What you liked",
+      "likedPlaceholder": "E.g. the little streets, street food…",
+      "likedHint": "I use it to better target your next trips.",
+      "save": "Save"
+    }
+  },
+  "review": {
+    "card": {
+      "title": "Your weekly review is ready",
+      "body": "A few minutes to look back on your week and shape the next one.",
+      "open": "Start",
+      "skip": "Skip this week"
+    },
+    "title": "Weekly review",
+    "weekRange": "{from} to {to}",
+    "notAvailable": "The review opens on Sunday evening, at your check-in time, and stays open all Monday.",
+    "historyLink": "Past reviews",
+    "back": "Back",
+    "next": "Continue",
+    "finish": "Finish the review",
+    "skip": "Skip the review",
+    "skipConfirm": "Skip this review? It will stay in your history.",
+    "skipYes": "Yes, skip",
+    "cancel": "Cancel",
+    "stepOf": "Step {current} of {total}",
+    "error": "That didn't work. Try again.",
+    "steps": {
+      "brief": "Your week in brief",
+      "figures": "Your numbers",
+      "progress": "Your progress",
+      "lingering": "What's lingering",
+      "observations": "What I notice",
+      "next": "Next week"
+    },
+    "brief": {
+      "fallback": "Here is your week, in numbers. Take what helps, leave the rest.",
+      "quiet": "A quiet week: not much logged. That happens, and that's fine."
+    },
+    "figures": {
+      "spent": "Spending",
+      "workouts": "Workouts",
+      "workoutMinutes": "Workout minutes",
+      "readingDays": "Reading days",
+      "pages": "Pages read",
+      "habitRate": "Habits kept",
+      "mealsCooked": "Meals cooked",
+      "tasksDone": "Tasks done",
+      "checkins": "Evening check-ins",
+      "previous": "Week before: {value}",
+      "same": "Same as the week before",
+      "up": "More than the week before",
+      "down": "Less than the week before",
+      "minutes": "{count} min",
+      "percent": "{count}%",
+      "bestHabit": "“{name}”: {count, plural, one {# time} other {# times}} this week",
+      "topCategory": "Top spending: {category}, {amount}",
+      "bookFinished": "Book finished: {title}"
+    },
+    "progress": {
+      "xpWeek": "+{xp} XP this week",
+      "level": "Level {level}",
+      "streak": "{count, plural, one {# day streak} other {# day streak}}",
+      "questsDone": "Quests completed",
+      "questsFailed": "Not this time",
+      "noQuests": "No quests this week.",
+      "badges": "Badges earned"
+    },
+    "lingering": {
+      "intro": "No pressure: keep it, reschedule it, or let it go.",
+      "tasks": "Lingering tasks",
+      "overdue": "{days, plural, one {# day overdue} other {# days overdue}}",
+      "postponed": "{count, plural, one {Postponed # time} other {Postponed # times}}",
+      "keep": "Keep",
+      "reschedule": "Reschedule",
+      "drop": "Let go",
+      "dayLabel": "New day for “{title}”",
+      "confirm": "Confirm",
+      "kept": "Kept",
+      "rescheduled": "Rescheduled",
+      "dropped": "Let go",
+      "habits": "Habits to lighten",
+      "regularity": "Kept {percent}% of the time over the last 3 weeks",
+      "adjust": {
+        "frequency": "Switch to {count} times a week",
+        "duration": "Switch to {minutes} min",
+        "pause": "Take a break"
+      },
+      "apply": "Lighten",
+      "keepHabit": "Keep as is",
+      "applied": "Lightened",
+      "habitKept": "Kept as is",
+      "nothing": "Nothing is lingering. Nice work!"
+    },
+    "observations": {
+      "intro": "Over the last 4 weeks, with caution:",
+      "readingMoment": "You mostly read {moment} ({percent}% of your sessions).",
+      "moments": {
+        "morning": "in the morning",
+        "afternoon": "in the afternoon",
+        "evening": "in the evening",
+        "night": "at night"
+      },
+      "energyWorkout": "On workout days, your evening energy averages {with}/5, versus {without}/5 on other days.",
+      "weekendSpending": "{percent}% of your spending happens on weekends.",
+      "caution": "Trends, not certainties: see what they inspire."
+    },
+    "nextWeek": {
+      "planned": "Already planned",
+      "nothingPlanned": "Nothing planned yet: a blank page.",
+      "trip": "Departure: {title}, {date}",
+      "modules": "To review",
+      "mealPlan": "Weekly menu",
+      "mealReady": "Ready",
+      "mealTodo": "To prepare",
+      "sport": "Workout program",
+      "sessions": "{count, plural, =0 {No sessions planned} one {# session planned} other {# sessions planned}}",
+      "budget": "Weekly envelope",
+      "noEnvelope": "No envelope",
+      "check": "Check"
+    },
+    "intentions": {
+      "title": "Your intentions",
+      "hint": "Pick 1 or 2 intentions: they become this week's quests.",
+      "proposed": "My ideas for you",
+      "custom": "Write my own",
+      "customLabel": "Your intention",
+      "customPlaceholder": "E.g. Read before bed",
+      "measure": "How do we measure it?",
+      "target": "Target",
+      "less": "Less",
+      "more": "More",
+      "add": "Add",
+      "remove": "Remove “{title}”",
+      "count": "{count}/2 chosen",
+      "full": "2 intentions max.",
+      "none": "No ideas yet: write your own."
+    },
+    "end": {
+      "title": "Review done",
+      "body": "Your week is wrapped up. A nice way to start the next one.",
+      "intentions": "{count, plural, one {# intention added to your quests} other {# intentions added to your quests}}",
+      "home": "Back home",
+      "quests": "See my quests"
+    },
+    "history": {
+      "title": "Past reviews",
+      "empty": "Your reviews will show up here, every Sunday evening.",
+      "status": {
+        "DONE": "Done",
+        "SKIPPED": "Skipped",
+        "PENDING": "Not done"
+      },
+      "week": "Week of {date}",
+      "intentions": "Chosen intentions",
+      "noIntentions": "No intention chosen.",
+      "tasks": "Sorted tasks"
+    }
+  }
+}

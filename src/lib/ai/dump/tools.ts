@@ -1,0 +1,209 @@
+import { tool, type ToolSet } from "ai";
+import { z } from "zod";
+
+import {
+  READING_TOOL_DESCRIPTIONS,
+  readingToolInputSchemas,
+} from "@/modules/reading/dump/definitions";
+import {
+  ROUTINES_TOOL_DESCRIPTIONS,
+  routinesToolInputSchemas,
+} from "@/modules/routines/dump/definitions";
+import { SPORT_TOOL_DESCRIPTIONS, sportToolInputSchemas } from "@/modules/sport/dump/definitions";
+import {
+  BUDGET_TOOL_DESCRIPTIONS,
+  budgetToolInputSchemas,
+} from "@/modules/budget/dump/definitions";
+import { FOOD_TOOL_DESCRIPTIONS, foodToolInputSchemas } from "@/modules/food/dump/definitions";
+import {
+  TRAVEL_TOOL_DESCRIPTIONS,
+  travelToolInputSchemas,
+} from "@/modules/travel/dump/definitions";
+
+import { dateRefSchema } from "./dates";
+import { MEAL_MOMENTS, PRIORITIES, PROFILE_FIELDS, TOOL_NAMES, type ToolName } from "./schemas";
+
+/**
+ * Schémas vus par l'IA. Aucun outil n'a d'`execute` : l'IA PROPOSE, le serveur valide
+ * (`parse.ts`), l'utilisateur confirme, puis le serveur exécute (`confirmDump`).
+ *
+ * Pas de mode strict Anthropic : il limite les schémas à 16 champs nullables au total.
+ * Les champs facultatifs sont donc `nullish` (absent ou null = inconnu) et la sortie du modèle
+ * est revalidée côté serveur (`parse.ts`). Pas de contraintes de format ici : elles sont
+ * appliquées à la normalisation.
+ */
+
+const when = dateRefSchema.nullish();
+
+export const dumpToolInputSchemas = {
+  createTask: z.object({
+    title: z.string().describe("What to do, short and actionable, in the user's language."),
+    when: when.describe(
+      "When it is due or should be reminded, as the user said it. Null if not said.",
+    ),
+    priority: z
+      .enum(PRIORITIES)
+      .nullish()
+      .describe('Only if the user expresses it ("urgent", "important" → high). Otherwise null.'),
+  }),
+  createNote: z.object({
+    content: z.string().describe("The idea or information to keep, in the user's words."),
+    tags: z
+      .array(z.string())
+      .nullish()
+      .describe("0 to 3 short lowercase topic tags, only when obvious. Empty array otherwise."),
+  }),
+  logExpense: budgetToolInputSchemas.logExpense,
+  addSavings: budgetToolInputSchemas.addSavings,
+  addShoppingItem: foodToolInputSchemas.addShoppingItem,
+  updateFoodProfile: foodToolInputSchemas.updateFoodProfile,
+  logReading: readingToolInputSchemas.logReading,
+  saveBookNote: readingToolInputSchemas.saveBookNote,
+  addBookToList: readingToolInputSchemas.addBookToList,
+  logWorkout: sportToolInputSchemas.logWorkout,
+  updateSportProfile: sportToolInputSchemas.updateSportProfile,
+  logMeal: z.object({
+    description: z.string().describe("What was eaten, as said."),
+    meal: z
+      .enum(MEAL_MOMENTS)
+      .nullish()
+      .describe('Which meal, if said or obvious ("ce midi" → lunch). Null otherwise.'),
+    when: when.describe("When it was eaten. Null if not said."),
+  }),
+  checkHabit: routinesToolInputSchemas.checkHabit,
+  createHabit: routinesToolInputSchemas.createHabit,
+  saveTripIdea: travelToolInputSchemas.saveTripIdea,
+  addBooking: travelToolInputSchemas.addBooking,
+  addTripMoment: travelToolInputSchemas.addTripMoment,
+  suggestProfileUpdate: z.object({
+    field: z
+      .enum(PROFILE_FIELDS)
+      .describe(
+        "identity: who the user is (job, situation). aspirations: who they want to become. interests: a topic they care about. chronotype: early riser or night owl. dailyTime: free time per day for themselves.",
+      ),
+    value: z
+      .string()
+      .describe(
+        "New value. identity: short description in the user's language ('développeur freelance'). aspirations / interests: ONE short item to add ('plus spirituel', 'astronomie'). chronotype: exactly 'early' or 'late'. dailyTime: exactly 'lt30', '30to60' or 'gt60'.",
+      ),
+    reason: z
+      .string()
+      .describe(
+        "One short sentence in the user's language quoting what they said that justifies it.",
+      ),
+  }),
+} satisfies Record<ToolName, z.ZodType>;
+
+export type DumpToolInput<T extends ToolName> = z.infer<(typeof dumpToolInputSchemas)[T]>;
+
+const DESCRIPTIONS: Record<ToolName, string> = {
+  createTask:
+    'Something to do or to be reminded of: "rappelle-moi de…", "il faut que…", "appeler le dentiste", "don\'t forget to…".',
+  createNote:
+    "An idea, thought or piece of information worth keeping that is not a task: a gift idea, a quote, a code, a reflection.",
+  logExpense: BUDGET_TOOL_DESCRIPTIONS.logExpense,
+  addSavings: BUDGET_TOOL_DESCRIPTIONS.addSavings,
+  addShoppingItem: FOOD_TOOL_DESCRIPTIONS.addShoppingItem,
+  updateFoodProfile: FOOD_TOOL_DESCRIPTIONS.updateFoodProfile,
+  logReading: READING_TOOL_DESCRIPTIONS.logReading,
+  saveBookNote: READING_TOOL_DESCRIPTIONS.saveBookNote,
+  addBookToList: READING_TOOL_DESCRIPTIONS.addBookToList,
+  logWorkout: SPORT_TOOL_DESCRIPTIONS.logWorkout,
+  updateSportProfile: SPORT_TOOL_DESCRIPTIONS.updateSportProfile,
+  logMeal: "Something the user ate or drank as a meal or snack.",
+  checkHabit: ROUTINES_TOOL_DESCRIPTIONS.checkHabit,
+  createHabit: ROUTINES_TOOL_DESCRIPTIONS.createHabit,
+  saveTripIdea: TRAVEL_TOOL_DESCRIPTIONS.saveTripIdea,
+  addBooking: TRAVEL_TOOL_DESCRIPTIONS.addBooking,
+  addTripMoment: TRAVEL_TOOL_DESCRIPTIONS.addTripMoment,
+  suggestProfileUpdate:
+    "Propose a lasting change to the user's profile when they state something durable about themselves that differs from or adds to their profile (new job, new life goal, new passion, new daily rhythm). Never for one-off events or moods. The user confirms before anything changes.",
+};
+
+/** Tous les outils, dans un ordre stable (cache de prompt). */
+const ALL_TOOLS = {
+  createTask: tool({
+    description: DESCRIPTIONS.createTask,
+    inputSchema: dumpToolInputSchemas.createTask,
+  }),
+  createNote: tool({
+    description: DESCRIPTIONS.createNote,
+    inputSchema: dumpToolInputSchemas.createNote,
+  }),
+  logExpense: tool({
+    description: DESCRIPTIONS.logExpense,
+    inputSchema: dumpToolInputSchemas.logExpense,
+  }),
+  addSavings: tool({
+    description: DESCRIPTIONS.addSavings,
+    inputSchema: dumpToolInputSchemas.addSavings,
+  }),
+  addShoppingItem: tool({
+    description: DESCRIPTIONS.addShoppingItem,
+    inputSchema: dumpToolInputSchemas.addShoppingItem,
+  }),
+  updateFoodProfile: tool({
+    description: DESCRIPTIONS.updateFoodProfile,
+    inputSchema: dumpToolInputSchemas.updateFoodProfile,
+  }),
+  logReading: tool({
+    description: DESCRIPTIONS.logReading,
+    inputSchema: dumpToolInputSchemas.logReading,
+  }),
+  saveBookNote: tool({
+    description: DESCRIPTIONS.saveBookNote,
+    inputSchema: dumpToolInputSchemas.saveBookNote,
+  }),
+  addBookToList: tool({
+    description: DESCRIPTIONS.addBookToList,
+    inputSchema: dumpToolInputSchemas.addBookToList,
+  }),
+  logWorkout: tool({
+    description: DESCRIPTIONS.logWorkout,
+    inputSchema: dumpToolInputSchemas.logWorkout,
+  }),
+  updateSportProfile: tool({
+    description: DESCRIPTIONS.updateSportProfile,
+    inputSchema: dumpToolInputSchemas.updateSportProfile,
+  }),
+  logMeal: tool({
+    description: DESCRIPTIONS.logMeal,
+    inputSchema: dumpToolInputSchemas.logMeal,
+  }),
+  checkHabit: tool({
+    description: DESCRIPTIONS.checkHabit,
+    inputSchema: dumpToolInputSchemas.checkHabit,
+  }),
+  createHabit: tool({
+    description: DESCRIPTIONS.createHabit,
+    inputSchema: dumpToolInputSchemas.createHabit,
+  }),
+  saveTripIdea: tool({
+    description: DESCRIPTIONS.saveTripIdea,
+    inputSchema: dumpToolInputSchemas.saveTripIdea,
+  }),
+  addBooking: tool({
+    description: DESCRIPTIONS.addBooking,
+    inputSchema: dumpToolInputSchemas.addBooking,
+  }),
+  addTripMoment: tool({
+    description: DESCRIPTIONS.addTripMoment,
+    inputSchema: dumpToolInputSchemas.addTripMoment,
+  }),
+  suggestProfileUpdate: tool({
+    description: DESCRIPTIONS.suggestProfileUpdate,
+    inputSchema: dumpToolInputSchemas.suggestProfileUpdate,
+  }),
+} satisfies Record<ToolName, ToolSet[string]>;
+
+/**
+ * Outils proposés au modèle pour un utilisateur : ceux de ses modules actifs + les outils de base.
+ * L'ordre reste celui de TOOL_NAMES : deux utilisateurs avec les mêmes modules partagent le cache.
+ */
+export function buildDumpTools(allowed: ReadonlySet<ToolName>): ToolSet {
+  const tools: ToolSet = {};
+  for (const name of TOOL_NAMES) {
+    if (allowed.has(name)) tools[name] = ALL_TOOLS[name];
+  }
+  return tools;
+}

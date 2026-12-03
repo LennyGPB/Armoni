@@ -1,0 +1,616 @@
+@import "tailwindcss";
+
+/*
+ * Choix produit : FLUID joue ses animations même si le système demande de les réduire
+ * (prefers-reduced-motion). La variante `motion-reduce:` ne s'applique donc jamais.
+ * Pour respecter à nouveau la préférence : supprimer ces deux lignes.
+ */
+@custom-variant motion-reduce (&:where(.fluid-reduce-motion, .fluid-reduce-motion *));
+
+/*
+ * FLUID — design tokens
+ * ------------------------------------------------------------------
+ * Chaque couleur est déclarée une seule fois avec `light-dark(clair, sombre)`.
+ * Le thème est piloté par `color-scheme` :
+ *   - <html>            → suit le système (light dark)
+ *   - <html class=light> → force le clair
+ *   - <html class=dark>  → force le sombre
+ * Les valeurs sont résolues sur chaque élément : un bloc `.light` / `.dark`
+ * peut donc imposer son thème localement (utilisé par /dev/ui).
+ * Dans les composants : toujours les tokens (bg-bg, text-fg…), jamais de couleur en dur.
+ */
+
+/* `dark:` suit la classe sur <html>, sinon la préférence système. Préférer les tokens. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  /* Surfaces & texte */
+  --color-bg: light-dark(#ffffff, #000000);
+  --color-surface: light-dark(#f4f4f4, #111111);
+  --color-border: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
+  --color-fg: light-dark(#0a0a0a, #f5f5f5);
+  --color-soft: light-dark(#3a3a3a, #c9c9c9);
+  --color-muted: light-dark(#6b6b6b, #8f8f8f);
+
+  /* Accent */
+  /* Vert apaisant : rassure sans crier (AA : blanc sur #2e7a53, noir sur #8fd4a9) */
+  --color-accent: light-dark(#2e7a53, #8fd4a9);
+  /* Texte posé sur un aplat accent / module (contraste AA dans les deux thèmes) */
+  --color-on-accent: light-dark(#ffffff, #0a0a0a);
+
+  /* Erreurs (même teinte que le module sport) */
+  --color-danger: light-dark(#a8434f, #de9aa2);
+
+  /* Modules */
+  --color-module-read: light-dark(#5a4fa8, #b9b1e6);
+  --color-module-food: light-dark(#a35f35, #ddaa85);
+  --color-module-trip: light-dark(#2e6690, #8fb8dc);
+  --color-module-sport: light-dark(#a8434f, #de9aa2);
+  --color-module-routine: light-dark(#23707a, #83c6cf);
+  --color-module-budget: light-dark(#82651e, #d8bd7c);
+
+  /* Entité FLUID : nacre → vert sauge → vert profond (dégradé mat) */
+  --color-entity-pearl: light-dark(#e3eee7, #eef6f1);
+  --color-entity-tint: #9dd3b2;
+  --color-entity-deep: light-dark(#3f6a5a, #4f7d6c);
+  --color-entity-highlight: rgb(255 255 255 / 0.45);
+  /* Icône posée sur l'entité (le dégradé reste clair dans les deux thèmes) */
+  --color-on-entity: #12261c;
+
+  /* Posés sur une image (couverture floutée) : identiques dans les deux thèmes */
+  --color-on-media: #ffffff;
+  --color-scrim: #000000;
+
+  /* Formes signature */
+  --radius-bubble: 32px 32px 32px 10px;
+  --radius-bubble-sm: 22px 22px 22px 8px;
+  --radius-drop: 12% 50% 50% 50%;
+  --radius-blob: 58% 42% 55% 45% / 48% 56% 44% 52%;
+  /* Cellule : grand bloc de choix (cartes de ton), organique mais calme */
+  --radius-cell: 46px 30px 50px 28px / 38px 48px 30px 44px;
+
+  /* Relief neutre (aucune couleur, aucun halo extérieur) */
+  --inset-shadow-relief:
+    inset -10px -14px 28px rgb(0 0 0 / 0.22), inset 10px 12px 24px rgb(255 255 255 / 0.38);
+  /* Verre : liseré clair en haut, ombre interne neutre en bas (rien à l'extérieur) */
+  --inset-shadow-glass:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.12)),
+    inset 0 -1px 0 light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.3));
+  /* Bouton plein : reflet discret en haut, léger creux en bas (volume sans halo) */
+  --inset-shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -2px 0 rgb(0 0 0 / 0.1);
+
+  /* Animations — toujours accompagnées de `motion-reduce:animate-none` */
+  --animate-wave: wave 6s linear infinite;
+  --animate-wave-y: wave-y 4s linear infinite;
+  --animate-morph: morph 16s ease-in-out infinite;
+  --animate-ripple: ripple 3s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  --animate-eq: eq 1.1s ease-in-out infinite;
+  --animate-blob: blob 7s ease-in-out infinite;
+  /* Blob de la navbar : s'étire pendant qu'il glisse d'un onglet à l'autre, puis se repose */
+  --animate-blob-hop: blob-hop 0.6s cubic-bezier(0.3, 1.2, 0.5, 1);
+  --animate-overflow: overflow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-absorb: absorb 0.7s cubic-bezier(0.6, 0, 0.4, 1) both;
+  --animate-drop-fall: drop-fall 0.9s cubic-bezier(0.4, 0, 0.6, 1) both;
+  --animate-rise: rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-next: slide-next 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-back: slide-back 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-pop: pop 0.34s cubic-bezier(0.3, 1.4, 0.5, 1);
+  --animate-dot: dot 1s ease-in-out infinite;
+  /* Choix (puces, cartes) : écrasement élastique, à la sélection et à la désélection */
+  --animate-squish-in: squish-in 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
+  --animate-squish-out: squish-out 0.4s cubic-bezier(0.3, 1.3, 0.5, 1);
+  /* Remplissage liquide d'une puce sélectionnée : une goutte qui s'étale depuis le centre */
+  --animate-blob-fill: blob-fill 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Puce sélectionnée : la bulle ondule lentement (vivante, comme l'entité) */
+  --animate-chip-live: chip-morph 6s ease-in-out infinite;
+  /* Fil liquide entre deux puces : se dessine d'un bout à l'autre */
+  --animate-draw: draw 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Entité mise en avant (accueil) : flotte doucement */
+  --animate-float: float 6s ease-in-out infinite;
+  /* Cellule vivante : la forme du bloc ondule très lentement */
+  --animate-cell: cell-morph 11s ease-in-out infinite;
+  /* Goutte au milieu d'un fil : respire */
+  --animate-droplet: droplet 2.6s ease-in-out infinite;
+  /* Curseur d'éditeur : clignote net, comme dans un éditeur de texte */
+  --animate-caret: caret 1.05s step-end infinite;
+  /* Apparition en fondu (texte en ligne : pas de déplacement) */
+  --animate-fade-in: fade-in 0.7s ease-out;
+  /* Entité mise en avant : ondulation nettement visible */
+  --animate-morph-lively: morph-lively 9s ease-in-out infinite;
+  /* Accueil : banque de trajets de l'entité sur tout l'écran (départ et arrivée identiques) */
+  --animate-roam-a: roam-a 15s ease-in-out infinite;
+  --animate-roam-b: roam-b 17s ease-in-out infinite;
+  --animate-roam-c: roam-c 14s ease-in-out infinite;
+  --animate-roam-d: roam-d 16s ease-in-out infinite;
+  /* Sélection : rebond élastique, puis ondulation */
+  --animate-chip-select:
+    squish-in 0.45s cubic-bezier(0.3, 1.3, 0.5, 1), chip-morph 6s ease-in-out 0.45s infinite;
+
+  @keyframes wave {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes wave-y {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+
+  @keyframes morph {
+    0%,
+    100% {
+      border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+      transform: rotate(0deg) scale(1);
+    }
+    33% {
+      border-radius: 45% 55% 42% 58% / 56% 44% 58% 42%;
+      transform: rotate(4deg) scale(1.02);
+    }
+    66% {
+      border-radius: 52% 48% 60% 40% / 42% 58% 46% 54%;
+      transform: rotate(-3deg) scale(0.99);
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      transform: scale(0.92);
+      opacity: 0.7;
+    }
+    to {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  /* Passage de niveau : la jauge déborde (anneau qui s'étale), puis l'entité absorbe le liquide */
+  @keyframes overflow {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+
+  @keyframes absorb {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-70%) scale(0.15);
+      opacity: 0;
+    }
+  }
+
+  /* Goutte d'XP qui tombe dans la jauge */
+  @keyframes drop-fall {
+    0% {
+      transform: translateY(-22px) rotate(45deg) scale(0.6);
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    80% {
+      transform: translateY(0) rotate(45deg) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(4px) rotate(45deg) scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes blob-hop {
+    0% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.4, 0.78);
+    }
+    70% {
+      transform: scale(0.94, 1.06);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Morph plus vif que `morph`, pour les petits éléments interactifs */
+  @keyframes blob {
+    0%,
+    100% {
+      border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+      transform: rotate(0deg) scale(1);
+    }
+    25% {
+      border-radius: 42% 58% 38% 62% / 60% 40% 62% 38%;
+      transform: rotate(8deg) scale(1.04, 0.97);
+    }
+    50% {
+      border-radius: 62% 38% 48% 52% / 40% 62% 38% 60%;
+      transform: rotate(-4deg) scale(0.97, 1.04);
+    }
+    75% {
+      border-radius: 46% 54% 64% 36% / 54% 38% 62% 46%;
+      transform: rotate(5deg) scale(1.02);
+    }
+  }
+
+  /* Écran suivant (arrive de la droite) / précédent (arrive de la gauche) */
+  @keyframes slide-next {
+    from {
+      transform: translateX(28px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-back {
+    from {
+      transform: translateX(-28px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* Coche, badge : petit rebond à l'apparition */
+  @keyframes pop {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes squish-in {
+    0% {
+      transform: scale(1, 1);
+    }
+    30% {
+      transform: scale(0.9, 1.08);
+    }
+    60% {
+      transform: scale(1.05, 0.96);
+    }
+    100% {
+      transform: scale(1, 1);
+    }
+  }
+
+  @keyframes squish-out {
+    0% {
+      transform: scale(1, 1);
+    }
+    35% {
+      transform: scale(0.94, 1.05);
+    }
+    100% {
+      transform: scale(1, 1);
+    }
+  }
+
+  /* Goutte qui s'étale : part d'un blob et finit sur la forme de la puce (valeur héritée) */
+  @keyframes blob-fill {
+    from {
+      transform: scale(0.15);
+      border-radius: 42% 58% 55% 45% / 55% 45% 58% 42%;
+      opacity: 0.6;
+    }
+    60% {
+      border-radius: 52% 48% 45% 55% / 45% 55% 48% 52%;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* Ondulation de la bulle : variations douces autour de la forme bubble-sm */
+  @keyframes chip-morph {
+    0%,
+    100% {
+      border-radius: 22px 22px 22px 8px;
+    }
+    33% {
+      border-radius: 26px 18px 24px 10px / 20px 24px 18px 12px;
+    }
+    66% {
+      border-radius: 18px 26px 20px 8px / 24px 18px 26px 10px;
+    }
+  }
+
+  @keyframes cell-morph {
+    0%,
+    100% {
+      border-radius: 46px 30px 50px 28px / 38px 48px 30px 44px;
+    }
+    33% {
+      border-radius: 32px 48px 34px 46px / 46px 32px 46px 34px;
+    }
+    66% {
+      border-radius: 50px 34px 42px 36px / 32px 44px 40px 48px;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes caret {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes droplet {
+    0%,
+    100% {
+      transform: scale(0.6);
+    }
+    50% {
+      transform: scale(1.25);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes morph-lively {
+    0%,
+    100% {
+      border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+      transform: rotate(0deg) scale(1);
+    }
+    25% {
+      border-radius: 40% 60% 38% 62% / 62% 38% 60% 40%;
+      transform: rotate(10deg) scale(1.05, 0.96);
+    }
+    50% {
+      border-radius: 64% 36% 50% 50% / 38% 64% 36% 62%;
+      transform: rotate(-6deg) scale(0.96, 1.04);
+    }
+    75% {
+      border-radius: 46% 54% 66% 34% / 54% 36% 64% 46%;
+      transform: rotate(6deg) scale(1.03);
+    }
+  }
+
+  /* Trajets : le long d'un bord en rétrécissant, plongée derrière le bouton en grossissant. */
+  @keyframes roam-a {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    15% {
+      transform: translate(28vw, 4vh) scale(1.25);
+    }
+    32% {
+      transform: translate(40vw, 36vh) scale(0.55);
+    }
+    48% {
+      transform: translate(6vw, 64vh) scale(1.5);
+    }
+    64% {
+      transform: translate(-40vw, 38vh) scale(0.55);
+    }
+    82% {
+      transform: translate(-24vw, 3vh) scale(1.15);
+    }
+  }
+
+  @keyframes roam-b {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    12% {
+      transform: translate(-30vw, -2vh) scale(0.7);
+    }
+    28% {
+      transform: translate(30vw, -3vh) scale(0.85);
+    }
+    44% {
+      transform: translate(40vw, 32vh) scale(0.5);
+    }
+    62% {
+      transform: translate(0, 66vh) scale(1.75);
+    }
+    80% {
+      transform: translate(-40vw, 30vh) scale(0.55);
+    }
+  }
+
+  @keyframes roam-c {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    20% {
+      transform: translate(-22vw, 2vh) scale(1.35);
+    }
+    40% {
+      transform: translate(20vw, -3vh) scale(0.8);
+    }
+    55% {
+      transform: translate(40vw, 22vh) scale(0.55);
+    }
+    72% {
+      transform: translate(10vw, 64vh) scale(1.3);
+    }
+    87% {
+      transform: translate(-38vw, 24vh) scale(0.6);
+    }
+  }
+
+  @keyframes roam-d {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    18% {
+      transform: translate(0, 2vh) scale(1.6);
+    }
+    36% {
+      transform: translate(-40vw, 22vh) scale(0.6);
+    }
+    56% {
+      transform: translate(-6vw, 66vh) scale(1.6);
+    }
+    76% {
+      transform: translate(40vw, 26vh) scale(0.6);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Points de chargement */
+  @keyframes dot {
+    0%,
+    80%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.35;
+    }
+    40% {
+      transform: translateY(-3px);
+      opacity: 1;
+    }
+  }
+
+  /* Apparition d'un panneau ou d'une notification (monte légèrement en fondu) */
+  @keyframes rise {
+    from {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes eq {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+}
+
+/* Polices chargées par next/font (variables posées sur <html>). */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  .light {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+}
+
+/*
+ * Thèmes d'accent débloqués par niveau (src/lib/progress/themes.ts) : posés sur <html>
+ * (cookie lu avant le premier paint), ou sur un élément (aperçu des pastilles).
+ * Même logique de contraste que le vert : AA pour le blanc en clair, pour le noir en sombre.
+ */
+/* Le vert par défaut, explicite pour les pastilles d'aperçu posées dans un autre thème. */
+[data-accent="green"] {
+  --color-accent: light-dark(#2e7a53, #8fd4a9);
+  --color-entity-pearl: light-dark(#e3eee7, #eef6f1);
+  --color-entity-tint: #9dd3b2;
+  --color-entity-deep: light-dark(#3f6a5a, #4f7d6c);
+}
+[data-accent="ocean"] {
+  --color-accent: light-dark(#2b6a8c, #8cc3e0);
+  --color-entity-pearl: light-dark(#e2edf3, #eef5f9);
+  --color-entity-tint: #9cc8de;
+  --color-entity-deep: light-dark(#3b6278, #4c7488);
+}
+[data-accent="lavender"] {
+  --color-accent: light-dark(#5c5296, #bdb4e8);
+  --color-entity-pearl: light-dark(#ebe8f4, #f3f1fa);
+  --color-entity-tint: #bcb2e0;
+  --color-entity-deep: light-dark(#554c80, #665d92);
+}
+[data-accent="sand"] {
+  --color-accent: light-dark(#7d6224, #dcc189);
+  --color-entity-pearl: light-dark(#f2ede2, #f8f4ea);
+  --color-entity-tint: #dcc79a;
+  --color-entity-deep: light-dark(#76653d, #85734a);
+}
+[data-accent="rose"] {
+  --color-accent: light-dark(#94485e, #e3a9b8);
+  --color-entity-pearl: light-dark(#f4e9ec, #faf1f3);
+  --color-entity-tint: #e0b2be;
+  --color-entity-deep: light-dark(#7d4c5a, #8e5d6b);
+}
+[data-accent="moss"] {
+  --color-accent: light-dark(#4c6b2a, #b5d38e);
+  --color-entity-pearl: light-dark(#ebf0e3, #f3f7ec);
+  --color-entity-tint: #b8d19a;
+  --color-entity-deep: light-dark(#4f6236, #607445);
+}

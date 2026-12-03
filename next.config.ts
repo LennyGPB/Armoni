@@ -1,11 +1,19 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
   cacheComponents: true,
+  images: {
+    // Couvertures du catalogue de livres (module Lecture) : Google Books, Open Library en secours.
+    remotePatterns: [
+      { protocol: "https", hostname: "books.google.com", pathname: "/books/**" },
+      { protocol: "https", hostname: "books.googleusercontent.com", pathname: "/**" },
+      { protocol: "https", hostname: "covers.openlibrary.org", pathname: "/b/id/**" },
+    ],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
@@ -17,4 +25,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+export default withNextIntl(nextConfig);
