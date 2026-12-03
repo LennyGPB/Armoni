@@ -28,11 +28,23 @@ export default async function BrainPage() {
   return (
     <div className="flex flex-col">
       <PageBackdrop />
-      <header className="mb-8 flex items-center gap-4">
-        <FluidEntity size="md" lively className="size-16" />
-        <div className="flex flex-col gap-1">
-          <h1 className="font-display text-2xl font-semibold tracking-tight">{t("askTitle")}</h1>
-          <p className="text-sm text-muted">{t("askHint")}</p>
+      {/* L'entité au centre : on parle à son cerveau. */}
+      <header className="mb-10 flex flex-col items-center gap-5 pt-2 text-center">
+        <div className="relative grid place-items-center">
+          <span
+            aria-hidden
+            className="absolute size-44 animate-blob rounded-blob bg-accent/8 motion-reduce:animate-none"
+          />
+          <FluidEntity size="lg" lively listening className="size-28" />
+        </div>
+        <div className="flex max-w-sm flex-col gap-2">
+          <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
+            {t("title")}
+          </p>
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-balance">
+            {t("askTitle")}
+          </h1>
+          <p className="text-sm text-pretty text-muted">{t("askHint")}</p>
         </div>
       </header>
       <Suspense fallback={<ChatSkeleton />}>
@@ -95,23 +107,32 @@ async function Conversations({ userId }: { userId: string }) {
       {conversations.length === 0 ? (
         <p className="text-sm text-muted">{t("noConversations")}</p>
       ) : (
-        <ul className="flex flex-col rounded-4xl bg-surface/70 p-2 inset-shadow-glass">
+        <ul className="flex flex-col divide-y divide-fg/6 rounded-4xl bg-surface/70 p-2 inset-shadow-glass">
           {conversations.map((conversation) => (
             <li key={conversation.id}>
               <ConversationActions
                 id={conversation.id}
                 title={conversation.title}
-                className="rounded-3xl py-1 pr-1 pl-2"
+                className="py-1 pr-1 pl-1"
                 titleClassName="text-sm"
               >
                 <Link
                   href={`/brain/${conversation.id}`}
-                  className="flex min-w-0 flex-col gap-0.5 rounded-3xl px-3 py-2 outline-none hover:bg-fg/4 focus-visible:outline-2 focus-visible:outline-accent"
+                  className="group flex min-w-0 items-center gap-3 rounded-3xl px-3 py-2.5 transition-colors outline-none hover:bg-fg/4 focus-visible:outline-2 focus-visible:outline-accent"
                 >
-                  <span className="truncate text-sm font-medium text-fg">{conversation.title}</span>
-                  <span className="text-xs text-muted tabular-nums">
-                    {format.relativeTime(conversation.updatedAt)} ·{" "}
-                    {t("messages", { count: conversation._count.messages })}
+                  {/* Une goutte par conversation, qui s'anime au survol. */}
+                  <span
+                    aria-hidden
+                    className="size-2.5 shrink-0 rotate-45 rounded-drop bg-accent/60 transition-transform duration-300 group-hover:scale-125 group-hover:bg-accent"
+                  />
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="truncate text-sm font-medium text-fg">
+                      {conversation.title}
+                    </span>
+                    <span className="text-xs text-muted tabular-nums">
+                      {format.relativeTime(conversation.updatedAt)} ·{" "}
+                      {t("messages", { count: conversation._count.messages })}
+                    </span>
                   </span>
                 </Link>
               </ConversationActions>
@@ -125,9 +146,9 @@ async function Conversations({ userId }: { userId: string }) {
 
 function ChatSkeleton() {
   return (
-    <div aria-hidden className="flex flex-col gap-2.5">
-      {["w-64", "w-72", "w-56"].map((width) => (
-        <span key={width} className={`h-10 ${width} animate-pulse rounded-3xl bg-surface`} />
+    <div aria-hidden className="grid gap-3 sm:grid-cols-2">
+      {[1, 2, 3, 4].map((key) => (
+        <span key={key} className="h-20 animate-pulse rounded-4xl bg-surface" />
       ))}
     </div>
   );

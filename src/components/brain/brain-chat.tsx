@@ -30,6 +30,10 @@ export type ChatMessage = {
   actions: ProposedInstruction[];
 };
 
+/** Bulle de réponse : verre dépoli, coin d'attache vers l'entité. */
+const ANSWER_BUBBLE =
+  "rounded-4xl rounded-tl-lg bg-surface/70 px-5 py-4 text-[0.9375rem] leading-relaxed text-fg inset-shadow-glass backdrop-blur-xl";
+
 type ErrorKey = "quota" | "network" | "overloaded" | "generic" | "notFound";
 
 type Pending = { question: string; text: string; status: string | null };
@@ -208,20 +212,25 @@ export function BrainChat({
           >
             {t("suggestions.title")}
           </h2>
-          <ul className="flex flex-col items-start gap-2.5">
+          <ul className="grid gap-3 sm:grid-cols-2">
             {suggestions.map((suggestion, index) => (
               <li
                 key={suggestion}
-                className="animate-rise [animation-delay:calc(var(--i)*60ms)] [animation-fill-mode:both] motion-reduce:animate-none"
+                className="animate-rise [animation-delay:calc(var(--i)*70ms)] [animation-fill-mode:both] motion-reduce:animate-none"
                 style={{ "--i": index } as CSSProperties}
               >
                 <button
                   type="button"
                   onClick={() => void ask(suggestion)}
                   disabled={remaining === 0}
-                  className="rounded-3xl border border-fg/10 bg-surface/70 px-4 py-2.5 text-left text-sm text-fg inset-shadow-glass backdrop-blur-xl transition-[scale,border-color] duration-200 outline-none hover:border-accent/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98] disabled:opacity-40"
+                  className="group flex h-full w-full items-start gap-3 rounded-4xl border border-fg/8 bg-surface/70 p-4 text-left inset-shadow-glass backdrop-blur-xl transition-[scale,border-color,background-color] duration-200 outline-none hover:border-accent/35 hover:bg-accent/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98] disabled:opacity-40"
                 >
-                  {suggestion}
+                  <span
+                    aria-hidden
+                    className="mt-1 size-2.5 shrink-0 rotate-45 rounded-drop bg-accent transition-transform duration-300 group-hover:scale-125"
+                  />
+                  <span className="flex-1 text-sm leading-snug text-fg">{suggestion}</span>
+                  <ArrowRightIcon className="mt-0.5 size-4 shrink-0 text-muted transition-[translate,color] duration-200 group-hover:translate-x-0.5 group-hover:text-accent" />
                 </button>
               </li>
             ))}
@@ -241,14 +250,27 @@ export function BrainChat({
             ),
           )}
           {pending ? (
-            <li className="flex gap-3" aria-busy>
+            <li className="flex animate-rise gap-3 motion-reduce:animate-none" aria-busy>
               <FluidEntity size="sm" lively listening className="size-9 shrink-0" />
-              <div className="flex min-w-0 flex-col gap-2 pt-1.5">
-                <p role="status" className="text-xs font-medium text-accent">
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <p
+                  role="status"
+                  className="flex items-center gap-2 pt-2 text-xs font-medium text-accent"
+                >
+                  {/* Trois gouttes qui pulsent : le cerveau cherche. */}
+                  <span aria-hidden className="flex gap-1">
+                    {[0, 1, 2].map((i) => (
+                      <span
+                        key={i}
+                        className="size-1.5 animate-pulse rounded-full bg-accent [animation-delay:calc(var(--i)*180ms)]"
+                        style={{ "--i": i } as CSSProperties}
+                      />
+                    ))}
+                  </span>
                   {statusLabel}
                 </p>
                 {pendingText ? (
-                  <div className="text-[0.9375rem] leading-relaxed text-fg">
+                  <div className={ANSWER_BUBBLE}>
                     <AnswerText text={pendingText} />
                   </div>
                 ) : null}
@@ -340,8 +362,8 @@ export function BrainChat({
 
 function UserBubble({ text, label }: { text: string; label: string }) {
   return (
-    <li className="flex justify-end">
-      <p className="max-w-[85%] rounded-4xl rounded-br-lg bg-accent/15 px-5 py-3 text-[0.9375rem] leading-relaxed whitespace-pre-wrap text-fg">
+    <li className="flex animate-rise justify-end motion-reduce:animate-none">
+      <p className="max-w-[85%] rounded-4xl rounded-br-lg border border-accent/20 bg-accent/15 px-5 py-3 text-[0.9375rem] leading-relaxed whitespace-pre-wrap text-fg">
         <span className="sr-only">{label} : </span>
         {text}
       </p>
@@ -352,11 +374,11 @@ function UserBubble({ text, label }: { text: string; label: string }) {
 function AssistantMessage({ message, onAct }: { message: ChatMessage; onAct: () => void }) {
   const t = useTranslations("brain");
   return (
-    <li className="flex gap-3">
+    <li className="flex animate-rise gap-3 motion-reduce:animate-none">
       <FluidEntity size="sm" className="size-9 shrink-0" />
-      <div className="flex min-w-0 flex-1 flex-col gap-3 pt-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
         <span className="sr-only">{t("fluid")} :</span>
-        <div className="text-[0.9375rem] leading-relaxed text-fg">
+        <div className={ANSWER_BUBBLE}>
           <AnswerText text={message.content} />
         </div>
 
