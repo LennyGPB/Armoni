@@ -114,6 +114,8 @@
   --animate-chip-live: chip-morph 6s ease-in-out infinite;
   /* Fil liquide entre deux puces : se dessine d'un bout à l'autre */
   --animate-draw: draw 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Icônes des modules qui défilent dans l'entité (onboarding) */
+  --animate-icon-cycle: icon-cycle 12s ease-in-out infinite both;
   /* Entité mise en avant (accueil) : flotte doucement */
   --animate-float: float 6s ease-in-out infinite;
   /* Cellule vivante : la forme du bloc ondule très lentement */
@@ -129,10 +131,6 @@
   /* Entité mise en avant : ondulation nettement visible */
   --animate-morph-lively: morph-lively 9s ease-in-out infinite;
   /* Accueil : banque de trajets de l'entité sur tout l'écran (départ et arrivée identiques) */
-  --animate-roam-a: roam-a 15s ease-in-out infinite;
-  --animate-roam-b: roam-b 17s ease-in-out infinite;
-  --animate-roam-c: roam-c 14s ease-in-out infinite;
-  --animate-roam-d: roam-d 16s ease-in-out infinite;
   /* Sélection : rebond élastique, puis ondulation */
   --animate-chip-select:
     squish-in 0.45s cubic-bezier(0.3, 1.3, 0.5, 1), chip-morph 6s ease-in-out 0.45s infinite;
@@ -444,89 +442,24 @@
     }
   }
 
-  /* Trajets : le long d'un bord en rétrécissant, plongée derrière le bouton en grossissant. */
-  @keyframes roam-a {
-    0%,
+  /* Icônes des modules dans l'entité : émerge de la matière, puis se dissout (6 icônes, 2 s chacune). */
+  @keyframes icon-cycle {
+    0% {
+      opacity: 0;
+      transform: translateY(30%) scale(0.5);
+      filter: blur(6px);
+    }
+    4%,
+    14% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+    18%,
     100% {
-      transform: translate(0, 0) scale(1);
-    }
-    15% {
-      transform: translate(28vw, 4vh) scale(1.25);
-    }
-    32% {
-      transform: translate(40vw, 36vh) scale(0.55);
-    }
-    48% {
-      transform: translate(6vw, 64vh) scale(1.5);
-    }
-    64% {
-      transform: translate(-40vw, 38vh) scale(0.55);
-    }
-    82% {
-      transform: translate(-24vw, 3vh) scale(1.15);
-    }
-  }
-
-  @keyframes roam-b {
-    0%,
-    100% {
-      transform: translate(0, 0) scale(1);
-    }
-    12% {
-      transform: translate(-30vw, -2vh) scale(0.7);
-    }
-    28% {
-      transform: translate(30vw, -3vh) scale(0.85);
-    }
-    44% {
-      transform: translate(40vw, 32vh) scale(0.5);
-    }
-    62% {
-      transform: translate(0, 66vh) scale(1.75);
-    }
-    80% {
-      transform: translate(-40vw, 30vh) scale(0.55);
-    }
-  }
-
-  @keyframes roam-c {
-    0%,
-    100% {
-      transform: translate(0, 0) scale(1);
-    }
-    20% {
-      transform: translate(-22vw, 2vh) scale(1.35);
-    }
-    40% {
-      transform: translate(20vw, -3vh) scale(0.8);
-    }
-    55% {
-      transform: translate(40vw, 22vh) scale(0.55);
-    }
-    72% {
-      transform: translate(10vw, 64vh) scale(1.3);
-    }
-    87% {
-      transform: translate(-38vw, 24vh) scale(0.6);
-    }
-  }
-
-  @keyframes roam-d {
-    0%,
-    100% {
-      transform: translate(0, 0) scale(1);
-    }
-    18% {
-      transform: translate(0, 2vh) scale(1.6);
-    }
-    36% {
-      transform: translate(-40vw, 22vh) scale(0.6);
-    }
-    56% {
-      transform: translate(-6vw, 66vh) scale(1.6);
-    }
-    76% {
-      transform: translate(40vw, 26vh) scale(0.6);
+      opacity: 0;
+      transform: translateY(-25%) scale(1.3);
+      filter: blur(6px);
     }
   }
 

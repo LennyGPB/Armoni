@@ -62,7 +62,7 @@
     "retry": "Réessayer",
     "other": "Autre",
     "welcome": {
-      "title": "Salut, je suis FLUID. On fait connaissance ?",
+      "title": "On prépare ton espace ensemble ?",
       "cta": "On commence"
     },
     "identity": {
@@ -143,7 +143,7 @@
     "count": "{active} sur {total} actifs",
     "active": "Actifs",
     "discover": "À découvrir",
-    "discoverHint": "Active un module en un tap. Tu pourras régler ses réponses dans ton profil.",
+    "discoverHint": "Active un module en un tap.",
     "enable": "Activer {name}",
     "enabled": "{name} activé",
     "settings": "Réglages",
@@ -154,7 +154,15 @@
     "dragStart": "{name} sélectionné.",
     "dragOver": "{name} en position {position}.",
     "dragEnd": "{name} posé en position {position}.",
-    "dragCancel": "Déplacement de {name} annulé."
+    "dragCancel": "Déplacement de {name} annulé.",
+    "edit": "Modifier",
+    "editDone": "OK",
+    "remove": "Retirer {name}",
+    "removeTitle": "Retirer {name} ?",
+    "removeHint": "Le module disparaît de ton accueil. Tes données sont gardées : tu le retrouves en le réactivant.",
+    "removeYes": "Retirer",
+    "removeNo": "Annuler",
+    "removeError": "Impossible de retirer ce module. Réessaie."
   },
   "brain": {
     "title": "Mon cerveau",
@@ -824,6 +832,15 @@
       "ACTIVITY": "Activité",
       "TRANSPORT": "Transport",
       "OTHER": "Autre"
+    },
+    "moduleOffer": {
+      "intro": "Ça, je peux le ranger si tu actives le bon module.",
+      "open": "Activer le module {name}",
+      "belongs": "Ça va dans {name}",
+      "enable": "Activer",
+      "later": "Pas maintenant",
+      "hint": "Je range ton message juste après.",
+      "error": "Impossible d'activer le module. Réessaie."
     }
   },
   "dumps": {

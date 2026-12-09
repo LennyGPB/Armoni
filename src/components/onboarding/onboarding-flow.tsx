@@ -49,7 +49,7 @@ import {
 import { MODULE_TONE_CLASSES } from "@/modules/tone-classes";
 import type { OnboardingHighlight } from "@/modules/types";
 
-import { RoamingEntity } from "./roaming-entity";
+import { OnboardingEntity } from "./onboarding-entity";
 import { StepProgress } from "./step-progress";
 
 export type OnboardingInitial = {
@@ -286,8 +286,8 @@ export function OnboardingFlow({ initial }: { initial: OnboardingInitial }) {
 
   return (
     <div className="flex min-h-dvh w-full flex-col">
-      {/* L'entité accompagne tout le parcours ; sur la génération, c'est la grande entité centrale. */}
-      {step !== "generate" ? <RoamingEntity compact={step !== "welcome"} /> : null}
+      {/* L'entité reste en haut sur tout le parcours ; sur la génération, c'est la grande entité centrale. */}
+      {step !== "generate" ? <OnboardingEntity compact={step !== "welcome"} /> : null}
       {/* Barre du haut : retour, progression liquide, compteur. */}
       {/* Masquée sur l'accueil : l'entité y occupe tout l'écran. */}
       <div
@@ -342,7 +342,7 @@ export function OnboardingFlow({ initial }: { initial: OnboardingInitial }) {
         {step === "generate" ? (
           <FluidEntity size="xl" lively listening={generating} className="mx-auto my-4" />
         ) : null}
-        {/* Accueil : l'entité se balade en fond ; on lui laisse la place en haut. */}
+        {/* Accueil : on laisse la place à l'entité en haut. */}
         {step === "welcome" ? <div aria-hidden className="h-[26vh] shrink-0" /> : null}
 
         <header className={cn("flex flex-col gap-3", centered && "items-center")}>
@@ -431,7 +431,7 @@ export function OnboardingFlow({ initial }: { initial: OnboardingInitial }) {
       </section>
 
       {step !== "generate" ? (
-        <div className="sticky bottom-0 z-20 -mx-5 bg-bg/85 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur-md">
+        <div className="sticky bottom-0 z-20 -mx-5 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <Button
             size="lg"
             variant={skippable ? "secondary" : "primary"}

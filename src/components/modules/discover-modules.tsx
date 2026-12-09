@@ -4,12 +4,13 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 
-import { BlobPlus } from "@/components/ui/blob-plus";
+import { ModuleIcon3D } from "@/components/home/module-icon-3d";
+import { BlobAction } from "@/components/ui/blob-check";
+import { PlusIcon } from "@/components/ui/icons";
 import { toggleModule } from "@/lib/actions/profile";
 import { cn } from "@/lib/utils";
 import type { ModuleKey } from "@/modules/keys";
 import { MODULES } from "@/modules/registry";
-import { MODULE_TONE_CLASSES } from "@/modules/tone-classes";
 
 export type DiscoverItem = {
   key: ModuleKey;
@@ -19,7 +20,7 @@ export type DiscoverItem = {
   soon: boolean;
 };
 
-/** Modules inactifs : une ligne par module, activable d'un tap (le « + » en goutte). */
+/** Modules inactifs : une ligne par module (bulle 3D, nom, description), activable d'un tap. */
 export function DiscoverModules({ items }: { items: DiscoverItem[] }) {
   const t = useTranslations("modules");
   const router = useRouter();
@@ -42,8 +43,7 @@ export function DiscoverModules({ items }: { items: DiscoverItem[] }) {
     <div className="flex flex-col gap-3">
       <ul className="flex flex-col gap-3">
         {items.map((item, index) => {
-          const colors = MODULE_TONE_CLASSES[MODULES[item.key].tone];
-          const Icon = MODULES[item.key].icon;
+          const def = MODULES[item.key];
           return (
             <li
               key={item.key}
@@ -63,26 +63,9 @@ export function DiscoverModules({ items }: { items: DiscoverItem[] }) {
                 disabled={pendingKey !== null}
                 aria-label={t("enable", { name: item.name })}
                 onClick={() => enable(item.key)}
-                className="group flex w-full items-center gap-4 rounded-4xl bg-surface p-4 pr-3 text-left inset-shadow-glass transition-[scale] duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.99] disabled:cursor-wait motion-reduce:transition-none"
+                className="group flex w-full items-center gap-4 rounded-4xl border border-fg/12 py-3 pr-3 pl-3.5 text-left transition-colors outline-none hover:bg-fg/4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait motion-reduce:transition-none"
               >
-                <span
-                  className={cn("relative grid size-12 shrink-0 place-items-center", colors.text)}
-                >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "absolute inset-0 animate-blob rounded-blob motion-reduce:animate-none",
-                      colors.soft,
-                      [
-                        "",
-                        "[animation-delay:-2s]",
-                        "[animation-delay:-4s]",
-                        "[animation-delay:-5s]",
-                      ][index % 4],
-                    )}
-                  />
-                  <Icon className="relative size-5" />
-                </span>
+                <ModuleIcon3D tone={def.tone} icon={def.icon} className="size-12 shrink-0" />
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="flex items-center gap-2">
                     <span className="font-display text-lg font-semibold tracking-tight">
@@ -94,11 +77,14 @@ export function DiscoverModules({ items }: { items: DiscoverItem[] }) {
                       </span>
                     ) : null}
                   </span>
-                  <span className="line-clamp-2 text-sm text-muted">{item.description}</span>
+                  <span className="line-clamp-2 text-sm leading-snug text-muted">
+                    {item.description}
+                  </span>
                 </span>
-                <BlobPlus
+                <BlobAction
+                  tone={def.tone}
+                  icon={PlusIcon}
                   className={cn(
-                    "group-hover:rotate-90",
                     pendingKey === item.key && "animate-pulse motion-reduce:animate-none",
                   )}
                 />

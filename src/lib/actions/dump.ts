@@ -10,7 +10,7 @@ import { defaultTimeZone, isTimeZone, TIME_ZONE_COOKIE } from "@/i18n/config";
 import { recordAiCall } from "@/lib/ai/calls";
 import { getUserContext } from "@/lib/ai/context";
 import { actionToItem } from "@/lib/ai/dump/items";
-import { runDump, summarizeActions } from "@/lib/ai/dump/run";
+import { runDump, summarizeActions, type ModuleSuggestion } from "@/lib/ai/dump/run";
 import {
   isModuleAction,
   isSuggestionAction,
@@ -38,7 +38,13 @@ export type DumpActionError =
   "unauthorized" | "empty" | "too_long" | "quota" | "not_found" | "invalid_actions" | AiErrorCode;
 
 export type CreateDumpResult =
-  | { ok: true; dumpId: string; actions: ProposedAction[]; dropped: number }
+  | {
+      ok: true;
+      dumpId: string;
+      actions: ProposedAction[];
+      dropped: number;
+      moduleSuggestions: ModuleSuggestion[];
+    }
   | { ok: false; error: DumpActionError };
 
 export type ConfirmDumpResult =
@@ -165,7 +171,13 @@ export async function createDump(raw: unknown): Promise<CreateDumpResult> {
       status: actions.length > 0 ? "PENDING" : "CANCELLED",
     },
   });
-  return { ok: true, dumpId: dump.id, actions, dropped: result.dropped };
+  return {
+    ok: true,
+    dumpId: dump.id,
+    actions,
+    dropped: result.dropped,
+    moduleSuggestions: result.moduleSuggestions,
+  };
 }
 
 const confirmDumpInput = z.object({

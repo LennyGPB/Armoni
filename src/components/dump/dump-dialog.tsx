@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, useTransition, type KeyboardEvent } from "react";
 
@@ -9,16 +10,24 @@ import { ArrowRightIcon, CheckIcon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/sheet";
 import { BareTextarea } from "@/components/ui/bare-textarea";
 import { cancelDump, confirmDump, createDump, type DumpActionError } from "@/lib/actions/dump";
+import type { ModuleSuggestion } from "@/lib/ai/dump/run";
 import { MAX_INPUT_LENGTH, proposedActionSchema } from "@/lib/ai/dump/schemas";
 import { cn } from "@/lib/utils";
 
 import { ActionCard, toDraft, type DraftAction } from "./action-card";
+import { ModuleOffers } from "./module-offer";
 import { SuggestionCard } from "./suggestion-card";
 
 type Phase =
   | { kind: "compose" }
-  | { kind: "review"; dumpId: string; drafts: DraftAction[]; dropped: number }
-  | { kind: "empty" };
+  | {
+      kind: "review";
+      dumpId: string;
+      drafts: DraftAction[];
+      dropped: number;
+      modules: ModuleSuggestion[];
+    }
+  | { kind: "empty"; modules: ModuleSuggestion[] };
 
 type DumpDialogProps = {
   open: boolean;
@@ -44,6 +53,7 @@ export type DumpPrefill = {
  */
 export function DumpDialog({ open, onClose, onConfirmed, prefill }: DumpDialogProps) {
   const t = useTranslations("dump");
+  const router = useRouter();
   const titleId = useId();
   const [text, setText] = useState("");
   const [phase, setPhase] = useState<Phase>({ kind: "compose" });
@@ -77,8 +87,9 @@ export function DumpDialog({ open, onClose, onConfirmed, prefill }: DumpDialogPr
               dumpId: result.dumpId,
               drafts: result.actions.map(toDraft),
               dropped: result.dropped,
+              modules: result.moduleSuggestions,
             }
-          : { kind: "empty" },
+          : { kind: "empty", modules: result.moduleSuggestions },
       );
     });
   }
@@ -106,6 +117,13 @@ export function DumpDialog({ open, onClose, onConfirmed, prefill }: DumpDialogPr
     if (phase.kind === "review") void cancelDump(phase.dumpId);
     setError(null);
     setPhase({ kind: "compose" });
+  }
+
+  /** Module activé depuis une suggestion : on relance le rangement du même texte. */
+  function onModuleEnabled() {
+    if (phase.kind === "review") void cancelDump(phase.dumpId);
+    router.refresh();
+    analyze();
   }
 
   function cancelAll() {
@@ -216,13 +234,23 @@ export function DumpDialog({ open, onClose, onConfirmed, prefill }: DumpDialogPr
           </p>
         </div>
       ) : phase.kind === "empty" ? (
-        <div className="flex animate-rise flex-col items-center gap-6 py-8 text-center motion-reduce:animate-none">
-          <FluidEntity size="md" />
-          <p className="max-w-sm text-pretty text-soft">{t("empty")}</p>
-        </div>
+        phase.modules.length > 0 ? (
+          <div className="flex animate-rise flex-col gap-4 motion-reduce:animate-none">
+            <p className="text-soft">{t("moduleOffer.intro")}</p>
+            <ModuleOffers suggestions={phase.modules} onEnabled={onModuleEnabled} />
+          </div>
+        ) : (
+          <div className="flex animate-rise flex-col items-center gap-6 py-8 text-center motion-reduce:animate-none">
+            <FluidEntity size="md" />
+            <p className="max-w-sm text-pretty text-soft">{t("empty")}</p>
+          </div>
+        )
       ) : (
         <div className="flex flex-col gap-4">
           <p className="text-sm text-soft">{t("reviewHint")}</p>
+          {phase.modules.length > 0 ? (
+            <ModuleOffers suggestions={phase.modules} onEnabled={onModuleEnabled} />
+          ) : null}
           {phase.dropped > 0 ? (
             <p className="text-sm text-muted">{t("dropped", { count: phase.dropped })}</p>
           ) : null}

@@ -36,6 +36,7 @@ import {
   type Rhythm,
   type ToneKey,
 } from "@/lib/profile/options";
+import { ModuleIcon3D } from "@/components/home/module-icon-3d";
 import { cn } from "@/lib/utils";
 import { MODULE_LIST, type ModuleKey, type ModuleTone } from "@/modules/registry";
 
@@ -369,7 +370,7 @@ export function ToneField({
               />
               <span className="relative flex flex-col gap-4">
                 <span className="flex items-center justify-between">
-                  <Icon className="size-6 text-accent" />
+                  <ModuleIcon3D tone="entity" icon={Icon} className="size-12" />
                   <span
                     aria-hidden
                     className="grid size-6 place-items-center rounded-full border border-border text-on-accent transition-colors group-aria-pressed:border-accent group-aria-pressed:bg-accent motion-reduce:transition-none"
@@ -427,16 +428,6 @@ const TONE_TEXT: Record<ModuleTone, string> = {
   budget: "text-module-budget",
 };
 
-/** Pastille d'icône aux couleurs du module. */
-const TONE_PASTILLE: Record<ModuleTone, string> = {
-  read: "bg-module-read/14 text-module-read",
-  food: "bg-module-food/14 text-module-food",
-  trip: "bg-module-trip/14 text-module-trip",
-  sport: "bg-module-sport/14 text-module-sport",
-  routine: "bg-module-routine/14 text-module-routine",
-  budget: "bg-module-budget/14 text-module-budget",
-};
-
 export function moduleToneText(tone: ModuleTone): string {
   return TONE_TEXT[tone];
 }
@@ -486,14 +477,7 @@ export function ModulesField({
               onChange(pressed ? value.filter((k) => k !== module.key) : [...value, module.key])
             }
           >
-            <span
-              className={cn(
-                "grid size-12 shrink-0 place-items-center rounded-full",
-                TONE_PASTILLE[module.tone],
-              )}
-            >
-              <Icon className="size-6" />
-            </span>
+            <ModuleIcon3D tone={module.tone} icon={Icon} className="size-12 shrink-0" />
             <span className="flex min-w-0 flex-col gap-0.5">
               <span className="font-display text-lg font-semibold tracking-tight">
                 {lookupMessage(messages, `registry.${module.key}.name`)}

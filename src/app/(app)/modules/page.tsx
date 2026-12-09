@@ -1,6 +1,5 @@
 import { connection } from "next/server";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
@@ -8,7 +7,6 @@ import { DiscoverModules, type DiscoverItem } from "@/components/modules/discove
 import { ModuleCard } from "@/components/home/module-card";
 import { SortableModules } from "@/components/modules/sortable-modules";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
-import { SECTION_ACTION } from "@/components/ui/section-header";
 import { lookupMessage } from "@/i18n/lookup";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -74,18 +72,9 @@ export default async function ModulesPage() {
       </header>
 
       <section aria-labelledby="modules-active" className="flex flex-col gap-3">
-        <div className="flex items-baseline justify-between">
-          <h2
-            id="modules-active"
-            className="text-xs font-semibold tracking-[0.2em] text-muted uppercase"
-          >
-            {t("active")}
-          </h2>
-          <Link href="/profile" className={SECTION_ACTION}>
-            {t("settings")}
-          </Link>
-        </div>
         <SortableModules
+          titleId="modules-active"
+          title={t("active")}
           items={active.map((key) => {
             const HomeCard = MODULE_SERVER[key]?.HomeCard;
             return {

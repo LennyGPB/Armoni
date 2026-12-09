@@ -20,6 +20,8 @@ import {
   travelToolInputSchemas,
 } from "@/modules/travel/dump/definitions";
 
+import { MODULE_KEYS } from "@/modules/keys";
+
 import { dateRefSchema } from "./dates";
 import { MEAL_MOMENTS, PRIORITIES, PROFILE_FIELDS, TOOL_NAMES, type ToolName } from "./schemas";
 
@@ -207,3 +209,22 @@ export function buildDumpTools(allowed: ReadonlySet<ToolName>): ToolSet {
   }
   return tools;
 }
+
+/**
+ * Outil à part (pas une action) : une partie du message relève d'un module désactivé.
+ * Proposé seulement si l'utilisateur a au moins un module éteint ; le serveur filtre le reste.
+ */
+export const SUGGEST_MODULE_TOOL_NAME = "suggestModule";
+
+export const suggestModuleInputSchema = z.object({
+  module: z.enum(MODULE_KEYS).describe("The module that is turned off and would handle it."),
+  excerpt: z
+    .string()
+    .describe("The part of the message it concerns, short, in the user's words (max ~8 words)."),
+});
+
+export const SUGGEST_MODULE_TOOL = tool({
+  description:
+    "Part of the message belongs to a module the user has turned OFF (READING books, FOOD meals and groceries, TRAVEL trips, SPORT workouts, ROUTINES habits, BUDGET spending and savings). Call once per module concerned. The user will be offered to turn it on.",
+  inputSchema: suggestModuleInputSchema,
+});

@@ -62,7 +62,7 @@
     "retry": "Try again",
     "other": "Other",
     "welcome": {
-      "title": "Hi, I'm FLUID. Shall we get to know each other?",
+      "title": "Shall we set up your space together?",
       "cta": "Let's start"
     },
     "identity": {
@@ -143,7 +143,7 @@
     "count": "{active} of {total} active",
     "active": "Active",
     "discover": "Discover",
-    "discoverHint": "Turn a module on in one tap. You can adjust its answers in your profile.",
+    "discoverHint": "Turn on a module in one tap.",
     "enable": "Turn on {name}",
     "enabled": "{name} turned on",
     "settings": "Settings",
@@ -154,7 +154,15 @@
     "dragStart": "Picked up {name}.",
     "dragOver": "{name} moved to position {position}.",
     "dragEnd": "{name} dropped at position {position}.",
-    "dragCancel": "Moving {name} cancelled."
+    "dragCancel": "Moving {name} cancelled.",
+    "edit": "Edit",
+    "editDone": "Done",
+    "remove": "Remove {name}",
+    "removeTitle": "Remove {name}?",
+    "removeHint": "The module leaves your home. Your data is kept: turn it back on to find it again.",
+    "removeYes": "Remove",
+    "removeNo": "Cancel",
+    "removeError": "Couldn't remove this module. Try again."
   },
   "brain": {
     "title": "My brain",
@@ -824,6 +832,15 @@
       "ACTIVITY": "Activity",
       "TRANSPORT": "Transport",
       "OTHER": "Other"
+    },
+    "moduleOffer": {
+      "intro": "I can sort this if you turn on the right module.",
+      "open": "Turn on the {name} module",
+      "belongs": "This goes in {name}",
+      "enable": "Turn on",
+      "later": "Not now",
+      "hint": "I'll sort your message right after.",
+      "error": "Couldn't turn on the module. Try again."
     }
   },
   "dumps": {

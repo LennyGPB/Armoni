@@ -40,7 +40,7 @@ Amounts
 - Use a dot as decimal separator (12,50 € → 12.5). Map currency symbols to ISO codes (€ → EUR, $ → USD, £ → GBP); null when no currency is stated.
 
 Active modules
-- You only receive the tools of the modules the user has turned on. If part of the message belongs to a module that is off (for example a workout when there is no logWorkout tool), turn it into createTask only if it is something to do later; otherwise leave it out. Never force it into another tool.
+- You only receive the tools of the modules the user has turned on. If part of the message belongs to a module that is off (for example a workout when there is no logWorkout tool), call suggestModule for that module (once per module) and do not force that part into another tool. Turn it into createTask too only if it is clearly something to do later.
 
 Profile updates
 - The user's profile is given below. When the user states something lasting about themselves that is new compared with that profile (a new job or situation, a new life goal, a new passion, a new daily rhythm), also call suggestProfileUpdate, once per change, in addition to any other action.
