@@ -11,7 +11,8 @@ import { BareTextarea } from "@/components/ui/bare-textarea";
 import { Button } from "@/components/ui/button";
 import { ChipGroup } from "@/components/ui/chip-group";
 import { FluidEntity } from "@/components/ui/fluid-entity";
-import { ArrowRightIcon, CheckIcon, SparkIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, CheckIcon, LeafIcon, ListIcon, SparkIcon } from "@/components/ui/icons";
+import { BLOCK_TONES, LinkedBlocks, ToneBlock } from "@/components/ui/tone-block";
 import { cn } from "@/lib/utils";
 import { weekdayShort } from "@/modules/routines/format";
 
@@ -139,12 +140,9 @@ export function TonightIdeas() {
     );
   if (ideas.length === 0) return <p className="text-sm text-muted">{t("ideasFailed")}</p>;
   return (
-    <ul className="flex flex-col gap-2">
+    <ul className="flex flex-col divide-y divide-border border-t border-fg/8">
       {ideas.map((idea) => (
-        <li
-          key={idea.title}
-          className="animate-rise rounded-3xl bg-fg/4 px-4 py-3 motion-reduce:animate-none"
-        >
+        <li key={idea.title} className="animate-rise py-3 motion-reduce:animate-none">
           <p className="font-medium">{idea.title}</p>
           <p className="text-xs text-muted">
             {idea.minutes} min ·{" "}
@@ -164,7 +162,12 @@ export function FoodPlanStarter() {
   const t = useTranslations("food.empty");
   const { pending, failed, run } = useRun();
   return (
-    <section className="flex flex-col items-center gap-6 rounded-4xl bg-surface px-6 py-10 text-center inset-shadow-glass">
+    <section
+      className={cn(
+        "flex flex-col items-center gap-6 rounded-4xl border px-6 py-10 text-center",
+        BLOCK_TONES.food.border,
+      )}
+    >
       <FluidEntity size="lg" listening lively={pending} />
       <div className="flex flex-col gap-2">
         <h2 className="font-display text-2xl font-semibold tracking-tight">
@@ -194,7 +197,7 @@ export function WeekChange() {
     return (
       <div
         role="status"
-        className="flex items-center gap-5 rounded-4xl bg-surface p-6 inset-shadow-glass"
+        className={cn("flex items-center gap-5 rounded-4xl border p-6", BLOCK_TONES.food.border)}
       >
         <FluidEntity size="md" listening lively className="shrink-0" />
         <p className="font-display text-lg font-semibold tracking-tight text-soft">
@@ -203,48 +206,42 @@ export function WeekChange() {
       </div>
     );
   return (
-    <section
-      aria-labelledby={`${uid}-title`}
-      className="flex flex-col gap-4 rounded-4xl bg-surface p-5 inset-shadow-glass"
-    >
-      <div className="flex flex-col gap-1">
-        <h2 id={`${uid}-title`} className="font-display text-lg font-semibold tracking-tight">
-          {t("title")}
-        </h2>
+    <ToneBlock tone="food" icon={SparkIcon} title={t("title")} titleId={`${uid}-title`}>
+      <div className="flex flex-col gap-4 pt-1 pb-4">
         <p className="text-sm text-muted">{t("hint")}</p>
+        <BareTextarea
+          id={`${uid}-change`}
+          label={t("title")}
+          placeholder={t("placeholder")}
+          rows={2}
+          maxLength={300}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+        {failed ? (
+          <p role="alert" className="rounded-2xl bg-danger/10 px-4 py-3 text-sm text-danger">
+            {t("failed")}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap justify-between gap-2">
+          <Button variant="ghost" onClick={() => run(() => generatePlanAction(null))}>
+            <SparkIcon />
+            {t("regenerate")}
+          </Button>
+          <Button
+            onClick={() =>
+              run(
+                () => generatePlanAction(text.trim()),
+                () => setText(""),
+              )
+            }
+            disabled={!text.trim()}
+          >
+            {t("apply")}
+          </Button>
+        </div>
       </div>
-      <BareTextarea
-        id={`${uid}-change`}
-        label={t("title")}
-        placeholder={t("placeholder")}
-        rows={2}
-        maxLength={300}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
-      {failed ? (
-        <p role="alert" className="rounded-2xl bg-danger/10 px-4 py-3 text-sm text-danger">
-          {t("failed")}
-        </p>
-      ) : null}
-      <div className="flex flex-wrap justify-between gap-2">
-        <Button variant="ghost" onClick={() => run(() => generatePlanAction(null))}>
-          <SparkIcon />
-          {t("regenerate")}
-        </Button>
-        <Button
-          onClick={() =>
-            run(
-              () => generatePlanAction(text.trim()),
-              () => setText(""),
-            )
-          }
-          disabled={!text.trim()}
-        >
-          {t("apply")}
-        </Button>
-      </div>
-    </section>
+    </ToneBlock>
   );
 }
 
@@ -272,84 +269,83 @@ export function FoodPreferences(props: {
     setSaved(false);
   };
   return (
-    <section aria-labelledby={`${uid}-title`} className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h2 id={`${uid}-title`} className="font-display text-xl font-semibold tracking-tight">
-          {t("title")}
-        </h2>
+    <ToneBlock tone="food" icon={LeafIcon} title={t("title")} titleId={`${uid}-title`}>
+      <div className="flex flex-col gap-6 pt-1 pb-4">
         <p className="text-sm text-muted">{t("hint")}</p>
-      </div>
-      <ChipGroup
-        legend={t("people")}
-        compact
-        options={[1, 2, 3, 4, 5, 6].map((n) => ({ value: String(n), label: String(n) }))}
-        value={[form.people]}
-        onChange={(next) => next[0] && set({ people: next[0] })}
-      />
-      <ChipGroup
-        legend={t("slots")}
-        compact
-        options={(["DINNER", "LUNCH", "BOTH"] as const).map((value) => ({
-          value,
-          label: t(`slotOptions.${value}`),
-        }))}
-        value={[form.slots]}
-        onChange={(next) => {
-          if (next[0] === "DINNER" || next[0] === "LUNCH" || next[0] === "BOTH")
-            set({ slots: next[0] });
-        }}
-      />
-      <BareInput
-        id={`${uid}-likes`}
-        label={t("likes")}
-        placeholder={t("likesPlaceholder")}
-        value={form.likes}
-        maxLength={300}
-        onChange={(e) => set({ likes: e.target.value })}
-      />
-      <BareInput
-        id={`${uid}-dislikes`}
-        label={t("dislikes")}
-        placeholder={t("dislikesPlaceholder")}
-        value={form.dislikes}
-        maxLength={300}
-        onChange={(e) => set({ dislikes: e.target.value })}
-      />
-      <BareInput
-        id={`${uid}-budget`}
-        label={t("budget")}
-        placeholder={t("budget")}
-        inputMode="decimal"
-        value={form.budget}
-        onChange={(e) => set({ budget: e.target.value.replace(/[^\d.,]/g, "").replace(",", ".") })}
-      />
-      <div className="flex items-center gap-3">
-        <Button
-          loading={pending}
-          onClick={() =>
-            run(
-              () =>
-                updateFoodSettings({
-                  people: Number(form.people),
-                  slots: form.slots,
-                  likes: form.likes.trim() || null,
-                  dislikes: form.dislikes.trim() || null,
-                  groceryBudget: Number(form.budget) > 0 ? Number(form.budget) : null,
-                }),
-              () => setSaved(true),
-            )
+        <ChipGroup
+          legend={t("people")}
+          compact
+          options={[1, 2, 3, 4, 5, 6].map((n) => ({ value: String(n), label: String(n) }))}
+          value={[form.people]}
+          onChange={(next) => next[0] && set({ people: next[0] })}
+        />
+        <ChipGroup
+          legend={t("slots")}
+          compact
+          options={(["DINNER", "LUNCH", "BOTH"] as const).map((value) => ({
+            value,
+            label: t(`slotOptions.${value}`),
+          }))}
+          value={[form.slots]}
+          onChange={(next) => {
+            if (next[0] === "DINNER" || next[0] === "LUNCH" || next[0] === "BOTH")
+              set({ slots: next[0] });
+          }}
+        />
+        <BareInput
+          id={`${uid}-likes`}
+          label={t("likes")}
+          placeholder={t("likesPlaceholder")}
+          value={form.likes}
+          maxLength={300}
+          onChange={(e) => set({ likes: e.target.value })}
+        />
+        <BareInput
+          id={`${uid}-dislikes`}
+          label={t("dislikes")}
+          placeholder={t("dislikesPlaceholder")}
+          value={form.dislikes}
+          maxLength={300}
+          onChange={(e) => set({ dislikes: e.target.value })}
+        />
+        <BareInput
+          id={`${uid}-budget`}
+          label={t("budget")}
+          placeholder={t("budget")}
+          inputMode="decimal"
+          value={form.budget}
+          onChange={(e) =>
+            set({ budget: e.target.value.replace(/[^\d.,]/g, "").replace(",", ".") })
           }
-        >
-          {t("save")}
-        </Button>
-        {saved ? (
-          <span role="status" className="flex items-center gap-1.5 text-sm text-accent">
-            <CheckIcon className="size-4" />
-            {t("saved")}
-          </span>
-        ) : null}
+        />
+        <div className="flex items-center gap-3">
+          <Button
+            loading={pending}
+            onClick={() =>
+              run(
+                () =>
+                  updateFoodSettings({
+                    people: Number(form.people),
+                    slots: form.slots,
+                    likes: form.likes.trim() || null,
+                    dislikes: form.dislikes.trim() || null,
+                    groceryBudget: Number(form.budget) > 0 ? Number(form.budget) : null,
+                  }),
+                () => setSaved(true),
+              )
+            }
+          >
+            {t("save")}
+          </Button>
+          {saved ? (
+            <span role="status" className="flex items-center gap-1.5 text-sm text-accent">
+              <CheckIcon className="size-4" />
+              {t("saved")}
+            </span>
+          ) : null}
+        </div>
       </div>
-    </section>
+    </ToneBlock>
   );
 }
 
@@ -463,65 +459,75 @@ export function ShoppingList({ items }: { items: ShoppingView[] }) {
       </form>
 
       {toBuy.length === 0 ? <p className="text-sm text-muted">{t("empty")}</p> : null}
-      {AISLES.map((aisle) => {
-        const lines = toBuy.filter((i) => i.aisle === aisle);
-        if (lines.length === 0) return null;
-        return (
-          <section
-            key={aisle}
-            className="flex flex-col gap-1 rounded-4xl bg-surface px-5 py-3 inset-shadow-glass"
-          >
-            <h2 className="pt-1 pb-1 text-xs font-semibold tracking-[0.2em] text-module-food uppercase">
-              {t(`aisles.${aisle}`)}
-            </h2>
-            <ul className="flex flex-col divide-y divide-border">
-              {lines.map((item) => (
-                <li key={item.id} className="flex items-center gap-3 py-2">
-                  <button
-                    type="button"
-                    aria-pressed={item.checked}
-                    aria-label={t("check", { name: item.name })}
-                    onClick={() => toggle(item, "checked")}
-                    className="group flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-accent"
-                  >
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "grid size-8 shrink-0 place-items-center rounded-full border transition-colors motion-reduce:transition-none",
-                        item.checked
-                          ? "border-transparent bg-module-food text-on-accent"
-                          : "border-border bg-fg/4 group-hover:border-module-food/40",
-                      )}
-                    >
-                      {item.checked ? (
-                        <CheckIcon className="size-4 animate-pop motion-reduce:animate-none" />
-                      ) : null}
-                    </span>
-                    <span
-                      className={cn(
-                        "min-w-0 flex-1 truncate",
-                        item.checked && "text-muted line-through",
-                      )}
-                    >
-                      {item.name}
-                      {item.quantity ? (
-                        <span className="ml-2 text-xs text-muted tabular-nums">
-                          {item.quantity} {item.unit ?? ""}
+      {/* Un rayon = un bloc ; les rayons sont reliés par un col liquide. */}
+      <div className="flex flex-col">
+        <LinkedBlocks>
+          {AISLES.map((aisle) => {
+            const lines = toBuy.filter((i) => i.aisle === aisle);
+            if (lines.length === 0) return null;
+            return (
+              <ToneBlock
+                key={aisle}
+                tone="food"
+                icon={ListIcon}
+                title={t(`aisles.${aisle}`)}
+                titleId={`${uid}-${aisle}`}
+                aside={
+                  <span className="text-xs font-semibold text-module-food tabular-nums">
+                    {lines.length}
+                  </span>
+                }
+              >
+                <ul className="mt-1 flex flex-col divide-y divide-border">
+                  {lines.map((item) => (
+                    <li key={item.id} className="flex items-center gap-3 py-2">
+                      <button
+                        type="button"
+                        aria-pressed={item.checked}
+                        aria-label={t("check", { name: item.name })}
+                        onClick={() => toggle(item, "checked")}
+                        className="group flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-accent"
+                      >
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "grid size-8 shrink-0 place-items-center rounded-full border transition-colors motion-reduce:transition-none",
+                            item.checked
+                              ? "border-transparent bg-module-food text-on-accent"
+                              : "border-border bg-fg/4 group-hover:border-module-food/40",
+                          )}
+                        >
+                          {item.checked ? (
+                            <CheckIcon className="size-4 animate-pop motion-reduce:animate-none" />
+                          ) : null}
                         </span>
-                      ) : item.unit ? (
-                        <span className="ml-2 text-xs text-muted">{item.unit}</span>
-                      ) : null}
-                    </span>
-                  </button>
-                  <Button variant="ghost" size="sm" onClick={() => toggle(item, "have")}>
-                    {t("have")}
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
+                        <span
+                          className={cn(
+                            "min-w-0 flex-1 truncate",
+                            item.checked && "text-muted line-through",
+                          )}
+                        >
+                          {item.name}
+                          {item.quantity ? (
+                            <span className="ml-2 text-xs text-muted tabular-nums">
+                              {item.quantity} {item.unit ?? ""}
+                            </span>
+                          ) : item.unit ? (
+                            <span className="ml-2 text-xs text-muted">{item.unit}</span>
+                          ) : null}
+                        </span>
+                      </button>
+                      <Button variant="ghost" size="sm" onClick={() => toggle(item, "have")}>
+                        {t("have")}
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </ToneBlock>
+            );
+          })}
+        </LinkedBlocks>
+      </div>
 
       {view.some((i) => i.checked && !i.have) ? (
         <Button
@@ -539,25 +545,22 @@ export function ShoppingList({ items }: { items: ShoppingView[] }) {
       ) : null}
 
       {owned.length > 0 ? (
-        <section className="flex flex-col gap-2">
-          <h2 className="text-xs font-semibold tracking-[0.2em] text-muted uppercase">
-            {t("owned")}
-          </h2>
-          <ul className="flex flex-wrap gap-2">
+        <ToneBlock tone="food" icon={CheckIcon} title={t("owned")} titleId={`${uid}-owned`}>
+          <ul className="flex flex-wrap gap-2 pt-2 pb-3">
             {owned.map((item) => (
               <li key={item.id}>
                 <button
                   type="button"
                   aria-label={`${t("haveUndo")} : ${item.name}`}
                   onClick={() => toggle(item, "have")}
-                  className="rounded-full bg-fg/6 px-3 py-1.5 text-sm text-soft hover:text-fg"
+                  className="rounded-full bg-fg/6 px-3 py-1.5 text-sm text-soft outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {item.name}
                 </button>
               </li>
             ))}
           </ul>
-        </section>
+        </ToneBlock>
       ) : null}
     </div>
   );

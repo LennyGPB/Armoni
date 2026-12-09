@@ -29,6 +29,8 @@ model User {
   email         String?   @unique
   emailVerified DateTime?
   image         String?
+  /// Mot de passe (scrypt), pour la connexion email + mot de passe. Null : Google / lien magique.
+  passwordHash  String?
 
   // Préférences FLUID
   locale      Locale    @default(fr)
@@ -253,6 +255,8 @@ model UserModule {
   userId   String
   key      ModuleKey
   enabled  Boolean   @default(true)
+  /// Ordre choisi par l'utilisateur (glisser-déposer sur la page Modules), croissant.
+  position Int       @default(0)
   /// Réponses aux questions du registre (src/modules/registry.ts). Routines : { habits, suggestedHabits }.
   settings Json      @default("{}")
 

@@ -46,7 +46,7 @@ export function ProgressChart({
   const shown = active ?? last;
 
   return (
-    <figure className="flex flex-col gap-2 rounded-3xl bg-surface p-4 inset-shadow-glass">
+    <figure className="flex flex-col gap-2 rounded-3xl border border-fg/8 p-4">
       <figcaption className="flex items-baseline justify-between gap-3">
         <span className="truncate text-sm font-semibold">{title}</span>
         <span className="text-sm text-soft tabular-nums" aria-live="polite">
@@ -97,7 +97,7 @@ export function ProgressChart({
               cx={x(i)}
               cy={y(p.value)}
               r={i === shown ? 5 : 4}
-              className="fill-module-sport stroke-surface"
+              className="fill-module-sport stroke-bg"
               strokeWidth={2}
             />
             {/* Zone de survol plus large que le point. */}

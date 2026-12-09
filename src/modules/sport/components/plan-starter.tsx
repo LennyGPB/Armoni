@@ -26,7 +26,7 @@ export function PlanStarter() {
   }
 
   return (
-    <section className="flex flex-col items-center gap-6 rounded-4xl bg-surface px-6 py-10 text-center inset-shadow-glass">
+    <section className="flex flex-col items-center gap-6 rounded-4xl border border-module-sport/30 px-6 py-10 text-center">
       <FluidEntity size="lg" listening lively={pending} />
       <div className="flex flex-col gap-2">
         <h2 className="font-display text-2xl font-semibold tracking-tight">

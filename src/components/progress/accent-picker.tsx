@@ -37,11 +37,12 @@ export function AccentPicker({ options, current }: { options: Option[]; current:
   };
 
   return (
-    <ul className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-6">
+    // Une rangée qui défile à l'horizontale, comme les badges.
+    <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] gap-3 overflow-x-auto px-5 pt-1 pb-2 [&::-webkit-scrollbar]:hidden">
       {options.map((option) => {
         const active = option.key === selected;
         return (
-          <li key={option.key}>
+          <li key={option.key} className="w-20 shrink-0 snap-start">
             <button
               type="button"
               onClick={() => choose(option)}

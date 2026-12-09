@@ -2,7 +2,8 @@
   "app": {
     "name": "FLUID",
     "tagline": "Your second brain, tidying up for you.",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "goodDay": "Happy {weekday}!"
   },
   "nav": {
     "label": "Main navigation",
@@ -22,16 +23,28 @@
       "or": "or",
       "emailLabel": "Email address",
       "emailPlaceholder": "you@example.com",
-      "emailSubmit": "Email me a sign-in link",
-      "emailHint": "No password: we'll send you a magic link.",
+      "emailSubmit": "Email me a sign-in link instead",
       "errors": {
         "default": "Sign-in failed. Please try again in a moment.",
         "InvalidEmail": "This email address isn't valid.",
         "OAuthAccountNotLinked": "This email is already linked to another sign-in method.",
         "Verification": "This link has expired or was already used. Request a new one.",
         "AccessDenied": "Access denied.",
-        "Configuration": "Sign-in is misconfigured on the server."
-      }
+        "Configuration": "Sign-in is misconfigured on the server.",
+        "CredentialsSignin": "Wrong email or password.",
+        "EmailTaken": "This email already has an account. Sign in with Google or a sign-in link.",
+        "WeakPassword": "Your password needs at least 8 characters."
+      },
+      "signupTitle": "Create your account",
+      "signupSubtitle": "An email, a password, and you're in.",
+      "passwordLabel": "Password",
+      "passwordHint": "At least {min} characters.",
+      "passwordSubmit": "Sign in",
+      "signupSubmit": "Create my account",
+      "noAccount": "No account yet?",
+      "toSignup": "Create one",
+      "hasAccount": "Already have an account?",
+      "toSignin": "Sign in"
     },
     "verify": {
       "title": "Check your inbox",
@@ -135,15 +148,20 @@
     "enabled": "{name} turned on",
     "settings": "Settings",
     "soonBadge": "Soon",
-    "allActive": "All modules are active.",
-    "error": "Couldn't turn on this module. Try again."
+    "error": "Couldn't turn on this module. Try again.",
+    "move": "Move {name}",
+    "dragInstructions": "To move a module, press Space, use the arrow keys, then Space to drop it or Escape to cancel.",
+    "dragStart": "Picked up {name}.",
+    "dragOver": "{name} moved to position {position}.",
+    "dragEnd": "{name} dropped at position {position}.",
+    "dragCancel": "Moving {name} cancelled."
   },
   "brain": {
     "title": "My brain",
     "description": "Everything you gave FLUID, organized and easy to find.",
     "history": "Dump history",
     "askTitle": "Ask your brain",
-    "askHint": "I answer from what you saved in FLUID, and show you where it comes from.",
+    "askHint": "Answers from your notes, sources included.",
     "placeholder": "Ask a question…",
     "inputLabel": "Your question",
     "send": "Send",
@@ -169,7 +187,6 @@
     "actionOpen": "Review and confirm",
     "actionHint": "Nothing changes until you confirm.",
     "quotaLeft": "{count, plural, =0 {No questions left today} =1 {# question left today} other {# questions left today}}",
-    "footnote": "Answers come from your data. No medical, financial or legal advice.",
     "status": {
       "search": "Searching your notes…",
       "expenses": "Adding up your spending…",
@@ -447,7 +464,9 @@
         "TRIP": "Trip",
         "QUEST": "Quest completed",
         "REVIEW": "Weekly review"
-      }
+      },
+      "count": "{count, plural, one {# gain} other {# gains}}",
+      "more": "+ {count} more"
     },
     "rules": {
       "title": "How XP works",
@@ -466,7 +485,13 @@
       "questOfWeek": "Quest of the week",
       "open": "See your progress"
     },
-    "back": "Back to progress"
+    "back": "Back to progress",
+    "stats": {
+      "streak": "Streak",
+      "badges": "Badges",
+      "quests": "Quests",
+      "streakValue": "{count, plural, one {# day} other {# days}}"
+    }
   },
   "placeholder": {
     "soon": "Coming soon"
@@ -1353,7 +1378,8 @@
       "readyAt": "ready at {time}",
       "freeDay": "Free day, zero tasks",
       "freeDayHint": "Nothing scheduled. Tell me what you have planned and I'll sort it.",
-      "habits": "Habits"
+      "habits": "Habits",
+      "todo": "On the agenda"
     },
     "checkin": {
       "ctaTitle": "Your evening check-in",

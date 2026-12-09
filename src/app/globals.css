@@ -120,6 +120,8 @@
   --animate-cell: cell-morph 11s ease-in-out infinite;
   /* Goutte au milieu d'un fil : respire */
   --animate-droplet: droplet 2.6s ease-in-out infinite;
+  /* Goutte qui file le long du fil liquide (entité → pastille). */
+  --animate-thread-flow: thread-flow 3.2s ease-in-out infinite;
   /* Curseur d'éditeur : clignote net, comme dans un éditeur de texte */
   --animate-caret: caret 1.05s step-end infinite;
   /* Apparition en fondu (texte en ligne : pas de déplacement) */
@@ -379,6 +381,26 @@
     }
     50% {
       opacity: 0;
+    }
+  }
+
+  @keyframes thread-flow {
+    0% {
+      left: 8%;
+      opacity: 0;
+      scale: 0.5;
+    }
+    20%,
+    80% {
+      opacity: 1;
+    }
+    50% {
+      scale: 1;
+    }
+    100% {
+      left: 92%;
+      opacity: 0;
+      scale: 0.5;
     }
   }
 

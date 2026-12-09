@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
+import { StarIcon } from "@/components/ui/icons";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
+import { ToneBlock } from "@/components/ui/tone-block";
 import { auth } from "@/lib/auth";
 import { getUserClock } from "@/lib/daily/clock";
 import { BackBlob } from "@/modules/budget/components/back-link";
@@ -33,22 +35,33 @@ export default async function FavoritesPage() {
         <h1 className="font-display text-2xl font-semibold tracking-tight">{t("title")}</h1>
       </div>
       {overview.favorites.length === 0 ? <p className="text-sm text-muted">{t("empty")}</p> : null}
-      <ul className="flex flex-col gap-3">
-        {overview.favorites.map((f) => (
-          <li
-            key={f.id}
-            className="flex items-center gap-4 rounded-4xl bg-surface p-5 inset-shadow-glass"
-          >
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <p className="font-display text-lg font-semibold tracking-tight">{f.title}</p>
-              <p className="text-sm text-muted">{t("minutes", { count: f.recipe.minutes })}</p>
-            </div>
-            {overview.tonight ? (
-              <UseFavorite favoriteId={f.id} mealId={overview.tonight.id} />
-            ) : null}
-          </li>
-        ))}
-      </ul>
+      {overview.favorites.length > 0 ? (
+        <ToneBlock
+          tone="food"
+          icon={StarIcon}
+          title={t("title")}
+          titleId="food-favorites"
+          aside={
+            <span className="text-xs font-semibold text-module-food tabular-nums">
+              {overview.favorites.length}
+            </span>
+          }
+        >
+          <ul className="mt-1 flex flex-col divide-y divide-border">
+            {overview.favorites.map((f) => (
+              <li key={f.id} className="flex items-center gap-4 py-3">
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <p className="font-display text-lg font-semibold tracking-tight">{f.title}</p>
+                  <p className="text-sm text-muted">{t("minutes", { count: f.recipe.minutes })}</p>
+                </div>
+                {overview.tonight ? (
+                  <UseFavorite favoriteId={f.id} mealId={overview.tonight.id} />
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </ToneBlock>
+      ) : null}
     </div>
   );
 }

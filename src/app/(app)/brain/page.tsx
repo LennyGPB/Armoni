@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { BrainChat } from "@/components/brain/brain-chat";
 import { ConversationActions } from "@/components/brain/conversation-actions";
 import { FluidEntity } from "@/components/ui/fluid-entity";
-import { HistoryIcon } from "@/components/ui/icons";
+import { BrainIcon, HistoryIcon } from "@/components/ui/icons";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
 import { SECTION_ACTION, SectionHeader } from "@/components/ui/section-header";
 import { auth } from "@/lib/auth";
@@ -35,12 +35,13 @@ export default async function BrainPage() {
             aria-hidden
             className="absolute size-44 animate-blob rounded-blob bg-accent/8 motion-reduce:animate-none"
           />
-          <FluidEntity size="lg" lively listening className="size-28" />
+          <FluidEntity size="lg" lively listening className="size-28">
+            {/* Le cerveau, embossé dans la matière : une ombre en creux, puis le trait nacré. */}
+            <BrainIcon className="col-start-1 row-start-1 size-12 translate-x-px translate-y-0.5 text-black/25" />
+            <BrainIcon className="col-start-1 row-start-1 size-12 text-white/90" />
+          </FluidEntity>
         </div>
         <div className="flex max-w-sm flex-col gap-2">
-          <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
-            {t("title")}
-          </p>
           <h1 className="font-display text-3xl font-semibold tracking-tight text-balance">
             {t("askTitle")}
           </h1>
@@ -146,10 +147,16 @@ async function Conversations({ userId }: { userId: string }) {
 
 function ChatSkeleton() {
   return (
-    <div aria-hidden className="grid gap-3 sm:grid-cols-2">
-      {[1, 2, 3, 4].map((key) => (
-        <span key={key} className="h-20 animate-pulse rounded-4xl bg-surface" />
-      ))}
+    <div aria-hidden className="flex flex-col gap-2">
+      <span className="h-14 border-b border-fg/10" />
+      <div className="flex gap-2 overflow-hidden pt-2">
+        {["w-44", "w-36", "w-52"].map((width) => (
+          <span
+            key={width}
+            className={`h-9 shrink-0 animate-pulse rounded-full bg-fg/6 ${width}`}
+          />
+        ))}
+      </div>
     </div>
   );
 }

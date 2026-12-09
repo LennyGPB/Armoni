@@ -57,9 +57,10 @@ export function Sheet({
         if (event.target === event.currentTarget && !busy) onClose();
       }}
       className={cn(
-        "mx-0 mt-auto mb-0 max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-4xl border border-b-0 border-border bg-bg p-0 text-fg",
+        // Verre dépoli : très transparent, flou et saturation de la page derrière, liseré clair.
+        "mx-0 mt-auto mb-0 max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-4xl border border-b-0 border-white/12 bg-surface/35 bg-linear-to-b from-white/8 via-white/[0.02] to-transparent p-0 text-fg inset-shadow-glass backdrop-blur-2xl backdrop-saturate-150",
         "md:m-auto md:max-h-[85dvh] md:max-w-xl md:rounded-bubble md:border-b",
-        "backdrop:bg-bg/70 backdrop:backdrop-blur-sm",
+        "backdrop:bg-bg/40 backdrop:backdrop-blur-[2px]",
         "open:animate-rise motion-reduce:open:animate-none",
         tall && "min-h-[80dvh] md:min-h-[70dvh]",
       )}

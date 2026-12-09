@@ -89,11 +89,12 @@ export function CheckHistory({
   }
 
   const visible = checks.filter((check) => !removed.has(check.day));
-  if (visible.length === 0) return <p className="text-sm text-muted">{t("noHistory")}</p>;
+  if (visible.length === 0) return <p className="py-3 text-sm text-muted">{t("noHistory")}</p>;
+  // Posé dans un bloc à bordure (fiche d'une habitude) : de simples lignes séparées, sans fond.
   return (
-    <ul className="flex flex-col divide-y divide-border rounded-[1.75rem] bg-surface inset-shadow-glass">
+    <ul className="flex flex-col divide-y divide-border">
       {visible.map((check) => (
-        <li key={check.day} className="flex items-center gap-3 px-5 py-3">
+        <li key={check.day} className="flex items-center gap-3 py-2.5">
           <span
             aria-hidden
             className="size-2.5 shrink-0 rotate-45 rounded-drop bg-module-routine"

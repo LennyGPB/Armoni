@@ -2,7 +2,8 @@
   "app": {
     "name": "FLUID",
     "tagline": "Ton second cerveau, qui range à ta place.",
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "goodDay": "Bon {weekday} !"
   },
   "nav": {
     "label": "Navigation principale",
@@ -22,16 +23,28 @@
       "or": "ou",
       "emailLabel": "Adresse email",
       "emailPlaceholder": "toi@exemple.com",
-      "emailSubmit": "Recevoir un lien de connexion",
-      "emailHint": "Pas de mot de passe : on t'envoie un lien magique.",
+      "emailSubmit": "Recevoir un lien de connexion à la place",
       "errors": {
         "default": "La connexion a échoué. Réessaie dans un instant.",
         "InvalidEmail": "Cette adresse email n'est pas valide.",
         "OAuthAccountNotLinked": "Cet email est déjà associé à une autre méthode de connexion.",
         "Verification": "Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau.",
         "AccessDenied": "Accès refusé.",
-        "Configuration": "La connexion est mal configurée côté serveur."
-      }
+        "Configuration": "La connexion est mal configurée côté serveur.",
+        "CredentialsSignin": "Email ou mot de passe incorrect.",
+        "EmailTaken": "Cet email a déjà un compte. Connecte-toi avec Google ou un lien de connexion.",
+        "WeakPassword": "Ton mot de passe doit faire au moins 8 caractères."
+      },
+      "signupTitle": "Crée ton compte",
+      "signupSubtitle": "Un email, un mot de passe, et c'est parti.",
+      "passwordLabel": "Mot de passe",
+      "passwordHint": "{min} caractères minimum.",
+      "passwordSubmit": "Se connecter",
+      "signupSubmit": "Créer mon compte",
+      "noAccount": "Pas encore de compte ?",
+      "toSignup": "Créer un compte",
+      "hasAccount": "Déjà un compte ?",
+      "toSignin": "Se connecter"
     },
     "verify": {
       "title": "Regarde tes emails",
@@ -135,15 +148,20 @@
     "enabled": "{name} activé",
     "settings": "Réglages",
     "soonBadge": "Bientôt",
-    "allActive": "Tous les modules sont actifs.",
-    "error": "Impossible d'activer ce module. Réessaie."
+    "error": "Impossible d'activer ce module. Réessaie.",
+    "move": "Déplacer {name}",
+    "dragInstructions": "Pour déplacer un module, appuie sur Espace, utilise les flèches, puis Espace pour le poser ou Échap pour annuler.",
+    "dragStart": "{name} sélectionné.",
+    "dragOver": "{name} en position {position}.",
+    "dragEnd": "{name} posé en position {position}.",
+    "dragCancel": "Déplacement de {name} annulé."
   },
   "brain": {
     "title": "Mon cerveau",
     "description": "Tout ce que tu as confié à FLUID, rangé et retrouvable.",
     "history": "Historique des dumps",
     "askTitle": "Demande à ton cerveau",
-    "askHint": "Je réponds avec ce que tu as noté dans FLUID, et je te montre d'où ça vient.",
+    "askHint": "Je réponds avec tes notes, sources à l'appui.",
     "placeholder": "Pose ta question…",
     "inputLabel": "Ta question",
     "send": "Envoyer",
@@ -169,7 +187,6 @@
     "actionOpen": "Voir et valider",
     "actionHint": "Rien ne change tant que tu n'as pas validé.",
     "quotaLeft": "{count, plural, =0 {Plus de question aujourd'hui} =1 {Encore # question aujourd'hui} other {Encore # questions aujourd'hui}}",
-    "footnote": "Réponses tirées de tes données. Pas de conseil médical, financier ou juridique.",
     "status": {
       "search": "Je fouille dans tes notes…",
       "expenses": "Je calcule tes dépenses…",
@@ -447,7 +464,9 @@
         "TRIP": "Voyage",
         "QUEST": "Quête réussie",
         "REVIEW": "Revue de la semaine"
-      }
+      },
+      "count": "{count, plural, one {# gain} other {# gains}}",
+      "more": "+ {count, plural, one {# autre} other {# autres}}"
     },
     "rules": {
       "title": "Barème",
@@ -466,7 +485,13 @@
       "questOfWeek": "Quête de la semaine",
       "open": "Voir ta progression"
     },
-    "back": "Retour à la progression"
+    "back": "Retour à la progression",
+    "stats": {
+      "streak": "Série",
+      "badges": "Badges",
+      "quests": "Quêtes",
+      "streakValue": "{count, plural, one {# jour} other {# jours}}"
+    }
   },
   "placeholder": {
     "soon": "Bientôt disponible"
@@ -1353,7 +1378,8 @@
       "readyAt": "prêt à {time}",
       "freeDay": "Journée libre, zéro tâche",
       "freeDayHint": "Rien au programme. Dis-moi ce que tu prévois, je le range.",
-      "habits": "Habitudes"
+      "habits": "Habitudes",
+      "todo": "Au programme"
     },
     "checkin": {
       "ctaTitle": "Ton check-in du soir",

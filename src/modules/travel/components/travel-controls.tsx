@@ -10,7 +10,15 @@ import { BareTextarea } from "@/components/ui/bare-textarea";
 import { Button } from "@/components/ui/button";
 import { ChipGroup } from "@/components/ui/chip-group";
 import { FluidEntity } from "@/components/ui/fluid-entity";
-import { CheckIcon, SparkIcon, TrashIcon } from "@/components/ui/icons";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  PencilIcon,
+  SparkIcon,
+  SunIcon,
+  TrashIcon,
+} from "@/components/ui/icons";
+import { BLOCK_TONES, LinkedBlocks, ToneBlock } from "@/components/ui/tone-block";
 import { cn } from "@/lib/utils";
 import { formatMoney } from "@/modules/budget/money";
 
@@ -34,6 +42,31 @@ import { BOOKING_KINDS, PACKING_CATEGORIES, type CheckItem, type DestinationIdea
 const DATE_INPUT =
   "h-11 rounded-full border border-border bg-bg px-4 text-sm tabular-nums outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
+/** Bloc repliable (réglages, ajout) dans la D.A. des blocs : bordure seule, goutte + titre. */
+const DETAILS = cn("group/details rounded-4xl border px-5 py-4", BLOCK_TONES.trip.border);
+const SUMMARY = cn(
+  "flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl text-sm font-semibold outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden",
+  BLOCK_TONES.trip.text,
+);
+
+function SummaryLabel({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <span className="flex items-center gap-2">
+        <span
+          aria-hidden
+          className={cn("size-2 shrink-0 rotate-45 rounded-drop", BLOCK_TONES.trip.drop)}
+        />
+        {children}
+      </span>
+      <ChevronDownIcon
+        aria-hidden
+        className="size-4 transition-transform group-open/details:rotate-180 motion-reduce:transition-none"
+      />
+    </>
+  );
+}
+
 function useRun() {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -54,7 +87,7 @@ function Working({ text }: { text: string }) {
   return (
     <div
       role="status"
-      className="flex items-center gap-5 rounded-4xl bg-surface p-6 inset-shadow-glass"
+      className={cn("flex items-center gap-5 rounded-4xl border p-6", BLOCK_TONES.trip.border)}
     >
       <FluidEntity size="md" listening lively className="shrink-0" />
       <p className="font-display text-lg font-semibold tracking-tight text-soft">{text}</p>
@@ -102,53 +135,59 @@ export function DestinationAssistant({ currency }: { currency: string }) {
   if (ideas && ideas.length > 0)
     return (
       <div className="flex flex-col gap-4">
-        {ideas.map((idea, index) => (
-          <article
-            key={idea.destination}
-            className={cn(
-              "flex animate-rise flex-col gap-3 rounded-4xl bg-surface p-5 inset-shadow-glass [animation-fill-mode:backwards] motion-reduce:animate-none",
-              ["", "[animation-delay:100ms]", "[animation-delay:200ms]"][index],
-            )}
-          >
-            <div className="flex flex-col gap-0.5">
-              <h2 className="font-display text-2xl font-semibold tracking-tight">
-                {idea.destination}
-              </h2>
-              <p className="text-sm text-muted">{idea.country}</p>
-            </div>
-            <p className="leading-relaxed text-soft">{idea.reason}</p>
-            <ul className="flex flex-wrap gap-2">
-              {idea.highlights.map((h) => (
-                <li
-                  key={h}
-                  className="rounded-full bg-module-trip/12 px-3 py-1 text-sm text-module-trip"
+        {/* Les propositions, reliées par un col liquide. */}
+        <div className="flex flex-col">
+          <LinkedBlocks>
+            {ideas.map((idea, index) => (
+              <article
+                key={idea.destination}
+                className={cn(
+                  "flex animate-rise flex-col gap-3 rounded-4xl border p-5 [animation-fill-mode:backwards] motion-reduce:animate-none",
+                  BLOCK_TONES.trip.border,
+                  ["", "[animation-delay:100ms]", "[animation-delay:200ms]"][index],
+                )}
+              >
+                <div className="flex flex-col gap-0.5">
+                  <h2 className="font-display text-2xl font-semibold tracking-tight">
+                    {idea.destination}
+                  </h2>
+                  <p className="text-sm text-muted">{idea.country}</p>
+                </div>
+                <p className="leading-relaxed text-soft">{idea.reason}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {idea.highlights.map((h) => (
+                    <li
+                      key={h}
+                      className="rounded-full bg-module-trip/12 px-3 py-1 text-sm text-module-trip"
+                    >
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-sm text-soft">{t("bestPeriod", { period: idea.bestPeriod })}</p>
+                <p className="text-sm font-medium tabular-nums">
+                  {t("estimate", { min: money(idea.budgetMin), max: money(idea.budgetMax) })}
+                </p>
+                <p className="text-xs text-muted">{t("estimateHint")}</p>
+                <Button
+                  className="self-start"
+                  loading={choosing}
+                  onClick={() =>
+                    startChoosing(async () => {
+                      const result = await chooseDestination({
+                        ...idea,
+                        period: form.month.trim() || null,
+                      });
+                      if (result.ok && result.id) router.push(`/travel/${result.id}`);
+                    })
+                  }
                 >
-                  {h}
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm text-soft">{t("bestPeriod", { period: idea.bestPeriod })}</p>
-            <p className="text-sm font-medium tabular-nums">
-              {t("estimate", { min: money(idea.budgetMin), max: money(idea.budgetMax) })}
-            </p>
-            <p className="text-xs text-muted">{t("estimateHint")}</p>
-            <Button
-              className="self-start"
-              loading={choosing}
-              onClick={() =>
-                startChoosing(async () => {
-                  const result = await chooseDestination({
-                    ...idea,
-                    period: form.month.trim() || null,
-                  });
-                  if (result.ok && result.id) router.push(`/travel/${result.id}`);
-                })
-              }
-            >
-              {t("choose", { name: idea.destination })}
-            </Button>
-          </article>
-        ))}
+                  {t("choose", { name: idea.destination })}
+                </Button>
+              </article>
+            ))}
+          </LinkedBlocks>
+        </div>
         <Button variant="ghost" className="self-start" onClick={() => setIdeas(null)}>
           {t("again")}
         </Button>
@@ -234,9 +273,9 @@ export function TripSettings({
   });
   const { pending, run } = useRun();
   return (
-    <details className="group rounded-4xl bg-surface p-5 inset-shadow-glass">
-      <summary className="cursor-pointer list-none font-display text-lg font-semibold tracking-tight">
-        {t("settings")}
+    <details className={DETAILS}>
+      <summary className={SUMMARY}>
+        <SummaryLabel>{t("settings")}</SummaryLabel>
       </summary>
       <div className="mt-5 flex flex-col gap-5">
         <div className="flex flex-wrap gap-4">
@@ -349,34 +388,33 @@ export function ItineraryControls({
       </div>
     );
   return (
-    <section className="flex flex-col gap-4 rounded-4xl bg-surface p-5 inset-shadow-glass">
-      <div className="flex flex-col gap-1">
-        <h2 className="font-display text-lg font-semibold tracking-tight">{t("change")}</h2>
+    <ToneBlock tone="trip" icon={PencilIcon} title={t("change")}>
+      <div className="mt-2 flex flex-col gap-4 pb-3">
         <p className="text-sm text-muted">{t("changeHint")}</p>
+        <BareTextarea
+          id={`${uid}-change`}
+          label={t("change")}
+          placeholder={t("changeHint")}
+          rows={2}
+          maxLength={300}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+        <Failed show={failed} text={t("failed")} />
+        <Button
+          className="self-end"
+          disabled={!text.trim()}
+          onClick={() =>
+            run(
+              () => itineraryAction(tripId, text.trim()),
+              () => setText(""),
+            )
+          }
+        >
+          {t("apply")}
+        </Button>
       </div>
-      <BareTextarea
-        id={`${uid}-change`}
-        label={t("change")}
-        placeholder={t("changeHint")}
-        rows={2}
-        maxLength={300}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
-      <Failed show={failed} text={t("failed")} />
-      <Button
-        className="self-end"
-        disabled={!text.trim()}
-        onClick={() =>
-          run(
-            () => itineraryAction(tripId, text.trim()),
-            () => setText(""),
-          )
-        }
-      >
-        {t("apply")}
-      </Button>
-    </section>
+    </ToneBlock>
   );
 }
 
@@ -387,38 +425,39 @@ export function FreeTime({ tripId }: { tripId: string }) {
   const [idea, setIdea] = useState<string | null | undefined>(undefined);
   const [pending, start] = useTransition();
   return (
-    <section className="flex flex-col gap-4 rounded-4xl border border-module-trip/25 bg-module-trip/8 p-5">
-      <h2 className="font-display text-lg font-semibold tracking-tight">{t("free")}</h2>
-      <ChipGroup
-        legend={t("free")}
-        hideLegend
-        compact
-        options={["1", "2", "3", "4"].map((value) => ({
-          value,
-          label: t("hours", { count: Number(value) }),
-        }))}
-        value={[hours]}
-        onChange={(next) => next[0] && setHours(next[0])}
-      />
-      {pending ? (
-        <p role="status" className="text-sm text-soft">
-          {t("freeLoading")}
-        </p>
-      ) : idea ? (
-        <p className="animate-rise font-display text-lg leading-snug motion-reduce:animate-none">
-          {idea}
-        </p>
-      ) : idea === null ? (
-        <p className="text-sm text-muted">{t("freeFailed")}</p>
-      ) : null}
-      <Button
-        className="self-start"
-        onClick={() => start(async () => setIdea(await freeTimeAction(tripId, Number(hours))))}
-      >
-        <SparkIcon />
-        {t("free")}
-      </Button>
-    </section>
+    <ToneBlock tone="trip" icon={SunIcon} title={t("free")}>
+      <div className="mt-3 flex flex-col gap-4 pb-3">
+        <ChipGroup
+          legend={t("free")}
+          hideLegend
+          compact
+          options={["1", "2", "3", "4"].map((value) => ({
+            value,
+            label: t("hours", { count: Number(value) }),
+          }))}
+          value={[hours]}
+          onChange={(next) => next[0] && setHours(next[0])}
+        />
+        {pending ? (
+          <p role="status" className="text-sm text-soft">
+            {t("freeLoading")}
+          </p>
+        ) : idea ? (
+          <p className="animate-rise font-display text-lg leading-snug motion-reduce:animate-none">
+            {idea}
+          </p>
+        ) : idea === null ? (
+          <p className="text-sm text-muted">{t("freeFailed")}</p>
+        ) : null}
+        <Button
+          className="self-start"
+          onClick={() => start(async () => setIdea(await freeTimeAction(tripId, Number(hours))))}
+        >
+          <SparkIcon />
+          {t("free")}
+        </Button>
+      </div>
+    </ToneBlock>
   );
 }
 
@@ -523,9 +562,9 @@ export function BookingForm({ tripId }: { tripId: string }) {
   });
   const { pending, run } = useRun();
   return (
-    <details className="rounded-4xl bg-surface p-5 inset-shadow-glass">
-      <summary className="cursor-pointer list-none font-display text-lg font-semibold tracking-tight">
-        {t("add")}
+    <details className={DETAILS}>
+      <summary className={SUMMARY}>
+        <SummaryLabel>{t("add")}</SummaryLabel>
       </summary>
       <div className="mt-5 flex flex-col gap-5">
         <BareInput

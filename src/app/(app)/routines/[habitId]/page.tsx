@@ -3,9 +3,12 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { ArrowLeftIcon } from "@/components/ui/icons";
-import { StatTile } from "@/components/ui/info-group";
+import { Fragment, type ReactNode } from "react";
+
+import { OutlineNeckX } from "@/components/daily/liquid-neck";
+import { ArrowLeftIcon, HistoryIcon, RepeatIcon } from "@/components/ui/icons";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
+import { ToneBlock } from "@/components/ui/tone-block";
 import { auth } from "@/lib/auth";
 import { getUserClock } from "@/lib/daily/clock";
 import { dbDateToDay } from "@/lib/daily/day";
@@ -90,43 +93,49 @@ export default async function HabitPage({ params }: { params: Promise<{ habitId:
         ) : null}
       </header>
 
-      <div className="grid grid-cols-3 gap-3">
-        <StatTile value={habit.streak.best} label={t("detail.best")} />
-        <StatTile
-          value={`${Math.round(habit.regularity * 100)} %`}
-          label={t("detail.regularity")}
-        />
-        <StatTile value={habit.streak.jokersLeft} label={t("detail.jokers")} />
+      {/* Les chiffres clés : trois gouttes à bordure, reliées par un col au trait. */}
+      <div className="flex items-stretch">
+        {[
+          { value: habit.streak.best, label: t("detail.best") },
+          { value: `${Math.round(habit.regularity * 100)} %`, label: t("detail.regularity") },
+          { value: habit.streak.jokersLeft, label: t("detail.jokers") },
+        ].map((stat, index) => (
+          <Fragment key={stat.label}>
+            {index > 0 ? <OutlineNeckX className="self-center" /> : null}
+            <Stat value={stat.value} label={stat.label} />
+          </Fragment>
+        ))}
       </div>
 
-      <section
-        aria-labelledby="habit-calendar"
-        className="flex flex-col gap-4 rounded-4xl bg-surface p-5 inset-shadow-glass"
+      <ToneBlock
+        tone="routine"
+        icon={RepeatIcon}
+        title={t("detail.calendar")}
+        titleId="habit-calendar"
       >
-        <h2 id="habit-calendar" className="font-display text-lg font-semibold tracking-tight">
-          {t("detail.calendar")}
-        </h2>
-        <div className="[scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden">
-          <HabitCalendar days={habit.calendar} label={t("detail.calendar")} size="md" />
+        <div className="flex flex-col gap-4 pt-4 pb-3">
+          <div className="[scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden">
+            <HabitCalendar days={habit.calendar} label={t("detail.calendar")} size="md" />
+          </div>
+          <ul className="flex flex-wrap gap-4 text-xs text-muted">
+            <li className="flex items-center gap-1.5">
+              <span aria-hidden className="size-2.5 rotate-45 rounded-drop bg-module-routine" />
+              {t("legend.done")}
+            </li>
+            <li className="flex items-center gap-1.5">
+              <span
+                aria-hidden
+                className="size-2.5 rotate-45 rounded-drop border-2 border-module-routine"
+              />
+              {t("legend.joker")}
+            </li>
+            <li className="flex items-center gap-1.5">
+              <span aria-hidden className="size-2.5 rotate-45 rounded-drop bg-fg/10" />
+              {t("legend.missed")}
+            </li>
+          </ul>
         </div>
-        <ul className="flex flex-wrap gap-4 text-xs text-muted">
-          <li className="flex items-center gap-1.5">
-            <span aria-hidden className="size-2.5 rotate-45 rounded-drop bg-module-routine" />
-            {t("legend.done")}
-          </li>
-          <li className="flex items-center gap-1.5">
-            <span
-              aria-hidden
-              className="size-2.5 rotate-45 rounded-drop border-2 border-module-routine"
-            />
-            {t("legend.joker")}
-          </li>
-          <li className="flex items-center gap-1.5">
-            <span aria-hidden className="size-2.5 rotate-45 rounded-drop bg-fg/10" />
-            {t("legend.missed")}
-          </li>
-        </ul>
-      </section>
+      </ToneBlock>
 
       <HabitActions
         habitId={habit.id}
@@ -143,15 +152,31 @@ export default async function HabitPage({ params }: { params: Promise<{ habitId:
         }}
       />
 
-      <section aria-labelledby="habit-history" className="flex flex-col gap-4">
-        <h2 id="habit-history" className="font-display text-xl font-semibold tracking-tight">
-          {t("detail.history")}
-        </h2>
-        <CheckHistory
-          habitId={habit.id}
-          checks={checks.map((check) => ({ day: dbDateToDay(check.date), source: check.source }))}
-        />
-      </section>
+      <ToneBlock
+        tone="routine"
+        icon={HistoryIcon}
+        title={t("detail.history")}
+        titleId="habit-history"
+      >
+        <div className="pt-1 pb-1">
+          <CheckHistory
+            habitId={habit.id}
+            checks={checks.map((check) => ({ day: dbDateToDay(check.date), source: check.source }))}
+          />
+        </div>
+      </ToneBlock>
+    </div>
+  );
+}
+
+/** Chiffre clé de la fiche : bordure à la couleur du module, sans fond. */
+function Stat({ value, label }: { value: ReactNode; label: string }) {
+  return (
+    <div className="flex min-w-0 flex-1 flex-col gap-0.5 rounded-3xl border border-module-routine/30 px-4 py-3">
+      <span className="font-display text-2xl leading-tight font-semibold tracking-tight text-module-routine tabular-nums">
+        {value}
+      </span>
+      <span className="text-xs text-muted">{label}</span>
     </div>
   );
 }

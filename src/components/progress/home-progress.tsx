@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
+import { ModuleIcon3D } from "@/components/home/module-icon-3d";
+import { BoltIcon } from "@/components/ui/icons";
 import { LiquidProgress } from "@/components/ui/liquid-progress";
 import { levelInfo, tierFor } from "@/lib/progress/level";
 import { ensureTitles, ensureWeekQuests, syncProgress, titleFor } from "@/lib/progress/service";
@@ -8,7 +10,8 @@ import { cn } from "@/lib/utils";
 
 import { levelTitle, questGoal, questTitle } from "./quest-text";
 
-const CARD = "flex flex-col gap-5 rounded-4xl bg-surface p-6 inset-shadow-glass";
+/** Même famille que les blocs « Aujourd'hui » : pas de fond, bordure accent, bulle 3D. */
+const CARD = "flex flex-col gap-4 rounded-4xl border border-accent/25 px-5 pt-4 pb-5";
 
 /**
  * Bloc progression de l'accueil : le niveau dans un rond rempli de liquide, le titre, l'XP
@@ -39,6 +42,14 @@ export async function HomeProgress({ userId }: { userId: string }) {
         "transition-[scale] duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.99] motion-reduce:transition-none",
       )}
     >
+      <div className="flex items-center justify-between gap-3">
+        <p className="flex items-center gap-2 text-sm font-semibold text-accent">
+          <span aria-hidden className="size-2 shrink-0 rotate-45 rounded-drop bg-accent" />
+          {t("title")}
+        </p>
+        <ModuleIcon3D tone="entity" icon={BoltIcon} className="-my-1 size-10 shrink-0" />
+      </div>
+
       <div className="flex items-center gap-4">
         <LiquidProgress
           shape="circle"
@@ -60,7 +71,7 @@ export async function HomeProgress({ userId }: { userId: string }) {
       </div>
 
       {quest ? (
-        <div className="flex flex-col gap-2 border-t border-border pt-4">
+        <div className="flex flex-col gap-2 border-t border-fg/8 pt-4">
           <div className="flex items-baseline justify-between gap-3">
             <p className="text-xs font-medium tracking-wide text-muted uppercase">
               {t("home.questOfWeek")}
@@ -84,7 +95,7 @@ export async function HomeProgress({ userId }: { userId: string }) {
           />
         </div>
       ) : allDone ? (
-        <p className="border-t border-border pt-4 text-sm text-soft">{t("quests.allDone")}</p>
+        <p className="border-t border-fg/8 pt-4 text-sm text-soft">{t("quests.allDone")}</p>
       ) : null}
     </Link>
   );
@@ -94,6 +105,10 @@ export async function HomeProgress({ userId }: { userId: string }) {
 export function HomeProgressSkeleton() {
   return (
     <div aria-hidden className={CARD}>
+      <div className="flex items-center justify-between">
+        <span className="h-4 w-24 animate-pulse rounded-full bg-fg/6" />
+        <span className="size-10 animate-pulse rounded-blob bg-accent/15" />
+      </div>
       <div className="flex items-center gap-4">
         <span className="size-16 animate-pulse rounded-full bg-fg/6" />
         <div className="flex flex-1 flex-col gap-2">

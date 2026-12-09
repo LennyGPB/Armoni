@@ -3,7 +3,9 @@
 import { useTranslations } from "next-intl";
 import { useOptimistic, useTransition } from "react";
 
+import { RepeatIcon } from "@/components/ui/icons";
 import { LiquidTube } from "@/components/ui/liquid-tube";
+import { ToneBlock } from "@/components/ui/tone-block";
 import { cn } from "@/lib/utils";
 
 import { toggleHabitCheck } from "../actions";
@@ -44,25 +46,24 @@ export function TodayHabits({ habits }: { habits: TodayHabit[] }) {
   const doneCount = habits.filter((habit) => done.get(habit.id)).length;
 
   return (
-    <section
-      aria-labelledby="routines-today"
-      className="flex flex-col gap-5 rounded-4xl bg-surface p-6 inset-shadow-glass"
-    >
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="routines-today" className="font-display text-xl font-semibold tracking-tight">
-          {t("today")}
-        </h2>
-        {habits.length > 0 ? (
-          <span className="font-display text-lg font-semibold text-module-routine tabular-nums">
+    // Bloc de la D.A. : bordure à la couleur du module, sa bulle 3D, le compteur à côté.
+    <ToneBlock
+      tone="routine"
+      icon={RepeatIcon}
+      title={t("today")}
+      titleId="routines-today"
+      aside={
+        habits.length > 0 ? (
+          <span className="rounded-full bg-module-routine/12 px-2.5 py-0.5 text-xs font-semibold text-module-routine tabular-nums">
             {t("todayCount", { done: doneCount, total: habits.length })}
           </span>
-        ) : null}
-      </div>
-
+        ) : null
+      }
+    >
       {habits.length === 0 ? (
-        <p className="text-sm text-soft">{t("restDay")}</p>
+        <p className="py-3 text-sm text-soft">{t("restDay")}</p>
       ) : (
-        <>
+        <div className="flex flex-col gap-4 pt-4 pb-2">
           <LiquidTube
             percent={(doneCount / habits.length) * 100}
             tone="routine"
@@ -136,8 +137,8 @@ export function TodayHabits({ habits }: { habits: TodayHabit[] }) {
               );
             })}
           </div>
-        </>
+        </div>
       )}
-    </section>
+    </ToneBlock>
   );
 }

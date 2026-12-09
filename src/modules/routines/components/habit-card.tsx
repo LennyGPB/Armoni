@@ -22,7 +22,7 @@ const DROP: Record<DayStatus, string> = {
 };
 
 /**
- * Carte d'une habitude (rangée horizontale), comme les cartes modules de l'accueil :
+ * Carte d'une habitude (rangée horizontale), comme les cartes modules de l'accueil (bordure seule) :
  * un liquide monte selon la régularité sur 30 jours (deux vagues), la série en grand,
  * les jokers, et la semaine écoulée en une ligne de gouttes.
  */
@@ -38,8 +38,9 @@ export async function HabitCard({ habit }: { habit: HabitView }) {
       href={`/routines/${habit.id}`}
       style={style}
       className={cn(
-        "group relative isolate flex h-64 flex-col justify-between overflow-hidden rounded-4xl border border-border bg-surface p-5",
-        "transition-[border-color,scale] duration-200 outline-none hover:border-fg/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98] motion-reduce:transition-none",
+        // Pas de fond : une bordure à la couleur du module (et le liquide qui monte), comme à l'accueil.
+        "group relative isolate flex h-64 flex-col justify-between overflow-hidden rounded-4xl border border-module-routine/30 bg-transparent p-5",
+        "transition-[border-color,scale] duration-200 outline-none hover:border-fg/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98] motion-reduce:transition-none",
         paused && "opacity-70",
       )}
     >
@@ -80,7 +81,7 @@ export async function HabitCard({ habit }: { habit: HabitView }) {
                   .join(" · ")}
           </p>
         </div>
-        <ArrowRightIcon className="mt-0.5 size-4 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+        <ArrowRightIcon className="mt-0.5 size-4 shrink-0 text-module-routine transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
       </div>
 
       <div className="flex flex-col gap-3">

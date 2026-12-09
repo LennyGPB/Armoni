@@ -1,9 +1,12 @@
 import Link from "next/link";
 import type { ComponentType, CSSProperties, SVGProps } from "react";
 
+import { ArrowRightIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type { ModuleTone } from "@/modules/registry";
 import { MODULE_TONE_CLASSES } from "@/modules/tone-classes";
+
+import { ModuleIcon3D } from "./module-icon-3d";
 
 /** Seule valeur dynamique autorisée en inline : le niveau du liquide, consommé par `h-(--fill)`. */
 type FillStyle = CSSProperties & { "--fill": string };
@@ -22,7 +25,7 @@ export type ModuleCardProps = {
   /** Remplissage liquide 0–100 quand une progression a du sens. */
   fill?: number | null;
   muted?: boolean;
-  /** md : carte fixe de la rangée d'accueil ; lg : grande carte pleine largeur (page Modules). */
+  /** md : carte fixe de la rangée d'accueil ; lg : carte de grille (page Modules), largeur de sa colonne. */
   size?: "md" | "lg";
 };
 
@@ -81,62 +84,80 @@ export function ModuleCard({
           </svg>
         </div>
       ) : null}
-      <div className={cn("relative flex h-full flex-col justify-between", lg ? "p-6" : "p-4")}>
-        <div className="flex flex-col gap-2">
-          {lg ? (
-            <span className={cn("flex items-center gap-2.5 text-sm font-semibold", colors.text)}>
-              {/* Grande carte : l'icône dans un blob vivant, comme l'en-tête des modules. */}
-              <span className="relative grid size-10 place-items-center">
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-0 animate-blob rounded-blob motion-reduce:animate-none",
-                    colors.soft,
-                  )}
-                />
-                <Icon className="relative size-5" />
-              </span>
-              {label}
-            </span>
-          ) : (
-            <span className={cn("flex items-center gap-1.5 text-xs font-semibold", colors.text)}>
-              <Icon className="size-4" />
-              {label}
-            </span>
+      {/* La bulle du module (matière de l'entité, pictogramme en relief), en haut à droite. */}
+      <ModuleIcon3D
+        tone={tone}
+        icon={Icon}
+        className={cn(
+          "absolute",
+          lg ? "top-4 right-5 size-18" : "top-3.5 right-3.5 size-14",
+          muted && "opacity-50 grayscale-[0.5]",
+        )}
+      />
+      <div className={cn("relative flex h-full flex-col justify-between", lg ? "p-5" : "p-4")}>
+        <span
+          className={cn(
+            "flex items-center gap-2 pt-1 font-semibold",
+            lg ? "text-sm" : "text-xs",
+            colors.text,
           )}
+        >
+          {/* Une goutte à la couleur du module, puis son nom. */}
+          <span
+            aria-hidden
+            className={cn("size-2 shrink-0 rotate-45 rounded-drop", colors.solid)}
+          />
+          {label}
+        </span>
+        <div className="flex flex-col gap-1">
+          {figure ? (
+            <span
+              className={cn(
+                "font-display font-semibold tabular-nums",
+                lg ? "text-2xl" : "text-xl",
+                colors.text,
+              )}
+            >
+              {figure}
+            </span>
+          ) : null}
           <span
             className={cn(
-              "line-clamp-2 font-display leading-tight font-semibold",
-              lg ? "text-2xl tracking-tight" : "text-lg",
+              "line-clamp-2 font-display leading-tight font-semibold tracking-tight",
+              lg ? "text-xl" : "text-base",
               muted && "text-soft",
             )}
           >
             {title}
           </span>
-          {detail ? (
-            <span className={cn("line-clamp-2 text-muted", lg ? "text-sm" : "text-xs")}>
-              {detail}
+          {detail || href ? (
+            <span className="flex items-center gap-2">
+              <span
+                className={cn("min-w-0 flex-1 truncate text-muted", lg ? "text-sm" : "text-xs")}
+              >
+                {detail}
+              </span>
+              {href ? (
+                <ArrowRightIcon
+                  aria-hidden
+                  className={cn(
+                    "size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5",
+                    colors.text,
+                  )}
+                />
+              ) : null}
             </span>
           ) : null}
         </div>
-        {figure ? (
-          <span
-            className={cn(
-              "font-display font-semibold tabular-nums",
-              lg ? "text-4xl" : "text-2xl",
-              colors.text,
-            )}
-          >
-            {figure}
-          </span>
-        ) : null}
       </div>
     </>
   );
 
   const shell = cn(
-    "relative block shrink-0 snap-start overflow-hidden border border-border bg-surface",
-    lg ? "h-60 w-full rounded-4xl" : "h-44 w-49 rounded-bubble",
+    // Pas de fond : juste une bordure à la couleur du module (et le liquide qui monte).
+    "group relative block shrink-0 snap-start overflow-hidden border bg-transparent",
+    colors.border,
+    lg ? "h-44 w-full rounded-4xl" : "h-44 w-49 rounded-bubble",
     "transition-[border-color,scale] duration-200 motion-reduce:transition-none",
   );
 
@@ -146,7 +167,7 @@ export function ModuleCard({
       style={style}
       className={cn(
         shell,
-        "outline-none hover:border-fg/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]",
+        "outline-none hover:border-fg/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]",
       )}
     >
       {body}

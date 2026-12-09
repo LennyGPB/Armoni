@@ -15,7 +15,7 @@ export async function QuestCard({ quest }: { quest: QuestView }) {
   return (
     <Link
       href={`/progress/quests/${quest.id}`}
-      className="group flex flex-col gap-3 rounded-4xl bg-surface/70 p-5 inset-shadow-glass transition-[scale] duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98] motion-reduce:transition-none"
+      className="group flex flex-col gap-3 rounded-3xl border border-fg/10 p-4 transition-[scale,border-color] duration-200 outline-none hover:border-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98] motion-reduce:transition-none"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">

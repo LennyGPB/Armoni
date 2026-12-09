@@ -6,6 +6,8 @@ import { useEffect, useRef, useState, useTransition } from "react";
 
 import { BlobPlus } from "@/components/ui/blob-plus";
 import { FluidEntity } from "@/components/ui/fluid-entity";
+import { SparkIcon } from "@/components/ui/icons";
+import { ToneBlock } from "@/components/ui/tone-block";
 import { cn } from "@/lib/utils";
 
 import { createHabit, suggestHabitIdeas } from "../actions";
@@ -43,26 +45,19 @@ export function HabitIdeas() {
   }
 
   return (
-    <section aria-labelledby="routines-ideas" className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h2 id="routines-ideas" className="font-display text-xl font-semibold tracking-tight">
-          {t("ideas.title")}
-        </h2>
-        <p className="text-sm text-soft">{t("ideas.hint")}</p>
-      </div>
+    // Bloc de la D.A. : bordure à la couleur du module, sa bulle 3D ; les idées en lignes.
+    <ToneBlock tone="routine" icon={SparkIcon} title={t("ideas.title")} titleId="routines-ideas">
+      <p className="pt-1 text-sm text-soft">{t("ideas.hint")}</p>
 
       {loading || ideas === null ? (
-        <div
-          role="status"
-          className="flex items-center gap-5 rounded-4xl bg-surface p-6 inset-shadow-glass"
-        >
+        <div role="status" className="flex items-center gap-5 py-5">
           <FluidEntity size="md" lively className="shrink-0" />
           <p className="font-display text-lg leading-snug font-semibold tracking-tight text-soft">
             {t("ideas.loading")}
           </p>
         </div>
       ) : ideas.length === 0 ? (
-        <div className="flex flex-col items-start gap-3 rounded-4xl bg-surface p-6 inset-shadow-glass">
+        <div className="flex flex-col items-start gap-3 py-4">
           <p className="text-sm text-soft">{t("ideas.failed")}</p>
           <button
             type="button"
@@ -73,7 +68,7 @@ export function HabitIdeas() {
           </button>
         </div>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="mt-2 flex flex-col divide-y divide-border">
           {ideas.map((idea, index) => {
             const done = added.has(idea.name);
             return (
@@ -93,7 +88,7 @@ export function HabitIdeas() {
                       : t("ideas.add", { name: idea.name })
                   }
                   onClick={() => add(idea)}
-                  className="group flex w-full items-center gap-4 rounded-4xl bg-surface p-5 pr-3 text-left inset-shadow-glass transition-[scale,opacity] duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.99] disabled:opacity-60 motion-reduce:transition-none"
+                  className="group flex w-full items-center gap-4 py-4 text-left transition-[scale,opacity] duration-200 outline-none focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.99] disabled:opacity-60 motion-reduce:transition-none"
                 >
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="font-display text-lg leading-tight font-semibold tracking-tight">
@@ -121,6 +116,6 @@ export function HabitIdeas() {
           })}
         </ul>
       )}
-    </section>
+    </ToneBlock>
   );
 }

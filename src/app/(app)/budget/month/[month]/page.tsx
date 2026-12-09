@@ -1,10 +1,13 @@
+import type { ReactNode } from "react";
 import { connection } from "next/server";
 import { notFound, redirect } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
 import { FluidEntity } from "@/components/ui/fluid-entity";
-import { StatTile } from "@/components/ui/info-group";
+import { OutlineNeckX } from "@/components/daily/liquid-neck";
+import { ListIcon, WalletIcon } from "@/components/ui/icons";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
+import { LinkedBlocks, ToneBlock } from "@/components/ui/tone-block";
 import { auth } from "@/lib/auth";
 import { getUserClock } from "@/lib/daily/clock";
 import { getMonthSummary } from "@/modules/budget/ai/summary";
@@ -30,6 +33,7 @@ export default async function MonthPage({ params }: { params: Promise<{ month: s
   ]);
   const f = summary.figures;
   const money = (value: number) => formatMoney(Math.round(value * 100), currency, locale);
+  const tBudget = await getTranslations("budget.categories");
   const label = format.dateTime(new Date(`${month}-15T12:00:00`), {
     month: "long",
     year: "numeric",
@@ -47,39 +51,66 @@ export default async function MonthPage({ params }: { params: Promise<{ month: s
       {f.expenseCount === 0 ? (
         <p className="text-soft">{t("noData")}</p>
       ) : (
-        <>
-          <section className="flex items-start gap-4 rounded-4xl bg-surface p-6 inset-shadow-glass">
-            <FluidEntity size="sm" listening className="size-11 shrink-0" />
-            <p className="font-display text-lg leading-snug text-fg">
-              {summary.text ?? t("noText")}
-            </p>
-          </section>
-          <div className="grid grid-cols-2 gap-3">
-            <StatTile value={money(f.total)} label={t("total")} />
-            <StatTile value={money(f.previousTotal)} label={t("previous")} />
-            <StatTile value={f.expenseCount} label={t("count")} />
-            {f.biggest ? (
-              <StatTile
-                value={money(f.biggest.amount)}
-                label={`${t("biggest")} · ${f.biggest.label}`}
-              />
+        <div className="flex flex-col">
+          <LinkedBlocks>
+            {/* Les phrases de FLUID : l'entité, et un bloc au trait à l'accent. */}
+            <section className="flex items-start gap-4 rounded-4xl border border-accent/25 px-5 py-5">
+              <FluidEntity size="sm" listening className="size-11 shrink-0" />
+              <p className="font-display text-lg leading-snug text-fg">
+                {summary.text ?? t("noText")}
+              </p>
+            </section>
+            <ToneBlock tone="budget" icon={WalletIcon} title={t("total")}>
+              <div className="flex flex-col gap-4 pt-3 pb-3">
+                <p className="font-display text-5xl leading-none font-semibold tracking-tight tabular-nums">
+                  {money(f.total)}
+                </p>
+                {/* Deux chiffres côte à côte, reliés par un col au trait. */}
+                <div className="flex items-center">
+                  <Figure value={money(f.previousTotal)} label={t("previous")} />
+                  <OutlineNeckX />
+                  <Figure value={f.expenseCount} label={t("count")} />
+                </div>
+                {f.biggest ? (
+                  <Figure
+                    value={money(f.biggest.amount)}
+                    label={`${t("biggest")} · ${f.biggest.label}`}
+                  />
+                ) : null}
+              </div>
+            </ToneBlock>
+            {f.categories.length > 0 ? (
+              <ToneBlock tone="budget" icon={ListIcon} title={tBudget("title")}>
+                <ul className="flex flex-col divide-y divide-border pt-1">
+                  {f.categories.map((c) => (
+                    <li
+                      key={c.name}
+                      className="flex items-baseline justify-between gap-3 py-3 text-sm"
+                    >
+                      <span className="font-medium">{c.name}</span>
+                      <span className="text-soft tabular-nums">
+                        {money(c.amount)} · {c.sharePercent} %
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </ToneBlock>
             ) : null}
-          </div>
-          <ul className="flex flex-col gap-2">
-            {f.categories.map((c) => (
-              <li
-                key={c.name}
-                className="flex items-baseline justify-between rounded-3xl bg-surface px-5 py-3 text-sm inset-shadow-glass"
-              >
-                <span className="font-medium">{c.name}</span>
-                <span className="text-soft tabular-nums">
-                  {money(c.amount)} · {c.sharePercent} %
-                </span>
-              </li>
-            ))}
-          </ul>
-        </>
+          </LinkedBlocks>
+        </div>
       )}
+    </div>
+  );
+}
+
+/** Un chiffre du mois : bordure fine, sans fond. */
+function Figure({ value, label }: { value: ReactNode; label: string }) {
+  return (
+    <div className="flex min-w-0 flex-1 flex-col gap-0.5 rounded-3xl border border-fg/15 px-4 py-3">
+      <span className="font-display text-2xl leading-tight font-semibold tracking-tight tabular-nums">
+        {value}
+      </span>
+      <span className="truncate text-xs text-muted">{label}</span>
     </div>
   );
 }

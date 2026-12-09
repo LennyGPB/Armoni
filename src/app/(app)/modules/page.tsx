@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { DiscoverModules, type DiscoverItem } from "@/components/modules/discover-modules";
 import { ModuleCard } from "@/components/home/module-card";
+import { SortableModules } from "@/components/modules/sortable-modules";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
 import { SECTION_ACTION } from "@/components/ui/section-header";
 import { lookupMessage } from "@/i18n/lookup";
@@ -36,13 +37,21 @@ export default async function ModulesPage() {
     getTranslations("modules"),
     getTranslations("homeModules"),
     getLocale(),
-    prisma.userModule.findMany({ where: { userId, enabled: true }, select: { key: true } }),
+    prisma.userModule.findMany({
+      where: { userId, enabled: true },
+      select: { key: true, position: true },
+    }),
   ]);
   const locale = localeRaw === "en" ? "en" : "fr";
   const messages = locale === "en" ? en : fr;
   const name = (key: (typeof MODULE_KEYS)[number]) =>
     lookupMessage(messages, `registry.${key}.name`) ?? key;
-  const active = MODULE_KEYS.filter((key) => rows.some((row) => row.key === key));
+  // Ordre choisi (glisser-déposer), puis celui du registre à égalité.
+  const position = (key: (typeof MODULE_KEYS)[number]) =>
+    rows.find((row) => row.key === key)?.position ?? 0;
+  const active = MODULE_KEYS.filter((key) => rows.some((row) => row.key === key)).sort(
+    (a, b) => position(a) - position(b),
+  );
   const inactive: DiscoverItem[] = MODULE_KEYS.filter((key) => !active.includes(key)).map(
     (key) => ({
       key,
@@ -76,42 +85,45 @@ export default async function ModulesPage() {
             {t("settings")}
           </Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {active.map((key) => {
+        <SortableModules
+          items={active.map((key) => {
             const HomeCard = MODULE_SERVER[key]?.HomeCard;
-            if (HomeCard) return <HomeCard key={key} userId={userId} locale={locale} size="lg" />;
-            return (
-              <ModuleCard
-                key={key}
-                size="lg"
-                tone={MODULES[key].tone}
-                icon={MODULES[key].icon}
-                label={name(key)}
-                title={tHome("soon")}
-                detail={tHome("soonDetail")}
-                muted
-              />
-            );
+            return {
+              key,
+              name: name(key),
+              card: HomeCard ? (
+                <HomeCard userId={userId} locale={locale} size="lg" />
+              ) : (
+                <ModuleCard
+                  size="lg"
+                  tone={MODULES[key].tone}
+                  icon={MODULES[key].icon}
+                  label={name(key)}
+                  title={tHome("soon")}
+                  detail={tHome("soonDetail")}
+                  muted
+                />
+              ),
+            };
           })}
-        </div>
+        />
       </section>
 
-      <section aria-labelledby="modules-discover" className="mt-4 flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <h2
-            id="modules-discover"
-            className="text-xs font-semibold tracking-[0.2em] text-muted uppercase"
-          >
-            {t("discover")}
-          </h2>
-          {inactive.length > 0 ? <p className="text-sm text-soft">{t("discoverHint")}</p> : null}
-        </div>
-        {inactive.length > 0 ? (
+      {/* Tous les modules actifs : rien à découvrir, la section disparaît. */}
+      {inactive.length > 0 ? (
+        <section aria-labelledby="modules-discover" className="mt-4 flex flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <h2
+              id="modules-discover"
+              className="text-xs font-semibold tracking-[0.2em] text-muted uppercase"
+            >
+              {t("discover")}
+            </h2>
+            <p className="text-sm text-soft">{t("discoverHint")}</p>
+          </div>
           <DiscoverModules items={inactive} />
-        ) : (
-          <p className="text-sm text-muted">{t("allActive")}</p>
-        )}
-      </section>
+        </section>
+      ) : null}
     </div>
   );
 }

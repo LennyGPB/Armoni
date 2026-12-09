@@ -25,6 +25,8 @@ export type FluidEntityProps = VariantProps<typeof entityVariants> & {
    */
   tier?: 0 | 1 | 2 | 3;
   className?: string;
+  /** Posé au centre, au-dessus de la matière (ex. un pictogramme en relief). Flotte avec elle. */
+  children?: React.ReactNode;
 };
 
 /**
@@ -38,6 +40,7 @@ export function FluidEntity({
   lively = false,
   tier = 0,
   className,
+  children,
 }: FluidEntityProps) {
   return (
     <div
@@ -72,6 +75,7 @@ export function FluidEntity({
         {/* Reflet doux, interne, qui suit la forme. */}
         <div className="absolute inset-0 rounded-[inherit] bg-radial-[at_32%_26%] from-entity-highlight via-transparent via-45% to-transparent" />
       </div>
+      {children ? <div className="absolute inset-0 grid place-items-center">{children}</div> : null}
     </div>
   );
 }

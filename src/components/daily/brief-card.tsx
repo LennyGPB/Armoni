@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment, Suspense } from "react";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { FluidEntity } from "@/components/ui/fluid-entity";
 import { getOrCreateBrief } from "@/lib/daily/brief.server";
@@ -10,7 +10,7 @@ import type { BriefFacts } from "@/lib/daily/facts-schema";
 import { cn } from "@/lib/utils";
 
 import { BriefReadMarker } from "./brief-read-marker";
-import { FreeDayPill } from "./free-day";
+import { FreeDayPill, ThoughtDrops } from "./free-day";
 
 /**
  * Bloc brief : l'entité (ondes discrètes, ondule fort pendant la génération) et « Ton brief »,
@@ -43,32 +43,35 @@ function BriefShell({ children }: { children: React.ReactNode }) {
 async function BriefHeading({
   label,
   lively,
-  meta,
+  aside,
 }: {
   label: string;
   lively: boolean;
-  meta?: string | null;
+  /** À droite de l'entité (ex. la pastille « Journée libre »). */
+  aside?: React.ReactNode;
 }) {
   const askLabel = (await getTranslations("brain"))("askTitle");
   return (
-    <div className="flex items-center gap-3.5">
+    <div className="relative flex h-14 items-center">
       {/* L'entité ouvre « Demande à ton cerveau ». */}
       <Link
         href="/brain"
         aria-label={askLabel}
-        className="shrink-0 rounded-full transition-[scale] duration-200 outline-none hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent active:scale-95"
+        className="relative shrink-0 rounded-full transition-[scale] duration-200 outline-none hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent active:scale-95"
       >
-        <FluidEntity size="sm" listening lively={lively} className="size-14" />
+        <FluidEntity size="sm" listening={!aside} lively={lively} className="size-14" />
       </Link>
-      <div className="flex flex-col gap-0.5">
-        <h2
-          id="brief-label"
-          className="text-xs font-semibold tracking-[0.2em] text-accent uppercase"
-        >
-          {label}
-        </h2>
-        {meta ? <p className="text-xs text-muted tabular-nums">{meta}</p> : null}
-      </div>
+      {/* Titre lu par les lecteurs d'écran seulement : l'entité suffit à l'œil. */}
+      <h2 id="brief-label" className="sr-only">
+        {label}
+      </h2>
+      {/* L'entité « pense » à sa journée : des gouttes montent jusqu'à la bulle. */}
+      {aside ? (
+        <>
+          <ThoughtDrops />
+          <span className="relative shrink-0">{aside}</span>
+        </>
+      ) : null}
     </div>
   );
 }
@@ -103,30 +106,18 @@ const SENTENCE_DELAYS = [
 ];
 
 async function BriefBody({ clock, label }: { clock: UserClock; label: string }) {
-  const [brief, t, format] = await Promise.all([
-    getOrCreateBrief(clock),
-    getTranslations("daily.brief"),
-    getFormatter(),
-  ]);
+  const [brief, t] = await Promise.all([getOrCreateBrief(clock), getTranslations("daily.brief")]);
   const text = brief.content?.text ?? (await fallbackText(brief.facts));
   const [headline = "", ...rest] = splitSentences(text);
-  const readyAt = brief.generatedAt
-    ? t("readyAt", {
-        time: format.dateTime(brief.generatedAt, {
-          hour: "2-digit",
-          minute: "2-digit",
-          timeZone: clock.timeZone,
-        }),
-      })
-    : null;
 
   return (
     <BriefShell>
-      <BriefHeading label={label} lively meta={readyAt} />
-      {/* Aucune tâche prévue : une pastille plutôt qu'une phrase. */}
-      {brief.facts.tasks.length === 0 ? (
-        <FreeDayPill label={t("freeDay")} className="self-start" />
-      ) : null}
+      {/* Aucune tâche prévue : une pastille à droite de l'entité, plutôt qu'une phrase. */}
+      <BriefHeading
+        label={label}
+        lively
+        aside={brief.facts.tasks.length === 0 ? <FreeDayPill linked label={t("freeDay")} /> : null}
+      />
       <div className="flex flex-col gap-3">
         {/* Première phrase en titre ; la suite en texte courant, révélée phrase par phrase. */}
         <p className="animate-fade-in font-display text-[1.5rem] leading-[1.2] font-semibold tracking-tight text-fg motion-reduce:animate-none">

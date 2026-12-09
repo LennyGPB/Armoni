@@ -2,13 +2,14 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { BriefCard } from "@/components/daily/brief-card";
+import { HomeSkeleton } from "@/components/layout/page-skeletons";
 import { ReviewCard } from "@/components/review/review-card";
 import { CheckinCta } from "@/components/daily/checkin-cta";
 import { DayProgram } from "@/components/daily/day-program";
-import { LiquidNeck } from "@/components/daily/liquid-neck";
+import { OutlineNeck } from "@/components/daily/liquid-neck";
 import { ModuleCard } from "@/components/home/module-card";
 import { HomeProgress, HomeProgressSkeleton } from "@/components/progress/home-progress";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
@@ -18,10 +19,10 @@ import { lookupMessage } from "@/i18n/lookup";
 import { auth } from "@/lib/auth";
 import { getCheckinData } from "@/lib/daily/checkin.server";
 import { getUserClock } from "@/lib/daily/clock";
-import { isAfterLocalTime, localInstant } from "@/lib/daily/day";
+import { isAfterLocalTime } from "@/lib/daily/day";
 import { getDayTasks, getOverdueTasks } from "@/lib/daily/tasks.server";
 import { prisma } from "@/lib/prisma";
-import { MODULE_KEYS, MODULES } from "@/modules/registry";
+import { MODULES } from "@/modules/registry";
 import { MODULE_SERVER } from "@/modules/registry.server";
 import { getHabitViews } from "@/modules/routines/service";
 import { getWeek } from "@/modules/sport/service";
@@ -35,7 +36,16 @@ const enabledHas = (modules: { key: string }[], key: string) =>
  * Accueil : le brief du matin (programme du jour, ou check-in le soir), la progression,
  * puis les modules.
  */
-export default async function HomePage({ searchParams }: PageProps<"/">) {
+export default function HomePage({ searchParams }: PageProps<"/">) {
+  // Le squelette s'affiche dès le tap (coquille préchargée) ; le contenu arrive en flux.
+  return (
+    <Suspense fallback={<HomeSkeleton />}>
+      <HomeContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function HomeContent({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
   // Lecture en base à chaque requête : rien à pré-rendre (Cache Components).
   await connection();
   const session = await auth();
@@ -43,25 +53,32 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   if (!userId) redirect("/login");
 
   const clock = await getUserClock(userId);
-  const [t, tModules, format, localeRaw, modules, tasks, overdue, checkin, params] =
-    await Promise.all([
-      getTranslations("daily"),
-      getTranslations("homeModules"),
-      getFormatter(),
-      getLocale(),
-      prisma.userModule.findMany({ where: { userId, enabled: true }, select: { key: true } }),
-      getDayTasks(userId, clock.today, clock.timeZone),
-      getOverdueTasks(userId, clock.today, clock.timeZone, 3),
-      getCheckinData(clock),
-      searchParams,
-    ]);
+  const [t, tModules, localeRaw, modules, tasks, overdue, checkin, params] = await Promise.all([
+    getTranslations("daily"),
+    getTranslations("homeModules"),
+    getLocale(),
+    prisma.userModule.findMany({
+      where: { userId, enabled: true },
+      select: { key: true },
+      orderBy: [{ position: "asc" }, { key: "asc" }],
+    }),
+    getDayTasks(userId, clock.today, clock.timeZone),
+    getOverdueTasks(userId, clock.today, clock.timeZone, 3),
+    getCheckinData(clock),
+    searchParams,
+  ]);
   const locale = localeRaw === "en" ? "en" : "fr";
   const messages = locale === "en" ? en : fr;
-  const noon = localInstant(clock.today, "12:00", clock.timeZone);
-  const weekday = format.dateTime(noon, { weekday: "long", timeZone: clock.timeZone });
   // Habitudes prévues aujourd'hui (module Routines actif), affichées avec les tâches.
-  const habits = enabledHas(modules, "ROUTINES")
-    ? (await getHabitViews(userId, clock.today, clock.timeZone, { calendarDays: 1 }))
+  // Habitudes et séance du jour : lues en parallèle.
+  const [habitViews, sportData] = await Promise.all([
+    enabledHas(modules, "ROUTINES")
+      ? getHabitViews(userId, clock.today, clock.timeZone, { calendarDays: 1 })
+      : null,
+    enabledHas(modules, "SPORT") ? getWeek(userId, clock.today) : null,
+  ]);
+  const habits = habitViews
+    ? habitViews
         .filter((habit) => habit.dueToday)
         .map((habit) => ({
           id: habit.id,
@@ -71,7 +88,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         }))
     : [];
   // Séance de sport du jour (module Sport actif, programme en place).
-  const sportWeek = enabledHas(modules, "SPORT") ? (await getWeek(userId, clock.today)).week : null;
+  const sportWeek = sportData?.week ?? null;
   const todayEntry = sportWeek?.days.find((day) => day.day === clock.today);
   const workout =
     todayEntry?.session && (todayEntry.status === "today" || todayEntry.status === "done")
@@ -82,7 +99,8 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           done: todayEntry.status === "done",
         }
       : null;
-  const enabled = MODULE_KEYS.filter((key) => modules.some((m) => m.key === key));
+  // Ordre choisi sur la page Modules (glisser-déposer).
+  const enabled = modules.map((m) => m.key);
   // Après l'heure du check-in (ou depuis la notification), tant qu'il n'est pas fait.
   const askCheckin = params.checkin === "1";
   const showCheckin =
@@ -92,23 +110,6 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   return (
     <div className="flex flex-col">
       <PageBackdrop />
-
-      {/* Salutation et date : une seule ligne, tout en haut. */}
-      <header className="mb-8 flex items-baseline justify-between gap-3">
-        <h1 className="truncate font-display text-lg font-semibold tracking-tight">
-          {clock.firstName
-            ? t("brief.hello", { name: clock.firstName, weekday })
-            : t("brief.helloAnonymous", { weekday })}
-        </h1>
-        <time dateTime={clock.today} className="shrink-0 text-sm text-muted tabular-nums">
-          {format.dateTime(noon, {
-            day: "2-digit",
-            month: "2-digit",
-            year: "2-digit",
-            timeZone: clock.timeZone,
-          })}
-        </time>
-      </header>
 
       <div className="flex flex-col gap-12">
         {/* Dimanche soir → lundi soir : la revue de la semaine, tant qu'elle n'est pas faite. */}
@@ -122,7 +123,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         <div className="flex flex-col">
           <section
             aria-label={t("brief.today")}
-            className="rounded-4xl bg-surface p-6 inset-shadow-glass"
+            className={showCheckin ? "rounded-4xl bg-surface p-6 inset-shadow-glass" : undefined}
           >
             {showCheckin ? (
               <CheckinCta steps={checkin.steps} autoOpen={askCheckin} />
@@ -132,7 +133,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           </section>
 
           {/* La progression : niveau, titre, série, quête de la semaine. */}
-          <LiquidNeck className="mx-auto" />
+          <OutlineNeck className="mx-auto" />
 
           <Suspense fallback={<HomeProgressSkeleton />}>
             <HomeProgress userId={userId} />

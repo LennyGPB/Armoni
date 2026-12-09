@@ -172,8 +172,13 @@ function LevelUpMoment({ levelUp, onClose }: { levelUp: LevelUp; onClose: () => 
       <div
         role="status"
         aria-live="polite"
-        className="pointer-events-auto relative flex w-full max-w-xs animate-rise flex-col items-center gap-5 rounded-4xl border border-fg/10 bg-surface/80 px-6 pt-8 pb-7 text-center inset-shadow-glass backdrop-blur-xl"
+        // Verre dépoli : très transparent, flou et saturation du fond, liseré clair, reflet en haut.
+        className="pointer-events-auto relative isolate flex w-full max-w-xs animate-rise flex-col items-center gap-5 overflow-hidden rounded-4xl border border-white/15 bg-surface/30 px-6 pt-8 pb-7 text-center inset-shadow-glass backdrop-blur-2xl backdrop-saturate-150"
       >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-white/10 via-white/[0.02] to-transparent"
+        />
         <button
           type="button"
           onClick={onClose}
@@ -188,7 +193,7 @@ function LevelUpMoment({ levelUp, onClose }: { levelUp: LevelUp; onClose: () => 
             size="md"
             tier={entityTier(levelUp.level)}
             lively
-            className={cn("absolute top-0", phase >= 2 && "animate-pop")}
+            className={cn("absolute top-0 size-24", phase >= 2 && "animate-pop")}
           />
           <div className={cn("absolute bottom-0", phase >= 2 && "animate-absorb")}>
             {phase === 1 ? (

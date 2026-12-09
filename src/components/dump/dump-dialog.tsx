@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FluidEntity } from "@/components/ui/fluid-entity";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/sheet";
-import { Textarea } from "@/components/ui/textarea";
+import { BareTextarea } from "@/components/ui/bare-textarea";
 import { cancelDump, confirmDump, createDump, type DumpActionError } from "@/lib/actions/dump";
 import { MAX_INPUT_LENGTH, proposedActionSchema } from "@/lib/ai/dump/schemas";
 import { cn } from "@/lib/utils";
@@ -193,10 +193,10 @@ export function DumpDialog({ open, onClose, onConfirmed, prefill }: DumpDialogPr
         </div>
       ) : phase.kind === "compose" ? (
         <div className="flex flex-col gap-2">
-          <Textarea
+          {/* Page blanche : on écrit directement, sans cadre ni fond. */}
+          <BareTextarea
             id={`${titleId}-input`}
             label={t("inputLabel")}
-            hideLabel
             value={text}
             onChange={(event) => setText(event.target.value)}
             onKeyDown={onComposeKeyDown}
@@ -204,7 +204,7 @@ export function DumpDialog({ open, onClose, onConfirmed, prefill }: DumpDialogPr
             placeholder={t("placeholder")}
             rows={6}
             autoFocus
-            className="min-h-48 rounded-bubble p-5 text-lg leading-relaxed"
+            className="min-h-48"
           />
           <p
             className={cn(

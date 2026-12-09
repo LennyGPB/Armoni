@@ -4,8 +4,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
-import { ArrowLeftIcon } from "@/components/ui/icons";
+import { ArrowLeftIcon, DumbbellIcon } from "@/components/ui/icons";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
+import { LinkedBlocks, ToneBlock } from "@/components/ui/tone-block";
 import { auth } from "@/lib/auth";
 import { ProgramChange, SportPreferences } from "@/modules/sport/components/program-editor";
 import { PlanStarter } from "@/modules/sport/components/plan-starter";
@@ -30,10 +31,12 @@ export default async function ProgramPage() {
     getActivePlan(userId),
     getSportSettings(userId),
   ]);
-  const dayName = (day: number) =>
-    new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(
+  const dayName = (day: number) => {
+    const name = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(
       new Date(Date.UTC(2026, 0, 4 + day)),
     );
+    return name.charAt(0).toLocaleUpperCase() + name.slice(1);
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -65,52 +68,54 @@ export default async function ProgramPage() {
       {plan ? (
         <>
           {plan.note ? (
-            <p className="rounded-3xl border border-accent/30 bg-accent/10 px-5 py-4 text-sm leading-relaxed text-soft">
+            <p className="rounded-3xl border border-accent/25 px-5 py-4 text-sm leading-relaxed text-soft">
               {plan.note}
             </p>
           ) : null}
           {plan.instruction ? (
             <p className="text-sm text-muted">{t("asked", { text: plan.instruction })}</p>
           ) : null}
-          <ol className="flex flex-col gap-4">
-            {plan.sessions.map((s) => (
-              <li
-                key={s.id}
-                className="flex flex-col gap-4 rounded-4xl bg-surface p-5 inset-shadow-glass"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex flex-col gap-1">
-                    <p className="text-xs font-semibold tracking-[0.2em] text-module-sport uppercase">
-                      {dayName(s.day)}
-                      {s.moment ? ` · ${tMoments(s.moment)}` : ""}
-                    </p>
-                    <h2 className="font-display text-xl font-semibold tracking-tight">{s.title}</h2>
+          {/* La semaine type : une séance = un bloc, reliés par un col liquide. */}
+          <div className="flex flex-col">
+            <LinkedBlocks>
+              {plan.sessions.map((s) => (
+                <ToneBlock
+                  key={s.id}
+                  tone="sport"
+                  icon={DumbbellIcon}
+                  title={`${dayName(s.day)}${s.moment ? ` · ${tMoments(s.moment)}` : ""}`}
+                  titleId={`session-${s.id}`}
+                  aside={
+                    <span className="shrink-0 rounded-full bg-module-sport/12 px-2.5 py-0.5 text-xs font-semibold text-module-sport tabular-nums">
+                      {s.durationMin} min
+                    </span>
+                  }
+                >
+                  <div className="flex flex-col gap-1 pt-2">
+                    <h3 className="font-display text-xl font-semibold tracking-tight">{s.title}</h3>
                     {s.focus ? <p className="text-sm text-muted">{s.focus}</p> : null}
                   </div>
-                  <span className="shrink-0 rounded-full bg-fg/6 px-3 py-1 text-sm tabular-nums">
-                    {s.durationMin} min
-                  </span>
-                </div>
-                <ul className="flex flex-col divide-y divide-border">
-                  {s.exercises.map((e) => (
-                    <li key={e.key} className="flex flex-col gap-1 py-3">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <span className="font-medium">{e.name}</span>
-                        <span className="shrink-0 font-display text-sm font-semibold text-module-sport tabular-nums">
-                          {e.reps !== null
-                            ? t("setsReps", { sets: e.sets, reps: e.reps })
-                            : t("setsDuration", { sets: e.sets, seconds: e.durationSec ?? 0 })}
-                          {e.weightKg ? ` · ${e.weightKg} kg` : ""}
-                        </span>
-                      </div>
-                      <p className="text-sm text-muted">{e.description}</p>
-                      <p className="text-xs text-muted">{t("rest", { seconds: e.restSec })}</p>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
+                  <ul className="flex flex-col divide-y divide-border pb-1">
+                    {s.exercises.map((e) => (
+                      <li key={e.key} className="flex flex-col gap-1 py-3">
+                        <div className="flex items-baseline justify-between gap-3">
+                          <span className="font-medium">{e.name}</span>
+                          <span className="shrink-0 font-display text-sm font-semibold text-module-sport tabular-nums">
+                            {e.reps !== null
+                              ? t("setsReps", { sets: e.sets, reps: e.reps })
+                              : t("setsDuration", { sets: e.sets, seconds: e.durationSec ?? 0 })}
+                            {e.weightKg ? ` · ${e.weightKg} kg` : ""}
+                          </span>
+                        </div>
+                        <p className="text-sm text-muted">{e.description}</p>
+                        <p className="text-xs text-muted">{t("rest", { seconds: e.restSec })}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </ToneBlock>
+              ))}
+            </LinkedBlocks>
+          </div>
           <ProgramChange />
         </>
       ) : (

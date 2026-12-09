@@ -4,13 +4,20 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useOptimistic, useTransition } from "react";
 
-import { ArrowRightIcon, CheckIcon } from "@/components/ui/icons";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  DumbbellIcon,
+  HistoryIcon,
+  ListIcon,
+  RepeatIcon,
+} from "@/components/ui/icons";
 import { SECTION_ACTION } from "@/components/ui/section-header";
 import { setTaskStatus } from "@/lib/actions/tasks";
 import { toggleHabitCheck } from "@/modules/routines/actions";
 import { HabitDropToggle } from "@/modules/routines/components/habit-drop-toggle";
 
-import { FreeDayPill } from "./free-day";
+import { LinkedBlocks, ToneBlock } from "@/components/ui/tone-block";
 import type { DayTask } from "@/lib/daily/tasks";
 import { cn } from "@/lib/utils";
 import { isModuleKey } from "@/modules/keys";
@@ -45,6 +52,9 @@ export type ProgramWorkout = {
   durationMin: number;
   done: boolean;
 };
+
+/** Un bloc par catégorie (tâches, en retard, séance, habitudes). */
+const BLOCK = "rounded-4xl border border-fg/10 px-5 py-3";
 
 export function DayProgram({
   tasks,
@@ -95,8 +105,9 @@ export function DayProgram({
   const total = visible.length + habits.length;
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
+    // Une catégorie = un bloc ; les blocs sont reliés par un col liquide.
+    <div className="flex flex-col">
+      <div className="flex items-center justify-between gap-3 px-1 pb-2">
         <div className="flex items-center gap-2.5">
           <h2 className="font-display text-xl font-semibold tracking-tight">{t("today")}</h2>
           {total > 0 ? (
@@ -111,124 +122,126 @@ export function DayProgram({
         </Link>
       </div>
 
-      {visible.length === 0 && overdue.length === 0 ? (
-        <div className="flex flex-col items-start gap-2.5">
-          <FreeDayPill label={t("freeDay")} />
-          <p className="text-sm text-muted">{t("freeDayHint")}</p>
-        </div>
-      ) : (
-        <ul className="flex flex-col divide-y divide-border">
-          {visible.map((task) => (
-            <TaskRow
-              key={task.id}
-              task={task}
-              done={optimistic.get(task.id) === "DONE"}
-              onToggle={() => toggle(task)}
-            />
-          ))}
-          {overdue.length > 0 ? (
-            <li className="pt-5 pb-2 text-xs font-semibold tracking-[0.2em] text-muted uppercase">
-              {t("overdue")}
-            </li>
-          ) : null}
-          {overdue.map((task) => (
-            <TaskRow
-              key={task.id}
-              task={task}
-              done={optimistic.get(task.id) === "DONE"}
-              onToggle={() => toggle(task)}
-              overdue
-            />
-          ))}
-        </ul>
-      )}
+      <LinkedBlocks>
+        {visible.length === 0 && overdue.length === 0 ? (
+          // La pastille « Journée libre » est déjà dans le brief, en haut : ici, juste la phrase.
+          <div className={cn(BLOCK, "py-4")}>
+            <p className="text-sm text-muted">{t("freeDayHint")}</p>
+          </div>
+        ) : null}
 
-      {/* Séance du jour (module Sport) : un tap ouvre la vue séance. */}
-      {workout ? (
-        <div className="flex flex-col gap-1">
-          <h3 className="pt-2 text-xs font-semibold tracking-[0.2em] text-muted uppercase">
-            {tSport("today.label")}
-          </h3>
-          <Link
-            href={workout.done ? "/sport" : "/sport/session"}
-            className="group flex items-center gap-3.5 py-2.5 outline-none focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <span className="w-20 shrink-0 truncate rounded-full bg-module-sport/12 px-2 py-1 text-center text-xs font-semibold text-module-sport">
-              {tRoutines(`moments.${workout.moment ?? "ANYTIME"}`)}
-            </span>
-            <span
-              className={cn(
-                "min-w-0 flex-1 truncate",
-                workout.done ? "text-muted line-through decoration-fg/30" : "text-fg",
-              )}
+        {visible.length > 0 ? (
+          <ToneBlock level={3} tone="entity" icon={ListIcon} title={t("todo")}>
+            <ul className="flex flex-col divide-y divide-border">
+              {visible.map((task) => (
+                <TaskRow
+                  key={task.id}
+                  task={task}
+                  done={optimistic.get(task.id) === "DONE"}
+                  onToggle={() => toggle(task)}
+                />
+              ))}
+            </ul>
+          </ToneBlock>
+        ) : null}
+
+        {overdue.length > 0 ? (
+          <ToneBlock level={3} tone="entity" icon={HistoryIcon} title={t("overdue")}>
+            <ul className="flex flex-col divide-y divide-border">
+              {overdue.map((task) => (
+                <TaskRow
+                  key={task.id}
+                  task={task}
+                  done={optimistic.get(task.id) === "DONE"}
+                  onToggle={() => toggle(task)}
+                  overdue
+                />
+              ))}
+            </ul>
+          </ToneBlock>
+        ) : null}
+
+        {/* Séance du jour (module Sport) : un tap ouvre la vue séance. */}
+        {workout ? (
+          <ToneBlock level={3} tone="sport" icon={DumbbellIcon} title={tSport("today.label")}>
+            <Link
+              href={workout.done ? "/sport" : "/sport/session"}
+              className="group flex items-center gap-3.5 py-2.5 outline-none focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {workout.title}
-              <span className="ml-2 text-xs text-muted tabular-nums">
-                {tSport("today.minutes", { count: workout.durationMin })}
+              <span className="w-20 shrink-0 truncate rounded-full bg-module-sport/12 px-2 py-1 text-center text-xs font-semibold text-module-sport">
+                {tRoutines(`moments.${workout.moment ?? "ANYTIME"}`)}
               </span>
-            </span>
-            <span
-              aria-hidden
-              className={cn(
-                "grid size-11 shrink-0 place-items-center rounded-full border transition-colors motion-reduce:transition-none",
-                workout.done
-                  ? "border-transparent bg-module-sport/15 text-module-sport"
-                  : "border-border bg-fg/4 text-fg group-hover:border-module-sport/40",
-              )}
-            >
-              {workout.done ? (
-                <CheckIcon className="size-4" />
-              ) : (
-                <svg viewBox="0 0 24 24" className="ml-0.5 size-4 fill-current">
-                  <path d="M8 5.5v13l11-6.5z" />
-                </svg>
-              )}
-            </span>
-          </Link>
-        </div>
-      ) : null}
+              <span
+                className={cn(
+                  "min-w-0 flex-1 truncate",
+                  workout.done ? "text-muted line-through decoration-fg/30" : "text-fg",
+                )}
+              >
+                {workout.title}
+                <span className="ml-2 text-xs text-muted tabular-nums">
+                  {tSport("today.minutes", { count: workout.durationMin })}
+                </span>
+              </span>
+              <span
+                aria-hidden
+                className={cn(
+                  "grid size-11 shrink-0 place-items-center rounded-full border transition-colors motion-reduce:transition-none",
+                  workout.done
+                    ? "border-transparent bg-module-sport/15 text-module-sport"
+                    : "border-border bg-fg/4 text-fg group-hover:border-module-sport/40",
+                )}
+              >
+                {workout.done ? (
+                  <CheckIcon className="size-4" />
+                ) : (
+                  <svg viewBox="0 0 24 24" className="ml-0.5 size-4 fill-current">
+                    <path d="M8 5.5v13l11-6.5z" />
+                  </svg>
+                )}
+              </span>
+            </Link>
+          </ToneBlock>
+        ) : null}
 
-      {/* Habitudes du jour (module Routines) : moment de la journée, goutte à cocher. */}
-      {habits.length > 0 ? (
-        <div className="flex flex-col gap-1">
-          <h3 className="pt-2 text-xs font-semibold tracking-[0.2em] text-muted uppercase">
-            {t("habits")}
-          </h3>
-          <ul className="flex flex-col divide-y divide-border">
-            {habits.map((habit) => {
-              const isDone = habitDone.get(habit.id) === true;
-              return (
-                <li key={habit.id}>
-                  <button
-                    type="button"
-                    aria-pressed={isDone}
-                    aria-label={
-                      isDone
-                        ? tRoutines("markUndo", { name: habit.name })
-                        : tRoutines("markDone", { name: habit.name })
-                    }
-                    onClick={() => toggleHabit(habit)}
-                    className="group flex w-full items-center gap-3.5 py-2.5 text-left outline-none focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    <span className="w-20 shrink-0 truncate rounded-full bg-module-routine/12 px-2 py-1 text-center text-xs font-semibold text-module-routine">
-                      {tRoutines(`moments.${habit.moment ?? "ANYTIME"}`)}
-                    </span>
-                    <span
-                      className={cn(
-                        "min-w-0 flex-1 truncate transition-colors duration-300 motion-reduce:transition-none",
-                        isDone ? "text-muted line-through decoration-fg/30" : "text-fg",
-                      )}
+        {/* Habitudes du jour (module Routines) : moment de la journée, goutte à cocher. */}
+        {habits.length > 0 ? (
+          <ToneBlock level={3} tone="routine" icon={RepeatIcon} title={t("habits")}>
+            <ul className="flex flex-col divide-y divide-border">
+              {habits.map((habit) => {
+                const isDone = habitDone.get(habit.id) === true;
+                return (
+                  <li key={habit.id}>
+                    <button
+                      type="button"
+                      aria-pressed={isDone}
+                      aria-label={
+                        isDone
+                          ? tRoutines("markUndo", { name: habit.name })
+                          : tRoutines("markDone", { name: habit.name })
+                      }
+                      onClick={() => toggleHabit(habit)}
+                      className="group flex w-full items-center gap-3.5 py-2.5 text-left outline-none focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      {habit.name}
-                    </span>
-                    <HabitDropToggle done={isDone} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ) : null}
+                      <span className="w-20 shrink-0 truncate rounded-full bg-module-routine/12 px-2 py-1 text-center text-xs font-semibold text-module-routine">
+                        {tRoutines(`moments.${habit.moment ?? "ANYTIME"}`)}
+                      </span>
+                      <span
+                        className={cn(
+                          "min-w-0 flex-1 truncate transition-colors duration-300 motion-reduce:transition-none",
+                          isDone ? "text-muted line-through decoration-fg/30" : "text-fg",
+                        )}
+                      >
+                        {habit.name}
+                      </span>
+                      <HabitDropToggle done={isDone} />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </ToneBlock>
+        ) : null}
+      </LinkedBlocks>
     </div>
   );
 }

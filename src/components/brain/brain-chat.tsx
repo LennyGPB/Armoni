@@ -202,41 +202,99 @@ export function BrainChat({
   const statusLabel =
     pending?.status && isStatusKey(pending.status) ? t(`status.${pending.status}`) : t("thinking");
 
+  const sendButton = pending ? (
+    <button
+      type="button"
+      onClick={() => abortRef.current?.abort()}
+      aria-label={t("stop")}
+      className="grid size-11 shrink-0 place-items-center rounded-full border border-fg/15 text-fg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      <span aria-hidden className="size-3 rounded-sm bg-fg" />
+    </button>
+  ) : (
+    <button
+      type="submit"
+      aria-label={t("send")}
+      disabled={!draft.trim() || remaining === 0}
+      className="group relative grid size-11 shrink-0 place-items-center rounded-full text-on-accent transition-[scale,opacity] duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-90 disabled:opacity-35"
+    >
+      <span
+        aria-hidden
+        className="absolute inset-0 animate-blob rounded-blob bg-accent inset-shadow-button motion-reduce:animate-none"
+      />
+      <ArrowRightIcon className="relative size-5 -rotate-90" />
+    </button>
+  );
+
+  // Seulement quand il reste peu de questions aujourd'hui.
+  const footnote =
+    remaining <= 10 ? (
+      <p className="text-[0.6875rem] text-muted">{t("quotaLeft", { count: remaining })}</p>
+    ) : null;
+
+  const textarea = (className: string) => (
+    <>
+      <label htmlFor="brain-input" className="sr-only">
+        {t("inputLabel")}
+      </label>
+      <textarea
+        id="brain-input"
+        ref={inputRef}
+        rows={1}
+        value={draft}
+        maxLength={1000}
+        onChange={(event) => setDraft(event.target.value)}
+        onKeyDown={onKeyDown}
+        placeholder={t("placeholder")}
+        disabled={remaining === 0}
+        className={className}
+      />
+    </>
+  );
+
   return (
     <div className="flex flex-col gap-8">
       {empty ? (
-        <section aria-labelledby="brain-suggestions" className="flex flex-col gap-3">
-          <h2
-            id="brain-suggestions"
-            className="text-xs font-semibold tracking-[0.2em] text-accent uppercase"
-          >
-            {t("suggestions.title")}
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {suggestions.map((suggestion, index) => (
-              <li
-                key={suggestion}
-                className="animate-rise [animation-delay:calc(var(--i)*70ms)] [animation-fill-mode:both] motion-reduce:animate-none"
-                style={{ "--i": index } as CSSProperties}
-              >
-                <button
-                  type="button"
-                  onClick={() => void ask(suggestion)}
-                  disabled={remaining === 0}
-                  className="group flex h-full w-full items-start gap-3 rounded-4xl border border-fg/8 bg-surface/70 p-4 text-left inset-shadow-glass backdrop-blur-xl transition-[scale,border-color,background-color] duration-200 outline-none hover:border-accent/35 hover:bg-accent/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98] disabled:opacity-40"
+        /* Page blanche : juste le champ, sans fond, puis les propositions dessous. */
+        <form onSubmit={onSubmit} className="flex flex-col gap-2">
+          <div className="flex items-end gap-3 border-b border-fg/10 pb-2 transition-colors focus-within:border-accent/50">
+            {textarea(
+              "field-sizing-content max-h-48 min-h-12 flex-1 resize-none bg-transparent py-2 font-display text-xl leading-snug text-fg caret-accent outline-none placeholder:text-muted/70 disabled:opacity-50",
+            )}
+            {sendButton}
+          </div>
+          {/* Les propositions, collées au champ : un tap remplit la question. */}
+          {suggestions.length > 0 ? (
+            <ul
+              aria-label={t("suggestions.title")}
+              className="-mx-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-5 pt-2 pb-1 md:-mx-8 md:px-8 [&::-webkit-scrollbar]:hidden"
+            >
+              {suggestions.map((suggestion, index) => (
+                <li
+                  key={suggestion}
+                  className="shrink-0 animate-rise [animation-delay:calc(var(--i)*60ms)] [animation-fill-mode:both] motion-reduce:animate-none"
+                  style={{ "--i": index } as CSSProperties}
                 >
-                  <span
-                    aria-hidden
-                    className="mt-1 size-2.5 shrink-0 rotate-45 rounded-drop bg-accent transition-transform duration-300 group-hover:scale-125"
-                  />
-                  <span className="flex-1 text-sm leading-snug text-fg">{suggestion}</span>
-                  <ArrowRightIcon className="mt-0.5 size-4 shrink-0 text-muted transition-[translate,color] duration-200 group-hover:translate-x-0.5 group-hover:text-accent" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDraft(suggestion);
+                      inputRef.current?.focus();
+                    }}
+                    disabled={remaining === 0}
+                    className="rounded-full border border-fg/10 px-4 py-2 text-sm whitespace-nowrap text-soft transition-[scale,border-color,color] duration-200 outline-none hover:border-accent/40 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-95 disabled:opacity-40"
+                  >
+                    {suggestion}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {footnote}
+        </form>
+      ) : null}
+
+      {empty ? null : (
         <ol aria-label={t("askTitle")} className="flex flex-col gap-6">
           {messages.map((message) =>
             message.role === "user" ? (
@@ -306,56 +364,21 @@ export function BrainChat({
 
       {empty ? children : null}
 
-      {/* Le champ reste au-dessus de la barre de navigation. */}
-      <form
-        onSubmit={onSubmit}
-        className="sticky bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-10 flex flex-col gap-2 md:bottom-6"
-      >
-        <div className="flex items-end gap-2 rounded-4xl border border-fg/10 bg-surface/80 p-2 pl-5 inset-shadow-glass backdrop-blur-xl focus-within:border-accent/40">
-          <label htmlFor="brain-input" className="sr-only">
-            {t("inputLabel")}
-          </label>
-          <textarea
-            id="brain-input"
-            ref={inputRef}
-            rows={1}
-            value={draft}
-            maxLength={1000}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={onKeyDown}
-            placeholder={t("placeholder")}
-            disabled={remaining === 0}
-            className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none bg-transparent py-2.5 text-[0.9375rem] leading-relaxed text-fg caret-accent outline-none placeholder:text-muted/80 disabled:opacity-50"
-          />
-          {pending ? (
-            <button
-              type="button"
-              onClick={() => abortRef.current?.abort()}
-              aria-label={t("stop")}
-              className="grid size-11 shrink-0 place-items-center rounded-full border border-fg/15 text-fg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <span aria-hidden className="size-3 rounded-sm bg-fg" />
-            </button>
-          ) : (
-            <button
-              type="submit"
-              aria-label={t("send")}
-              disabled={!draft.trim() || remaining === 0}
-              className="group relative grid size-11 shrink-0 place-items-center rounded-full text-on-accent transition-[scale,opacity] duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-90 disabled:opacity-35"
-            >
-              <span
-                aria-hidden
-                className="absolute inset-0 animate-blob rounded-blob bg-accent inset-shadow-button motion-reduce:animate-none"
-              />
-              <ArrowRightIcon className="relative size-5 -rotate-90" />
-            </button>
-          )}
-        </div>
-        <p className="px-5 text-[0.6875rem] text-muted">
-          {remaining <= 10 ? `${t("quotaLeft", { count: remaining })} · ` : null}
-          {t("footnote")}
-        </p>
-      </form>
+      {/* En conversation : le champ reste en bas, au-dessus de la barre de navigation. */}
+      {empty ? null : (
+        <form
+          onSubmit={onSubmit}
+          className="sticky bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-10 flex flex-col gap-2 md:bottom-6"
+        >
+          <div className="flex items-end gap-2 rounded-4xl border border-fg/10 bg-surface/80 p-2 pl-5 inset-shadow-glass backdrop-blur-xl focus-within:border-accent/40">
+            {textarea(
+              "field-sizing-content max-h-40 min-h-11 flex-1 resize-none bg-transparent py-2.5 text-[0.9375rem] leading-relaxed text-fg caret-accent outline-none placeholder:text-muted/80 disabled:opacity-50",
+            )}
+            {sendButton}
+          </div>
+          {footnote ? <div className="px-5">{footnote}</div> : null}
+        </form>
+      )}
     </div>
   );
 }
