@@ -54,7 +54,7 @@ export default async function MonthPage({ params }: { params: Promise<{ month: s
         <div className="flex flex-col">
           <LinkedBlocks>
             {/* Les phrases de FLUID : l'entité, et un bloc au trait à l'accent. */}
-            <section className="flex items-start gap-4 rounded-4xl border border-accent/25 px-5 py-5">
+            <section className="flex items-start gap-4 rounded-4xl border border-fg/12 px-5 py-5">
               <FluidEntity size="sm" listening className="size-11 shrink-0" />
               <p className="font-display text-lg leading-snug text-fg">
                 {summary.text ?? t("noText")}

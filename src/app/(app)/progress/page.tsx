@@ -19,20 +19,12 @@ import {
   ListIcon,
   SparkIcon,
   StarIcon,
-  UserIcon,
 } from "@/components/ui/icons";
 import { LinkedBlocks, ToneBlock } from "@/components/ui/tone-block";
 import { auth } from "@/lib/auth";
 import { dbDateToDay, localInstant } from "@/lib/daily/day";
 import { BADGES } from "@/lib/progress/badges";
-import {
-  entityTier,
-  levelInfo,
-  nextTier,
-  tierFor,
-  TITLE_TIERS,
-  type TitleTier,
-} from "@/lib/progress/level";
+import { entityTier, levelInfo, tierFor, type TitleTier } from "@/lib/progress/level";
 import { streakMultiplier } from "@/lib/progress/rules";
 import { ensureTitles, ensureWeekQuests, recentXp, syncProgress } from "@/lib/progress/service";
 import { ACCENTS } from "@/lib/progress/themes";
@@ -69,9 +61,7 @@ async function ProgressContent({ userId }: { userId: string }) {
   const titleOf = (tier: TitleTier) =>
     levelTitle(t, titles.find((title) => title.level === tier)?.title ?? null, tier);
   const currentTier = tierFor(info.level);
-  const upcoming = nextTier(info.level);
   const multiplier = streakMultiplier(streak.current);
-  const nextStep = streak.current < 7 ? 7 : streak.current < 30 ? 30 : null;
   const earnedCount = sync.badges.filter((badge) => badge.earned).length;
   const questsDone = quests.filter((quest) => quest.state.done).length;
 
@@ -118,28 +108,9 @@ async function ProgressContent({ userId }: { userId: string }) {
             label={t("gaugeLabel", { level: info.level + 1 })}
             valueText={`${info.current} / ${info.span} XP`}
           />
-          <div className="flex justify-between text-xs text-muted tabular-nums">
-            <span>{t("xpTotal", { xp: format.number(sync.xp) })}</span>
-            <span>
-              {info.max ? t("maxLevel") : t("xpLeft", { xp: info.left, level: info.level + 1 })}
-            </span>
-          </div>
-        </div>
-        {/* En un coup d'œil : série, badges, quêtes — trois blocs au trait, liés par un col. */}
-        <div className="mt-2 flex w-full max-w-sm items-center">
-          {[
-            { label: t("stats.streak"), value: t("stats.streakValue", { count: streak.current }) },
-            { label: t("stats.badges"), value: `${earnedCount}/${BADGES.length}` },
-            { label: t("stats.quests"), value: `${questsDone}/${quests.length}` },
-          ].map((stat, index) => (
-            <Fragment key={stat.label}>
-              {index > 0 ? <OutlineNeckX /> : null}
-              <dl className="flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-3xl border border-accent/25 px-2 py-3">
-                <dt className="text-[0.6875rem] text-muted">{stat.label}</dt>
-                <dd className="font-display text-base font-semibold tabular-nums">{stat.value}</dd>
-              </dl>
-            </Fragment>
-          ))}
+          <p className="text-xs text-muted tabular-nums">
+            {info.max ? t("maxLevel") : t("xpLeft", { xp: info.left, level: info.level + 1 })}
+          </p>
         </div>
       </header>
 
@@ -163,7 +134,8 @@ async function ProgressContent({ userId }: { userId: string }) {
             }
             className="pb-5"
           >
-            <div className="flex flex-col gap-4 pt-3">
+            {/* L'essentiel : la série, aujourd'hui, et les jokers qui restent. */}
+            <div className="flex items-end justify-between gap-4 pt-3">
               <div className="flex flex-col gap-1">
                 <p className="font-display text-3xl font-semibold tracking-tight tabular-nums">
                   {t("streak.days", { count: streak.current })}
@@ -172,44 +144,21 @@ async function ProgressContent({ userId }: { userId: string }) {
                   {streak.todayActive ? t("streak.todayDone") : t("streak.todayPending")}
                 </p>
               </div>
-              {nextStep ? (
-                <div className="flex flex-col gap-2">
-                  <LiquidProgress
-                    value={streak.current}
-                    max={nextStep}
-                    size="sm"
-                    label={t("streak.nextMultiplier", {
-                      value: format.number(streakMultiplier(nextStep)),
-                      count: nextStep - streak.current,
-                    })}
+              <div
+                className="flex items-center gap-1.5 pb-1"
+                title={t("streak.jokers", { count: streak.jokersLeft })}
+              >
+                <span className="sr-only">{t("streak.jokers", { count: streak.jokersLeft })}</span>
+                {Array.from({ length: JOKERS_PER_MONTH }, (_, i) => (
+                  <span
+                    key={i}
+                    aria-hidden
+                    className={cn(
+                      "size-3.5 rotate-45 rounded-drop",
+                      i < streak.jokersLeft ? "bg-accent" : "border-2 border-fg/15",
+                    )}
                   />
-                  <span className="text-xs text-muted">
-                    {t("streak.nextMultiplier", {
-                      value: format.number(streakMultiplier(nextStep)),
-                      count: nextStep - streak.current,
-                    })}
-                  </span>
-                </div>
-              ) : null}
-              <div className="flex items-center justify-between gap-4 border-t border-fg/8 pt-4">
-                <div className="flex items-center gap-2">
-                  {Array.from({ length: JOKERS_PER_MONTH }, (_, i) => (
-                    <span
-                      key={i}
-                      aria-hidden
-                      className={cn(
-                        "size-3.5 rotate-45 rounded-drop",
-                        i < streak.jokersLeft ? "bg-accent" : "border-2 border-fg/15",
-                      )}
-                    />
-                  ))}
-                  <span className="text-sm text-soft">
-                    {t("streak.jokers", { count: streak.jokersLeft })}
-                  </span>
-                </div>
-                <span className="text-xs text-muted">
-                  {t("streak.best", { count: streak.best })}
-                </span>
+                ))}
               </div>
             </div>
           </ToneBlock>
@@ -285,53 +234,6 @@ async function ProgressContent({ userId }: { userId: string }) {
             </ul>
           </ToneBlock>
 
-          {/* Titres : ceux obtenus, l'actuel, le prochain. */}
-          <ToneBlock
-            tone="entity"
-            icon={UserIcon}
-            title={t("titles.title")}
-            titleId="titles"
-            className="pb-3"
-          >
-            <ol className="-mx-2 flex flex-col gap-1 pt-2">
-              {TITLE_TIERS.filter((tier) => tier <= info.level || tier === upcoming).map((tier) => {
-                const current = tier === currentTier;
-                const next = tier === upcoming;
-                return (
-                  <li
-                    key={tier}
-                    className={cn(
-                      "flex items-center gap-3 rounded-3xl px-3 py-2.5",
-                      current && "bg-accent/10",
-                    )}
-                  >
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "size-3 shrink-0 rotate-45 rounded-drop",
-                        next ? "border-2 border-fg/15" : "bg-accent",
-                      )}
-                    />
-                    <span
-                      className={cn(
-                        "min-w-0 flex-1 truncate font-medium",
-                        next ? "text-muted" : "text-fg",
-                        current && "font-display font-semibold",
-                      )}
-                    >
-                      {titleOf(tier)}
-                    </span>
-                    <span className="shrink-0 text-xs text-muted">
-                      {current ? t("titles.current") : next ? t("titles.next") : null}
-                      {current || next ? " · " : null}
-                      {t("titles.atLevel", { level: tier })}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-          </ToneBlock>
-
           {/* Récompenses : thèmes débloqués par niveau. */}
           <ToneBlock
             tone="entity"
@@ -367,7 +269,6 @@ async function ProgressContent({ userId }: { userId: string }) {
                 {[...days].map(([day, events], index) => {
                   const kept = events.filter((event) => !event.revokedAt);
                   const total = kept.reduce((sum, event) => sum + event.amount, 0);
-                  const shown = events.slice(0, 3);
                   return (
                     <Fragment key={day}>
                       {index > 0 ? (
@@ -375,7 +276,7 @@ async function ProgressContent({ userId }: { userId: string }) {
                           <OutlineNeckX className="h-14 w-5" />
                         </li>
                       ) : null}
-                      <li className="flex w-40 shrink-0 snap-start flex-col gap-2.5 rounded-3xl border border-fg/10 p-4">
+                      <li className="flex w-28 shrink-0 snap-start flex-col gap-1 rounded-3xl border border-fg/10 px-4 py-3">
                         <div className="flex flex-col">
                           <span className="text-[0.6875rem] text-muted first-letter:uppercase">
                             {shortDay(day)}
@@ -384,27 +285,6 @@ async function ProgressContent({ userId }: { userId: string }) {
                             {t("feedback.gain", { xp: total })}
                           </span>
                         </div>
-                        <ul className="flex flex-col gap-1">
-                          {shown.map((event) => (
-                            <li
-                              key={event.id}
-                              className={cn(
-                                "flex items-baseline gap-1.5 text-[0.6875rem]",
-                                event.revokedAt ? "text-muted line-through" : "text-soft",
-                              )}
-                            >
-                              <span className="min-w-0 flex-1 truncate">
-                                {t(`history.sources.${event.source}`)}
-                              </span>
-                              <span className="shrink-0 tabular-nums">+{event.amount}</span>
-                            </li>
-                          ))}
-                          {events.length > shown.length ? (
-                            <li className="text-[0.6875rem] text-muted">
-                              {t("history.more", { count: events.length - shown.length })}
-                            </li>
-                          ) : null}
-                        </ul>
                       </li>
                     </Fragment>
                   );
@@ -426,8 +306,8 @@ function ProgressSkeleton() {
         <span className="h-8 w-48 animate-pulse rounded-full bg-fg/6" />
         <span className="h-4 w-full max-w-sm animate-pulse rounded-full bg-fg/6" />
       </div>
-      <span className="h-40 animate-pulse rounded-4xl border border-accent/20" />
-      <span className="h-56 animate-pulse rounded-4xl border border-accent/20" />
+      <span className="h-40 animate-pulse rounded-4xl border border-fg/12" />
+      <span className="h-56 animate-pulse rounded-4xl border border-fg/12" />
     </div>
   );
 }

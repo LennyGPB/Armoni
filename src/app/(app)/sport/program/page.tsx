@@ -68,7 +68,7 @@ export default async function ProgramPage() {
       {plan ? (
         <>
           {plan.note ? (
-            <p className="rounded-3xl border border-accent/25 px-5 py-4 text-sm leading-relaxed text-soft">
+            <p className="rounded-3xl border border-fg/12 px-5 py-4 text-sm leading-relaxed text-soft">
               {plan.note}
             </p>
           ) : null}

@@ -38,7 +38,7 @@ export function ProgramChange() {
     return (
       <div
         role="status"
-        className="flex items-center gap-5 rounded-4xl border border-accent/25 p-6"
+        className="flex items-center gap-5 rounded-4xl border border-fg/12 p-6"
       >
         <FluidEntity size="md" listening lively className="shrink-0" />
         <p className="font-display text-lg font-semibold tracking-tight text-soft">

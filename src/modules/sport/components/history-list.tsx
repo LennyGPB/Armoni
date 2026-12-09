@@ -51,7 +51,7 @@ export function HistoryList({ entries }: { entries: HistoryEntry[] }) {
   const visible = entries.filter((entry) => !removed.has(entry.id));
   if (visible.length === 0)
     return (
-      <p className="rounded-4xl border border-module-sport/30 px-5 py-4 text-sm text-muted">
+      <p className="rounded-4xl border border-fg/12 px-5 py-4 text-sm text-muted">
         {t("empty")}
       </p>
     );

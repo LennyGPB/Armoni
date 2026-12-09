@@ -6,18 +6,18 @@ import { cn } from "@/lib/utils";
 
 /** Couleurs d'un bloc : celles d'un module, ou l'accent (`entity`). Chaînes complètes. */
 export const BLOCK_TONES: Record<BubbleTone, { border: string; text: string; drop: string }> = {
-  entity: { border: "border-accent/25", text: "text-accent", drop: "bg-accent" },
-  read: { border: "border-module-read/30", text: "text-module-read", drop: "bg-module-read" },
-  food: { border: "border-module-food/30", text: "text-module-food", drop: "bg-module-food" },
-  trip: { border: "border-module-trip/30", text: "text-module-trip", drop: "bg-module-trip" },
-  sport: { border: "border-module-sport/30", text: "text-module-sport", drop: "bg-module-sport" },
+  entity: { border: "border-fg/12", text: "text-accent", drop: "bg-accent" },
+  read: { border: "border-fg/12", text: "text-module-read", drop: "bg-module-read" },
+  food: { border: "border-fg/12", text: "text-module-food", drop: "bg-module-food" },
+  trip: { border: "border-fg/12", text: "text-module-trip", drop: "bg-module-trip" },
+  sport: { border: "border-fg/12", text: "text-module-sport", drop: "bg-module-sport" },
   routine: {
-    border: "border-module-routine/30",
+    border: "border-fg/12",
     text: "text-module-routine",
     drop: "bg-module-routine",
   },
   budget: {
-    border: "border-module-budget/30",
+    border: "border-fg/12",
     text: "text-module-budget",
     drop: "bg-module-budget",
   },
@@ -25,8 +25,8 @@ export const BLOCK_TONES: Record<BubbleTone, { border: string; text: string; dro
 
 /**
  * Bloc de la D.A. FLUID (accueil, progression) : pas de fond, une bordure à sa couleur, son nom
- * précédé d'une goutte, et sa bulle 3D (matière de l'entité, pictogramme en relief) à droite.
- * `aside` : une info courte avant la bulle (ex. un compteur).
+ * précédé de sa bulle 3D (matière de l'entité, pictogramme en relief).
+ * `aside` : une info courte à droite (ex. un compteur).
  */
 export function ToneBlock({
   tone,
@@ -58,15 +58,12 @@ export function ToneBlock({
       <div className="flex items-center justify-between gap-3">
         <Heading
           id={titleId}
-          className={cn("flex items-center gap-2 text-sm font-semibold", colors.text)}
+          className={cn("flex min-w-0 items-center gap-2.5 text-sm font-semibold", colors.text)}
         >
-          <span aria-hidden className={cn("size-2 shrink-0 rotate-45 rounded-drop", colors.drop)} />
+          <ModuleIcon3D tone={tone} icon={icon} className="-my-1 size-9 shrink-0" />
           {title}
         </Heading>
-        <div className="flex items-center gap-3">
-          {aside}
-          <ModuleIcon3D tone={tone} icon={icon} className="-my-1 size-10 shrink-0" />
-        </div>
+        {aside ? <div className="flex shrink-0 items-center gap-3">{aside}</div> : null}
       </div>
       {children}
     </section>

@@ -248,20 +248,16 @@
     "level": "Niveau {level}",
     "levelShort": "Niv. {level}",
     "xpLeft": "{xp} XP avant le niveau {level}",
-    "xpTotal": "{xp} XP au total",
     "maxLevel": "Niveau maximum atteint",
     "gaugeLabel": "Progression vers le niveau {level}",
     "streak": {
       "title": "Ta série",
       "days": "{count, plural, =0 {Pas encore de série} one {# jour d'affilée} other {# jours d'affilée}}",
-      "best": "Record : {count, plural, one {# jour} other {# jours}}",
       "jokers": "{count, plural, =0 {Plus de joker ce mois-ci} one {# joker ce mois-ci} other {# jokers ce mois-ci}}",
       "jokerLabel": "Joker",
       "multiplier": "XP x{value}",
-      "nextMultiplier": "x{value} dans {count, plural, one {# jour} other {# jours}}",
       "todayDone": "Aujourd'hui compte déjà.",
-      "todayPending": "Une action aujourd'hui pour la continuer.",
-      "explain": "Un jour actif = au moins une action utile. Un jour manqué utilise un joker (2 par mois) : la série continue."
+      "todayPending": "Une action aujourd'hui pour la continuer."
     },
     "quests": {
       "title": "Quêtes de la semaine",
@@ -408,10 +404,7 @@
       }
     },
     "titles": {
-      "title": "Tes titres",
       "current": "Titre actuel",
-      "next": "Prochain titre",
-      "atLevel": "Niveau {level}",
       "fallback": {
         "1": "Éveillé",
         "3": "Curieux",
@@ -482,16 +475,9 @@
       "close": "Fermer"
     },
     "home": {
-      "questOfWeek": "Quête de la semaine",
       "open": "Voir ta progression"
     },
-    "back": "Retour à la progression",
-    "stats": {
-      "streak": "Série",
-      "badges": "Badges",
-      "quests": "Quêtes",
-      "streakValue": "{count, plural, one {# jour} other {# jours}}"
-    }
+    "back": "Retour à la progression"
   },
   "placeholder": {
     "soon": "Bientôt disponible"
@@ -1376,8 +1362,8 @@
       "today": "Aujourd'hui",
       "todayCount": "{done}/{total}",
       "readyAt": "prêt à {time}",
-      "freeDay": "Journée libre, zéro tâche",
-      "freeDayHint": "Rien au programme. Dis-moi ce que tu prévois, je le range.",
+      "freeDay": "Journée libre",
+      "freeDayHint": "Dis-moi ce que tu prévois, je le range.",
       "habits": "Habitudes",
       "todo": "Au programme"
     },
@@ -1572,7 +1558,13 @@
     },
     "streakUnitDays": "{count, plural, one {jour} other {jours}} de suite",
     "streakUnitWeeks": "{count, plural, one {semaine} other {semaines}} de suite",
-    "regularityShort": "{percent} % de régularité"
+    "regularityShort": "{percent} % de régularité",
+    "momentsShort": {
+      "MORNING": "Matin",
+      "AFTERNOON": "Aprèm",
+      "EVENING": "Soir",
+      "ANYTIME": "Aujourd'hui"
+    }
   },
   "sport": {
     "title": "Sport",

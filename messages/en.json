@@ -248,20 +248,16 @@
     "level": "Level {level}",
     "levelShort": "Lv. {level}",
     "xpLeft": "{xp} XP to level {level}",
-    "xpTotal": "{xp} XP in total",
     "maxLevel": "Max level reached",
     "gaugeLabel": "Progress to level {level}",
     "streak": {
       "title": "Your streak",
       "days": "{count, plural, =0 {No streak yet} one {# day in a row} other {# days in a row}}",
-      "best": "Best: {count, plural, one {# day} other {# days}}",
       "jokers": "{count, plural, =0 {No joker left this month} one {# joker this month} other {# jokers this month}}",
       "jokerLabel": "Joker",
       "multiplier": "XP x{value}",
-      "nextMultiplier": "x{value} in {count, plural, one {# day} other {# days}}",
       "todayDone": "Today already counts.",
-      "todayPending": "One action today keeps it going.",
-      "explain": "An active day = at least one useful action. A missed day uses a joker (2 a month): the streak goes on."
+      "todayPending": "One action today keeps it going."
     },
     "quests": {
       "title": "This week's quests",
@@ -408,10 +404,7 @@
       }
     },
     "titles": {
-      "title": "Your titles",
       "current": "Current title",
-      "next": "Next title",
-      "atLevel": "Level {level}",
       "fallback": {
         "1": "Awakened",
         "3": "Curious",
@@ -482,16 +475,9 @@
       "close": "Close"
     },
     "home": {
-      "questOfWeek": "Quest of the week",
       "open": "See your progress"
     },
-    "back": "Back to progress",
-    "stats": {
-      "streak": "Streak",
-      "badges": "Badges",
-      "quests": "Quests",
-      "streakValue": "{count, plural, one {# day} other {# days}}"
-    }
+    "back": "Back to progress"
   },
   "placeholder": {
     "soon": "Coming soon"
@@ -1376,8 +1362,8 @@
       "today": "Today",
       "todayCount": "{done}/{total}",
       "readyAt": "ready at {time}",
-      "freeDay": "Free day, zero tasks",
-      "freeDayHint": "Nothing scheduled. Tell me what you have planned and I'll sort it.",
+      "freeDay": "Free day",
+      "freeDayHint": "Tell me what you're planning, I'll sort it.",
       "habits": "Habits",
       "todo": "On the agenda"
     },
@@ -1572,7 +1558,13 @@
     },
     "streakUnitDays": "{count, plural, one {day} other {days}} in a row",
     "streakUnitWeeks": "{count, plural, one {week} other {weeks}} in a row",
-    "regularityShort": "{percent}% consistency"
+    "regularityShort": "{percent}% consistency",
+    "momentsShort": {
+      "MORNING": "Morning",
+      "AFTERNOON": "Afternoon",
+      "EVENING": "Evening",
+      "ANYTIME": "Today"
+    }
   },
   "sport": {
     "title": "Sport",

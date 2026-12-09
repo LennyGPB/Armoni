@@ -11,11 +11,11 @@ import { cn } from "@/lib/utils";
 import { levelTitle, questGoal, questTitle } from "./quest-text";
 
 /** Même famille que les blocs « Aujourd'hui » : pas de fond, bordure accent, bulle 3D. */
-const CARD = "flex flex-col gap-4 rounded-4xl border border-accent/25 px-5 pt-4 pb-5";
+const CARD = "flex flex-col gap-4 rounded-4xl border border-fg/12 px-5 pt-4 pb-5";
 
 /**
- * Bloc progression de l'accueil : le niveau dans un rond rempli de liquide, le titre, l'XP
- * jusqu'au niveau suivant, la série globale et la quête de la semaine. Mène à /progress.
+ * Bloc progression de l'accueil : niveau, titre, XP restante, série et la quête la plus
+ * avancée. Mène à /progress.
  */
 export async function HomeProgress({ userId }: { userId: string }) {
   const [t, sync, quests, titles] = await Promise.all([
@@ -43,11 +43,14 @@ export async function HomeProgress({ userId }: { userId: string }) {
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="flex items-center gap-2 text-sm font-semibold text-accent">
-          <span aria-hidden className="size-2 shrink-0 rotate-45 rounded-drop bg-accent" />
+        <p className="flex items-center gap-2.5 text-sm font-semibold text-accent">
+          <ModuleIcon3D tone="entity" icon={BoltIcon} className="-my-1 size-9 shrink-0" />
           {t("title")}
         </p>
-        <ModuleIcon3D tone="entity" icon={BoltIcon} className="-my-1 size-10 shrink-0" />
+        {/* La série, discrète, en face du titre. */}
+        <span className="text-xs font-medium text-muted">
+          {t("streak.days", { count: sync.streak.current })}
+        </span>
       </div>
 
       <div className="flex items-center gap-4">
@@ -64,25 +67,18 @@ export async function HomeProgress({ userId }: { userId: string }) {
           <p className="text-sm text-soft tabular-nums">
             {info.max ? t("maxLevel") : t("xpLeft", { xp: info.left, level: info.level + 1 })}
           </p>
-          <p className="text-xs font-medium text-muted">
-            {t("streak.days", { count: sync.streak.current })}
-          </p>
         </div>
       </div>
 
       {quest ? (
-        <div className="flex flex-col gap-2 border-t border-fg/8 pt-4">
+        <div className="flex flex-col gap-2.5 border-t border-fg/8 pt-4">
+          {/* L'objectif concret, la récompense en face, puis la jauge. */}
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-xs font-medium tracking-wide text-muted uppercase">
-              {t("home.questOfWeek")}
-            </p>
-            <span className="text-xs font-semibold text-accent tabular-nums">
+            <p className="min-w-0 truncate text-sm font-medium">{questGoal(t, quest)}</p>
+            <span className="shrink-0 text-xs font-semibold text-accent tabular-nums">
               {t("quests.reward", { xp: quest.xp })}
             </span>
           </div>
-          <p className="text-sm font-medium">
-            {questTitle(t, quest)} <span className="text-muted">· {questGoal(t, quest)}</span>
-          </p>
           <LiquidProgress
             value={quest.state.value}
             max={quest.state.target}
@@ -105,9 +101,9 @@ export async function HomeProgress({ userId }: { userId: string }) {
 export function HomeProgressSkeleton() {
   return (
     <div aria-hidden className={CARD}>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center gap-2.5">
+        <span className="size-9 animate-pulse rounded-blob bg-accent/15" />
         <span className="h-4 w-24 animate-pulse rounded-full bg-fg/6" />
-        <span className="size-10 animate-pulse rounded-blob bg-accent/15" />
       </div>
       <div className="flex items-center gap-4">
         <span className="size-16 animate-pulse rounded-full bg-fg/6" />

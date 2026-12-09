@@ -146,7 +146,7 @@ async function HomeContent({ searchParams }: Pick<PageProps<"/">, "searchParams"
           <h2 id="home-modules" className="font-display text-lg font-semibold tracking-tight">
             {tModules("title")}
           </h2>
-          <Link href="/profile" className={SECTION_ACTION}>
+          <Link href="/modules" className={SECTION_ACTION}>
             {tModules("manage")}
           </Link>
         </div>

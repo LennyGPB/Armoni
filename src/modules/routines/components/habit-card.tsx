@@ -39,7 +39,7 @@ export async function HabitCard({ habit }: { habit: HabitView }) {
       style={style}
       className={cn(
         // Pas de fond : une bordure à la couleur du module (et le liquide qui monte), comme à l'accueil.
-        "group relative isolate flex h-64 flex-col justify-between overflow-hidden rounded-4xl border border-module-routine/30 bg-transparent p-5",
+        "group relative isolate flex h-64 flex-col justify-between overflow-hidden rounded-4xl border border-fg/12 bg-transparent p-5",
         "transition-[border-color,scale] duration-200 outline-none hover:border-fg/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98] motion-reduce:transition-none",
         paused && "opacity-70",
       )}

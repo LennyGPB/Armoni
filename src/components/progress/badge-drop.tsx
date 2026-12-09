@@ -32,18 +32,19 @@ const ICONS: Record<BadgeIcon, ComponentType<SVGProps<SVGSVGElement>>> = {
   list: ListIcon,
 };
 
+/** Une seule couleur pour tous les badges (l'accent) : la page reste sobre. */
 const TONES: Record<BadgeTone, string> = {
   accent: "text-accent",
-  read: "text-module-read",
-  food: "text-module-food",
-  trip: "text-module-trip",
-  sport: "text-module-sport",
-  routine: "text-module-routine",
-  budget: "text-module-budget",
+  read: "text-accent",
+  food: "text-accent",
+  trip: "text-accent",
+  sport: "text-accent",
+  routine: "text-accent",
+  budget: "text-accent",
 };
 
 /**
- * Badge en goutte : obtenu, la goutte est pleine de la couleur du module ; à débloquer,
+ * Badge en goutte : obtenu, la goutte est pleine de l'accent ; à débloquer,
  * elle est grisée et se remplit en partie selon la progression (`--fill`).
  */
 export function BadgeDrop({

@@ -168,8 +168,8 @@ export function DayProgram({
               href={workout.done ? "/sport" : "/sport/session"}
               className="group flex items-center gap-3.5 py-2.5 outline-none focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              <span className="w-20 shrink-0 truncate rounded-full bg-module-sport/12 px-2 py-1 text-center text-xs font-semibold text-module-sport">
-                {tRoutines(`moments.${workout.moment ?? "ANYTIME"}`)}
+              <span className="w-22 shrink-0 truncate rounded-full bg-module-sport/12 px-2 py-1 text-center text-xs font-semibold text-module-sport">
+                {tRoutines(`momentsShort.${workout.moment ?? "ANYTIME"}`)}
               </span>
               <span
                 className={cn(
@@ -222,8 +222,8 @@ export function DayProgram({
                       onClick={() => toggleHabit(habit)}
                       className="group flex w-full items-center gap-3.5 py-2.5 text-left outline-none focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      <span className="w-20 shrink-0 truncate rounded-full bg-module-routine/12 px-2 py-1 text-center text-xs font-semibold text-module-routine">
-                        {tRoutines(`moments.${habit.moment ?? "ANYTIME"}`)}
+                      <span className="w-22 shrink-0 truncate rounded-full bg-module-routine/12 px-2 py-1 text-center text-xs font-semibold text-module-routine">
+                        {tRoutines(`momentsShort.${habit.moment ?? "ANYTIME"}`)}
                       </span>
                       <span
                         className={cn(

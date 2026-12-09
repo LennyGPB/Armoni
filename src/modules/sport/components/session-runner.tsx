@@ -262,7 +262,7 @@ export function SessionRunner({ session }: { session: TodaySession }) {
         ).map((field) => (
           <div
             key={field}
-            className="flex flex-col gap-2 rounded-3xl border border-module-sport/30 p-3"
+            className="flex flex-col gap-2 rounded-3xl border border-fg/12 p-3"
           >
             <span className="text-center text-xs text-muted">
               {t(field === "reps" ? "reps" : field === "weightKg" ? "weight" : "duration")}

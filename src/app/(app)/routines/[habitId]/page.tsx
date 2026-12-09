@@ -172,7 +172,7 @@ export default async function HabitPage({ params }: { params: Promise<{ habitId:
 /** Chiffre clé de la fiche : bordure à la couleur du module, sans fond. */
 function Stat({ value, label }: { value: ReactNode; label: string }) {
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-0.5 rounded-3xl border border-module-routine/30 px-4 py-3">
+    <div className="flex min-w-0 flex-1 flex-col gap-0.5 rounded-3xl border border-fg/12 px-4 py-3">
       <span className="font-display text-2xl leading-tight font-semibold tracking-tight text-module-routine tabular-nums">
         {value}
       </span>
