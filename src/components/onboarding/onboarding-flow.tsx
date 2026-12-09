@@ -38,6 +38,7 @@ import {
   type ToneKey,
 } from "@/lib/profile/options";
 import { buildSteps, moduleOfStep, type OnboardingStep } from "@/lib/profile/steps";
+import { PageBackdrop } from "@/components/ui/page-backdrop";
 import { cn } from "@/lib/utils";
 import {
   MODULES,
@@ -287,6 +288,7 @@ export function OnboardingFlow({ initial }: { initial: OnboardingInitial }) {
   return (
     <div className="flex min-h-dvh w-full flex-col">
       {/* L'entité reste en haut sur tout le parcours ; sur la génération, c'est la grande entité centrale. */}
+      <PageBackdrop tall={step === "welcome"} />
       {step !== "generate" ? <OnboardingEntity compact={step !== "welcome"} /> : null}
       {/* Barre du haut : retour, progression liquide, compteur. */}
       {/* Masquée sur l'accueil : l'entité y occupe tout l'écran. */}

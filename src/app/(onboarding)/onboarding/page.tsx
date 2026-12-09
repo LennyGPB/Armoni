@@ -30,8 +30,9 @@ export default async function OnboardingPage() {
       modules: { select: { key: true, enabled: true, settings: true } },
     },
   });
-  // Session en retard sur la base (onboarding fini ailleurs) : direction l'accueil.
-  if (user?.onboardedAt) redirect("/");
+  // Session en retard sur la base (onboarding fini ailleurs) : on rafraîchit le jeton
+  // avant d'aller à l'accueil, sinon le proxy nous renverrait ici en boucle.
+  if (user?.onboardedAt) redirect("/api/session/refresh");
 
   const profile = user?.profile;
   const enabled = MODULE_KEYS.filter((key) =>
