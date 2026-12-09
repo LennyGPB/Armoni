@@ -16,6 +16,7 @@ import type { BrainStreamEvent } from "@/app/api/brain/route";
 import { useCapture } from "@/components/dump/capture-provider";
 import { FluidEntity } from "@/components/ui/fluid-entity";
 import { ArrowRightIcon } from "@/components/ui/icons";
+import { searchBrainAction, type BrainHit } from "@/lib/actions/brain-search";
 import { displayText } from "@/lib/brain/answer";
 import type { BrainSource, ProposedInstruction } from "@/lib/brain/tools";
 import { cn } from "@/lib/utils";
@@ -95,6 +96,23 @@ export function BrainChat({
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => () => abortRef.current?.abort(), []);
+
+  // Recherche instantanée (sans IA) pendant la saisie, tant que la conversation est vide.
+  const [hits, setHits] = useState<{ query: string; items: BrainHit[] } | null>(null);
+  const searchable = messages.length === 0 && !pending ? draft.trim() : "";
+  useEffect(() => {
+    if (searchable.length < 2) return;
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      const items = await searchBrainAction(searchable).catch(() => []);
+      if (!cancelled) setHits({ query: searchable, items });
+    }, 250);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [searchable]);
+  const results = searchable.length >= 2 && hits ? hits.items : null;
 
   // Suit la réponse pendant qu'elle s'écrit.
   useEffect(() => {
@@ -263,8 +281,31 @@ export function BrainChat({
             )}
             {sendButton}
           </div>
+          {/* En tapant : ce qu'on trouve tout de suite dans tes données (sans IA). */}
+          {results ? (
+            <section
+              aria-label={t("searchResults")}
+              aria-live="polite"
+              className="flex flex-col pt-2"
+            >
+              {results.length === 0 ? (
+                <p className="py-2 text-sm text-muted">{t("searchNone")}</p>
+              ) : (
+                <>
+                  <ul className="-mx-3 flex flex-col">
+                    {results.map((hit) => (
+                      <li key={hit.id}>
+                        <HitRow hit={hit} kindLabel={t(`kinds.${hit.kind}`)} />
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="pt-1 text-xs text-muted">{t("searchAsk")}</p>
+                </>
+              )}
+            </section>
+          ) : null}
           {/* Les propositions, collées au champ : un tap remplit la question. */}
-          {suggestions.length > 0 ? (
+          {!results && suggestions.length > 0 ? (
             <ul
               aria-label={t("suggestions.title")}
               className="-mx-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-5 pt-2 pb-1 md:-mx-8 md:px-8 [&::-webkit-scrollbar]:hidden"
@@ -472,5 +513,30 @@ function SourceChip({ source, kindLabel }: { source: BrainSource; kindLabel: str
     </Link>
   ) : (
     <span className={className}>{body}</span>
+  );
+}
+
+/** Un résultat de la recherche instantanée : type en couleur, titre, lien s'il y en a un. */
+function HitRow({ hit, kindLabel }: { hit: BrainHit; kindLabel: string }) {
+  const body = (
+    <>
+      <span className="w-20 shrink-0 truncate text-xs font-medium text-accent">{kindLabel}</span>
+      <span className="min-w-0 flex-1 truncate text-sm text-fg">{hit.title}</span>
+    </>
+  );
+  const className = "flex items-center gap-3 rounded-2xl px-3 py-2.5";
+  return hit.href ? (
+    <Link
+      href={hit.href}
+      className={cn(
+        className,
+        "transition-colors outline-none hover:bg-fg/4 focus-visible:outline-2 focus-visible:outline-accent",
+      )}
+    >
+      {body}
+      <ArrowRightIcon aria-hidden className="size-4 shrink-0 text-muted" />
+    </Link>
+  ) : (
+    <div className={className}>{body}</div>
   );
 }

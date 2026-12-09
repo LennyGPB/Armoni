@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { LocaleSwitch } from "@/components/layout/locale-switch";
@@ -15,9 +16,12 @@ import {
   type SuggestionView,
 } from "@/components/profile/profile-sections";
 import { DailyTimesField } from "@/components/profile/daily-times-field";
+import { AccentPicker } from "@/components/progress/accent-picker";
 import { TimeZoneField } from "@/components/profile/profile-sections";
 import { Card, CardDescription } from "@/components/ui/card";
 import { FluidEntity } from "@/components/ui/fluid-entity";
+import { ArrowRightIcon } from "@/components/ui/icons";
+import { SECTION_ACTION } from "@/components/ui/section-header";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { defaultTimeZone, isTimeZone } from "@/i18n/config";
 import { signOutAction } from "@/lib/actions/auth";
@@ -25,6 +29,9 @@ import { restartOnboarding } from "@/lib/actions/onboarding";
 import { PROFILE_FIELDS } from "@/lib/ai/dump/schemas";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { syncProgress } from "@/lib/progress/service";
+import { ACCENTS } from "@/lib/progress/themes";
+import { cn } from "@/lib/utils";
 import { isTheme, THEME_COOKIE } from "@/lib/preferences";
 import { IDENTITIES, isKnownOption, readRhythm } from "@/lib/profile/options";
 import { MODULE_KEYS, readRoutinesSettings, type ModuleAnswers } from "@/modules/registry";
@@ -43,9 +50,11 @@ export default async function ProfilePage() {
   const userId = session?.user?.id;
   if (!userId) redirect("/login");
 
-  const [t, tDaily, store, user] = await Promise.all([
+  const [t, tDaily, tRewards, progress, store, user] = await Promise.all([
     getTranslations("profilePage"),
     getTranslations("daily.times"),
+    getTranslations("progress.rewards"),
+    syncProgress(userId),
     cookies(),
     prisma.user.findUniqueOrThrow({
       where: { id: userId },
@@ -141,6 +150,22 @@ export default async function ProfilePage() {
         <DailyTimesField
           briefTime={profile?.briefTime ?? "08:00"}
           checkinTime={profile?.checkinTime ?? "22:30"}
+        />
+        <Link href="/briefs" className={cn(SECTION_ACTION, "self-start")}>
+          {tDaily("pastBriefs")}
+          <ArrowRightIcon />
+        </Link>
+      </ProfileBlock>
+
+      {/* Thèmes : débloqués avec les niveaux (page Progression). */}
+      <ProfileBlock title={tRewards("title")} hint={tRewards("hint")}>
+        <AccentPicker
+          current={progress.accent}
+          options={ACCENTS.map((accent) => ({
+            key: accent.key,
+            level: accent.level,
+            unlocked: accent.level <= progress.level,
+          }))}
         />
       </ProfileBlock>
 

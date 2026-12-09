@@ -52,5 +52,6 @@ export async function setAccentAction(accent: unknown): Promise<{ ok: boolean }>
     sameSite: "lax",
   });
   revalidatePath("/progress");
+  revalidatePath("/profile");
   return { ok: true };
 }

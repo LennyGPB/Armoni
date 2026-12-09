@@ -67,3 +67,8 @@ export function ModuleIcon3D({
     </div>
   );
 }
+
+/** Dégradé de la matière, par couleur (réutilisé par les cases à cocher en blob). */
+export const BUBBLE_BODY: Record<BubbleTone, string> = Object.fromEntries(
+  Object.entries(BLOB).map(([tone, value]) => [tone, value.body]),
+) as Record<BubbleTone, string>;

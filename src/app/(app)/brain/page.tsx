@@ -7,15 +7,19 @@ import { Suspense } from "react";
 import { BrainChat } from "@/components/brain/brain-chat";
 import { ConversationActions } from "@/components/brain/conversation-actions";
 import { FluidEntity } from "@/components/ui/fluid-entity";
-import { BrainIcon, HistoryIcon } from "@/components/ui/icons";
+import { ShowMoreList } from "@/components/ui/show-more-list";
+import { ArrowRightIcon, BrainIcon, HistoryIcon } from "@/components/ui/icons";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
-import { SECTION_ACTION, SectionHeader } from "@/components/ui/section-header";
+import { SECTION_ACTION } from "@/components/ui/section-header";
+import { LinkedBlocks, ToneBlock } from "@/components/ui/tone-block";
 import { auth } from "@/lib/auth";
+import type { BrainDoc, DocKind } from "@/lib/brain/dataset";
 import { loadBrainDataset } from "@/lib/brain/dataset.server";
 import { BRAIN_DAILY_LIMIT, listConversations, questionsToday } from "@/lib/brain/service";
 import { suggestionsFor, type Suggestion } from "@/lib/brain/suggestions";
 import { getUserClock } from "@/lib/daily/clock";
 import { localTime } from "@/lib/daily/day";
+import { cn } from "@/lib/utils";
 
 /** « Mon cerveau » : demander à ses données, et retrouver ses conversations. */
 export default async function BrainPage() {
@@ -29,24 +33,22 @@ export default async function BrainPage() {
     <div className="flex flex-col">
       <PageBackdrop />
       {/* L'entité au centre : on parle à son cerveau. */}
-      <header className="mb-10 flex flex-col items-center gap-5 pt-2 text-center">
+      {/* L'entité, compacte : le champ reste visible dès l'ouverture. */}
+      <header className="mb-6 flex flex-col items-center gap-3 text-center">
         <div className="relative grid place-items-center">
           <span
             aria-hidden
-            className="absolute size-44 animate-blob rounded-blob bg-accent/8 motion-reduce:animate-none"
+            className="absolute size-24 animate-blob rounded-blob bg-accent/8 motion-reduce:animate-none"
           />
-          <FluidEntity size="lg" lively listening className="size-28">
+          <FluidEntity size="md" lively listening className="size-16">
             {/* Le cerveau, embossé dans la matière : une ombre en creux, puis le trait nacré. */}
-            <BrainIcon className="col-start-1 row-start-1 size-12 translate-x-px translate-y-0.5 text-black/25" />
-            <BrainIcon className="col-start-1 row-start-1 size-12 text-white/90" />
+            <BrainIcon className="col-start-1 row-start-1 size-7 translate-x-px translate-y-0.5 text-black/25" />
+            <BrainIcon className="col-start-1 row-start-1 size-7 text-white/90" />
           </FluidEntity>
         </div>
-        <div className="flex max-w-sm flex-col gap-2">
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-balance">
-            {t("askTitle")}
-          </h1>
-          <p className="text-sm text-pretty text-muted">{t("askHint")}</p>
-        </div>
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-balance">
+          {t("askTitle")}
+        </h1>
       </header>
       <Suspense fallback={<ChatSkeleton />}>
         <NewChat userId={userId} />
@@ -77,71 +79,102 @@ async function NewChat({ userId }: { userId: string }) {
     <BrainChat
       conversationId={null}
       initialMessages={[]}
-      suggestions={suggestionsFor(ds, hour).map(text)}
+      suggestions={suggestionsFor(ds, hour).slice(0, 3).map(text)}
       remaining={Math.max(0, BRAIN_DAILY_LIMIT - used)}
     >
-      <Suspense fallback={null}>
-        <Conversations userId={userId} />
-      </Suspense>
+      <div className="flex flex-col">
+        <LinkedBlocks>
+          <Suspense fallback={null}>
+            <Conversations userId={userId} />
+          </Suspense>
+          <Memory
+            dumps={count(ds.docs, ["dump"])}
+            notes={count(ds.docs, ["note", "thought"])}
+            quotes={count(ds.docs, ["quote"])}
+          />
+        </LinkedBlocks>
+      </div>
     </BrainChat>
   );
 }
 
+const count = (docs: BrainDoc[], kinds: DocKind[]) =>
+  docs.filter((doc) => kinds.includes(doc.kind)).length;
+
+/** Les conversations passées : les 5 dernières, le reste en dépliant. Rien s'il n'y en a pas. */
 async function Conversations({ userId }: { userId: string }) {
   const [t, format, conversations] = await Promise.all([
     getTranslations("brain"),
     getFormatter(),
     listConversations(userId),
   ]);
+  if (conversations.length === 0) return null;
   return (
-    <section aria-labelledby="brain-conversations" className="flex flex-col gap-4">
-      <SectionHeader
-        id="brain-conversations"
-        title={t("conversations")}
-        action={
-          <Link href="/dumps" className={SECTION_ACTION}>
-            <HistoryIcon />
-            {t("history")}
-          </Link>
-        }
-      />
-      {conversations.length === 0 ? (
-        <p className="text-sm text-muted">{t("noConversations")}</p>
-      ) : (
-        <ul className="flex flex-col divide-y divide-fg/6 rounded-4xl bg-surface/70 p-2 inset-shadow-glass">
-          {conversations.map((conversation) => (
-            <li key={conversation.id}>
-              <ConversationActions
-                id={conversation.id}
-                title={conversation.title}
-                className="py-1 pr-1 pl-1"
-                titleClassName="text-sm"
+    <ToneBlock
+      tone="entity"
+      icon={HistoryIcon}
+      title={t("conversations")}
+      titleId="brain-conversations"
+      aside={<span className="text-sm text-muted tabular-nums">{conversations.length}</span>}
+      className="flex flex-col pb-3"
+    >
+      <ShowMoreList
+        moreLabel={t("conversationsAll")}
+        lessLabel={t("conversationsLess")}
+        className="-mx-2 flex flex-col pt-2"
+      >
+        {conversations.map((conversation) => (
+          <li key={conversation.id}>
+            <ConversationActions
+              id={conversation.id}
+              title={conversation.title}
+              className="py-0.5 pr-0 pl-0"
+              titleClassName="text-sm"
+            >
+              <Link
+                href={`/brain/${conversation.id}`}
+                className="flex min-w-0 flex-col gap-0.5 rounded-3xl px-2 py-2 transition-colors outline-none hover:bg-fg/4 focus-visible:outline-2 focus-visible:outline-accent"
               >
-                <Link
-                  href={`/brain/${conversation.id}`}
-                  className="group flex min-w-0 items-center gap-3 rounded-3xl px-3 py-2.5 transition-colors outline-none hover:bg-fg/4 focus-visible:outline-2 focus-visible:outline-accent"
-                >
-                  {/* Une goutte par conversation, qui s'anime au survol. */}
-                  <span
-                    aria-hidden
-                    className="size-2.5 shrink-0 rotate-45 rounded-drop bg-accent/60 transition-transform duration-300 group-hover:scale-125 group-hover:bg-accent"
-                  />
-                  <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className="truncate text-sm font-medium text-fg">
-                      {conversation.title}
-                    </span>
-                    <span className="text-xs text-muted tabular-nums">
-                      {format.relativeTime(conversation.updatedAt)} ·{" "}
-                      {t("messages", { count: conversation._count.messages })}
-                    </span>
-                  </span>
-                </Link>
-              </ConversationActions>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+                <span className="truncate text-sm font-medium text-fg">{conversation.title}</span>
+                <span className="text-xs text-muted tabular-nums">
+                  {format.relativeTime(conversation.updatedAt)} ·{" "}
+                  {t("messages", { count: conversation._count.messages })}
+                </span>
+              </Link>
+            </ConversationActions>
+          </li>
+        ))}
+      </ShowMoreList>
+    </ToneBlock>
+  );
+}
+
+/** Ce que le cerveau contient : quelques chiffres, et l'historique des dumps. */
+async function Memory({ dumps, notes, quotes }: { dumps: number; notes: number; quotes: number }) {
+  const t = await getTranslations("brain");
+  const parts = [
+    dumps > 0 ? t("memoryCounts.dumps", { count: dumps }) : null,
+    notes > 0 ? t("memoryCounts.notes", { count: notes }) : null,
+    quotes > 0 ? t("memoryCounts.quotes", { count: quotes }) : null,
+  ].filter((part): part is string => part !== null);
+  return (
+    <ToneBlock
+      tone="entity"
+      icon={BrainIcon}
+      title={t("memoryTitle")}
+      titleId="brain-memory"
+      className="flex flex-col gap-3 pb-4"
+    >
+      <p className="text-sm text-soft tabular-nums">
+        {parts.length > 0 ? parts.join(" · ") : t("memoryEmpty")}
+      </p>
+      {dumps > 0 ? (
+        <Link href="/dumps" className={cn(SECTION_ACTION, "self-start")}>
+          {t("memoryOpen")}
+          <ArrowRightIcon />
+        </Link>
+      ) : null}
+    </ToneBlock>
   );
 }
 

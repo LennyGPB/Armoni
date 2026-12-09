@@ -161,14 +161,12 @@
     "description": "Everything you gave FLUID, organized and easy to find.",
     "history": "Dump history",
     "askTitle": "Ask your brain",
-    "askHint": "Answers from your notes, sources included.",
     "placeholder": "Ask a question…",
     "inputLabel": "Your question",
     "send": "Send",
     "stop": "Stop",
     "newChat": "New conversation",
     "conversations": "Conversations",
-    "noConversations": "Your conversations will show up here.",
     "messages": "{count, plural, =1 {# message} other {# messages}}",
     "back": "Back to My brain",
     "rename": "Rename",
@@ -229,17 +227,30 @@
     },
     "suggestions": {
       "title": "To get started",
-      "budgetWeek": "How much is left in my budget this week?",
-      "spentRestaurants": "How much did I spend on restaurants this month?",
-      "workoutsMonth": "How many workouts did I do this month?",
-      "tonight": "What am I eating tonight?",
-      "thirtyMinutes": "I have 30 minutes, what should I do?",
-      "recentNotes": "What did I note this week?",
-      "whatToRead": "What could I read next?",
-      "whenRead": "When do I read the most?",
-      "habitStreak": "How am I doing with “{habit}”?",
-      "nextBook": "What do I read after “{book}”?",
-      "tripPrep": "What's left to prepare for {trip}?"
+      "budgetWeek": "My budget this week",
+      "spentRestaurants": "Restaurants this month",
+      "workoutsMonth": "Workouts this month",
+      "tonight": "What's for dinner?",
+      "thirtyMinutes": "30 min free, what now?",
+      "recentNotes": "My notes this week",
+      "whatToRead": "What to read next?",
+      "whenRead": "When do I read most?",
+      "habitStreak": "How's {habit} going?",
+      "nextBook": "After “{book}”?",
+      "tripPrep": "Left to prep: {trip}"
+    },
+    "conversationsAll": "See all",
+    "conversationsLess": "Show less",
+    "memoryTitle": "What you've told me",
+    "memoryEmpty": "Nothing yet. Tell me anything, I'll sort it.",
+    "memoryOpen": "See history",
+    "searchResults": "In your data",
+    "searchNone": "Nothing found. Send to ask FLUID.",
+    "searchAsk": "Send for a real answer",
+    "memoryCounts": {
+      "dumps": "{count, plural, one {# dump} other {# dumps}}",
+      "notes": "{count, plural, one {# note} other {# notes}}",
+      "quotes": "{count, plural, one {# quote} other {# quotes}}"
     }
   },
   "progress": {
@@ -401,7 +412,9 @@
           "name": "Level 25",
           "desc": "Reach level 25."
         }
-      }
+      },
+      "all": "See all",
+      "less": "Show less"
     },
     "titles": {
       "current": "Current title",
@@ -435,10 +448,11 @@
         "sand": "Sand",
         "rose": "Dusty rose",
         "moss": "Moss"
-      }
+      },
+      "nextTheme": "New theme at level {level}"
     },
     "history": {
-      "title": "Recent XP",
+      "title": "This week",
       "empty": "Your first useful action will show up here.",
       "backfill": "history",
       "revoked": "cancelled",
@@ -1227,9 +1241,7 @@
         "WORK": "For your work",
         "PLEASURE": "For fun"
       },
-      "categoryLegend": "Recommendation category",
       "refreshing": "Searching…",
-      "all": "All",
       "short": {
         "GOAL": "Goal",
         "WORK": "Work",
@@ -1269,27 +1281,22 @@
       "status": "Status",
       "rating": "Your rating",
       "rateLabel": "{count, plural, one {# star} other {# stars}}",
-      "clearRating": "Clear rating",
       "progress": "Progress",
       "pageInput": "Page reached",
       "save": "Save",
       "notInLibrary": "This book isn't in your library.",
       "addToList": "Add to my list",
       "notes": "Notes and quotes",
-      "noNotes": "No notes yet. You can also dictate them in a dump.",
       "addNote": "Add",
       "notePlaceholder": "A quote or an idea…",
       "notePage": "Page",
       "deleteNote": "Delete this note",
       "sessions": "Reading sessions",
-      "noSessions": "No sessions recorded.",
       "sessionPages": "{count, plural, one {# page} other {# pages}}",
       "sessionNoPages": "Reading",
       "showMore": "Read more",
       "showLess": "Show less",
       "ofPages": "of {count} pages",
-      "statPages": "pages",
-      "statYear": "published",
       "about": "About",
       "pagePlaceholder": "Page",
       "changeStatus": "Status: {status}. Change",
@@ -1308,12 +1315,6 @@
     },
     "onboardingHighlight": "Your first reading picks",
     "moduleLabel": "Module",
-    "summary": {
-      "label": "Your reading at a glance",
-      "reading": "reading",
-      "read": "read",
-      "toRead": "to read"
-    },
     "pageOf": "p. {page} / {total}",
     "add": {
       "trigger": "Search for a book to add…",
@@ -1355,7 +1356,6 @@
       "overdueSince": "since {date}",
       "markDone": "Mark “{title}” as done",
       "markTodo": "Mark “{title}” as to do",
-      "history": "History",
       "hello": "Hi {name}, happy {weekday}!",
       "helloAnonymous": "Hi, happy {weekday}!",
       "label": "Your brief",
@@ -1443,7 +1443,8 @@
       "brief": "Morning brief",
       "checkin": "Evening check-in",
       "saved": "Saved",
-      "error": "Invalid time"
+      "error": "Invalid time",
+      "pastBriefs": "Your past briefs"
     }
   },
   "routines": {
@@ -1483,7 +1484,6 @@
     "frequencyWeekdays": "On {days}",
     "minutes": "{count} min",
     "paused": "Paused",
-    "calendarLabel": "Last 4 weeks of “{name}”",
     "legend": {
       "done": "Done",
       "joker": "Joker",
@@ -1540,7 +1540,7 @@
       "edit": "Edit",
       "pause": "Pause",
       "resume": "Resume",
-      "archive": "Archive",
+      "archive": "Delete",
       "archived": "Archived",
       "linkedTo": "To become: {aspiration}",
       "source": {
@@ -1558,13 +1558,15 @@
     },
     "streakUnitDays": "{count, plural, one {day} other {days}} in a row",
     "streakUnitWeeks": "{count, plural, one {week} other {weeks}} in a row",
-    "regularityShort": "{percent}% consistency",
     "momentsShort": {
       "MORNING": "Morning",
       "AFTERNOON": "Afternoon",
       "EVENING": "Evening",
       "ANYTIME": "Today"
-    }
+    },
+    "delete": "Delete “{name}”",
+    "deleteYes": "Delete",
+    "deleteNo": "Cancel"
   },
   "sport": {
     "title": "Sport",

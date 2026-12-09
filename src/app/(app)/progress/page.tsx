@@ -2,27 +2,20 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { Fragment, Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 
-import { AccentPicker } from "@/components/progress/accent-picker";
 import { BadgeDrop } from "@/components/progress/badge-drop";
 import { QuestCard } from "@/components/progress/quest-card";
 import { levelTitle } from "@/components/progress/quest-text";
 import { FluidEntity } from "@/components/ui/fluid-entity";
 import { LiquidProgress } from "@/components/ui/liquid-progress";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
-import { OutlineNeckX } from "@/components/daily/liquid-neck";
-import {
-  BoltIcon,
-  HistoryIcon,
-  LeafIcon,
-  ListIcon,
-  SparkIcon,
-  StarIcon,
-} from "@/components/ui/icons";
+import { BoltIcon, HistoryIcon, ListIcon, SparkIcon, StarIcon } from "@/components/ui/icons";
+import { ShowMoreList } from "@/components/ui/show-more-list";
 import { LinkedBlocks, ToneBlock } from "@/components/ui/tone-block";
+import { BUBBLE_BODY } from "@/components/home/module-icon-3d";
 import { auth } from "@/lib/auth";
-import { dbDateToDay, localInstant } from "@/lib/daily/day";
+import { dbDateToDay, localInstant, shiftDay } from "@/lib/daily/day";
 import { BADGES } from "@/lib/progress/badges";
 import { entityTier, levelInfo, tierFor, type TitleTier } from "@/lib/progress/level";
 import { streakMultiplier } from "@/lib/progress/rules";
@@ -54,7 +47,7 @@ async function ProgressContent({ userId }: { userId: string }) {
     syncProgress(userId),
     ensureWeekQuests(userId),
     ensureTitles(userId),
-    recentXp(userId),
+    recentXp(userId, 200),
   ]);
   const { clock, streak } = sync;
   const info = levelInfo(sync.xp, sync.level);
@@ -65,12 +58,28 @@ async function ProgressContent({ userId }: { userId: string }) {
   const earnedCount = sync.badges.filter((badge) => badge.earned).length;
   const questsDone = quests.filter((quest) => quest.state.done).length;
 
-  // Historique groupé par jour (le plus récent d'abord).
-  const days = new Map<string, typeof history>();
-  for (const event of history) {
-    const day = dbDateToDay(event.day);
-    days.set(day, [...(days.get(day) ?? []), event]);
-  }
+  // XP des 7 derniers jours (aujourd'hui à droite), gains annulés exclus.
+  const week = Array.from({ length: 7 }, (_, i) => shiftDay(clock.today, i - 6)).map((day) => ({
+    day,
+    xp: history
+      .filter((event) => !event.revokedAt && dbDateToDay(event.day) === day)
+      .reduce((sum, event) => sum + event.amount, 0),
+  }));
+  const weekTotal = week.reduce((sum, entry) => sum + entry.xp, 0);
+  const weekMax = Math.max(1, ...week.map((entry) => entry.xp));
+  const narrowDay = (day: string) =>
+    format.dateTime(localInstant(day, "12:00", clock.timeZone), {
+      weekday: "narrow",
+      timeZone: clock.timeZone,
+    });
+  // Badges : obtenus d'abord, puis les plus avancés.
+  const badgesSorted = [...sync.badges].sort(
+    (a, b) => Number(b.earned) - Number(a.earned) || b.value / b.target - a.value / a.target,
+  );
+  // Le prochain thème à débloquer (rappelé sous la jauge).
+  const nextAccent = ACCENTS.filter((accent) => accent.level > info.level).sort(
+    (a, b) => a.level - b.level,
+  )[0];
   const shortDay = (day: string) =>
     format.dateTime(localInstant(day, "12:00", clock.timeZone), {
       weekday: "short",
@@ -82,16 +91,16 @@ async function ProgressContent({ userId }: { userId: string }) {
   return (
     <div className="flex flex-col gap-10">
       {/* Le niveau et le titre en grand, la jauge liquide. */}
-      <header className="flex flex-col items-center gap-4 pt-2 text-center">
+      <header className="flex flex-col items-center gap-3 text-center">
         <div className="relative grid place-items-center">
           <span
             aria-hidden
-            className="absolute size-52 animate-blob rounded-blob bg-accent/8 motion-reduce:animate-none"
+            className="absolute size-32 animate-blob rounded-blob bg-accent/8 motion-reduce:animate-none"
           />
-          <FluidEntity size="lg" tier={entityTier(info.level)} lively>
+          <FluidEntity size="md" tier={entityTier(info.level)} lively className="size-20">
             {/* L'éclair de l'XP, embossé : une ombre en creux, puis le trait nacré. */}
-            <BoltIcon className="col-start-1 row-start-1 size-14 translate-x-px translate-y-0.5 text-black/25" />
-            <BoltIcon className="col-start-1 row-start-1 size-14 text-white/90" />
+            <BoltIcon className="col-start-1 row-start-1 size-9 translate-x-px translate-y-0.5 text-black/25" />
+            <BoltIcon className="col-start-1 row-start-1 size-9 text-white/90" />
           </FluidEntity>
         </div>
         <div className="flex flex-col gap-1">
@@ -110,12 +119,39 @@ async function ProgressContent({ userId }: { userId: string }) {
           />
           <p className="text-xs text-muted tabular-nums">
             {info.max ? t("maxLevel") : t("xpLeft", { xp: info.left, level: info.level + 1 })}
+            {nextAccent ? ` · ${t("rewards.nextTheme", { level: nextAccent.level })}` : ""}
           </p>
         </div>
       </header>
 
       <div className="flex flex-col">
         <LinkedBlocks>
+          {/* Quêtes de la semaine. */}
+          <ToneBlock
+            tone="entity"
+            icon={ListIcon}
+            title={t("quests.title")}
+            titleId="quests"
+            aside={
+              quests.length > 0 ? (
+                <span className="text-sm text-muted tabular-nums">
+                  {questsDone}/{quests.length}
+                </span>
+              ) : null
+            }
+            className="pb-5"
+          >
+            {quests.length === 0 ? (
+              <p className="pt-3 text-sm text-muted">{t("quests.empty")}</p>
+            ) : (
+              <div className="flex flex-col gap-1 pt-2">
+                {quests.map((quest) => (
+                  <QuestCard key={quest.id} quest={quest} />
+                ))}
+              </div>
+            )}
+          </ToneBlock>
+
           {/* Série globale et jokers. */}
           <ToneBlock
             tone="entity"
@@ -123,14 +159,11 @@ async function ProgressContent({ userId }: { userId: string }) {
             title={t("streak.title")}
             titleId="streak"
             aside={
-              <span
-                className={cn(
-                  "rounded-full px-3 py-1 text-xs font-semibold tabular-nums",
-                  multiplier > 1 ? "bg-accent text-on-accent" : "bg-accent/12 text-accent",
-                )}
-              >
-                {t("streak.multiplier", { value: format.number(multiplier) })}
-              </span>
+              multiplier > 1 ? (
+                <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-on-accent tabular-nums">
+                  {t("streak.multiplier", { value: format.number(multiplier) })}
+                </span>
+              ) : null
             }
             className="pb-5"
           >
@@ -154,8 +187,10 @@ async function ProgressContent({ userId }: { userId: string }) {
                     key={i}
                     aria-hidden
                     className={cn(
-                      "size-3.5 rotate-45 rounded-drop",
-                      i < streak.jokersLeft ? "bg-accent" : "border-2 border-fg/15",
+                      "size-4 animate-morph rounded-blob motion-reduce:animate-none",
+                      i < streak.jokersLeft
+                        ? cn("bg-linear-145 inset-shadow-relief", BUBBLE_BODY.entity)
+                        : "border-2 border-fg/15",
                     )}
                   />
                 ))}
@@ -163,33 +198,7 @@ async function ProgressContent({ userId }: { userId: string }) {
             </div>
           </ToneBlock>
 
-          {/* Quêtes de la semaine. */}
-          <ToneBlock
-            tone="entity"
-            icon={ListIcon}
-            title={t("quests.title")}
-            titleId="quests"
-            aside={
-              quests.length > 0 ? (
-                <span className="text-sm text-muted tabular-nums">
-                  {questsDone}/{quests.length}
-                </span>
-              ) : null
-            }
-            className="pb-5"
-          >
-            {quests.length === 0 ? (
-              <p className="pt-3 text-sm text-muted">{t("quests.empty")}</p>
-            ) : (
-              <div className="flex flex-col gap-3 pt-3">
-                {quests.map((quest) => (
-                  <QuestCard key={quest.id} quest={quest} />
-                ))}
-              </div>
-            )}
-          </ToneBlock>
-
-          {/* Badges : obtenus en couleur, à débloquer en grisé ; la rangée défile. */}
+          {/* Badges : ceux obtenus, puis les 3 plus proches ; le reste en dépliant. */}
           <ToneBlock
             tone="entity"
             icon={StarIcon}
@@ -200,96 +209,91 @@ async function ProgressContent({ userId }: { userId: string }) {
                 {t("badges.count", { count: earnedCount, total: BADGES.length })}
               </span>
             }
-            className="pb-4"
+            className="flex flex-col pb-4"
           >
-            <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] gap-3 overflow-x-auto px-5 pt-3 pb-1 [&::-webkit-scrollbar]:hidden">
-              {[...sync.badges]
-                .sort((a, b) => Number(b.earned) - Number(a.earned))
-                .map((badge) => {
-                  const def = BADGES.find((item) => item.key === badge.key)!;
-                  return (
-                    <li key={badge.key} className="w-20 shrink-0 snap-start">
-                      <Link
-                        href={`/progress/badges/${badge.key}`}
-                        className="flex flex-col items-center gap-1.5 rounded-3xl text-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            <ShowMoreList
+              visible={earnedCount + 3}
+              moreLabel={t("badges.all")}
+              lessLabel={t("badges.less")}
+              className="grid grid-cols-4 gap-x-2 gap-y-4 pt-3 pb-1"
+            >
+              {badgesSorted.map((badge) => {
+                const def = BADGES.find((item) => item.key === badge.key)!;
+                return (
+                  <li key={badge.key}>
+                    <Link
+                      href={`/progress/badges/${badge.key}`}
+                      className="flex flex-col items-center gap-1.5 rounded-3xl text-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <BadgeDrop
+                        icon={def.icon}
+                        tone={def.tone}
+                        earned={badge.earned}
+                        ratio={badge.value / badge.target}
+                      />
+                      <span
+                        className={cn(
+                          "line-clamp-2 text-[0.6875rem] leading-tight font-medium",
+                          badge.earned ? "text-fg" : "text-muted",
+                        )}
                       >
-                        <BadgeDrop
-                          icon={def.icon}
-                          tone={def.tone}
-                          earned={badge.earned}
-                          ratio={badge.value / badge.target}
-                        />
-                        <span
-                          className={cn(
-                            "line-clamp-2 text-[0.6875rem] leading-tight font-medium",
-                            badge.earned ? "text-fg" : "text-muted",
-                          )}
-                        >
-                          {t(`badges.items.${badge.key}.name`)}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-            </ul>
+                        {t(`badges.items.${badge.key}.name`)}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ShowMoreList>
           </ToneBlock>
 
-          {/* Récompenses : thèmes débloqués par niveau. */}
-          <ToneBlock
-            tone="entity"
-            icon={LeafIcon}
-            title={t("rewards.title")}
-            titleId="themes"
-            className="pb-4"
-          >
-            <div className="pt-3">
-              <AccentPicker
-                current={sync.accent}
-                options={ACCENTS.map((accent) => ({
-                  key: accent.key,
-                  level: accent.level,
-                  unlocked: accent.level <= info.level,
-                }))}
-              />
-            </div>
-          </ToneBlock>
-
-          {/* Historique : d'où vient chaque gain, un jour par goutte au trait. */}
+          {/* Les 7 derniers jours : une colonne de liquide par jour, le total en face. */}
           <ToneBlock
             tone="entity"
             icon={HistoryIcon}
             title={t("history.title")}
             titleId="history"
+            aside={
+              weekTotal > 0 ? (
+                <span className="text-sm font-semibold text-accent tabular-nums">
+                  {t("feedback.gain", { xp: weekTotal })}
+                </span>
+              ) : null
+            }
             className="pb-4"
           >
-            {history.length === 0 ? (
+            {weekTotal === 0 ? (
               <p className="pt-3 pb-1 text-sm text-muted">{t("history.empty")}</p>
             ) : (
-              <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] overflow-x-auto px-5 pt-3 pb-1 [&::-webkit-scrollbar]:hidden">
-                {[...days].map(([day, events], index) => {
-                  const kept = events.filter((event) => !event.revokedAt);
-                  const total = kept.reduce((sum, event) => sum + event.amount, 0);
-                  return (
-                    <Fragment key={day}>
-                      {index > 0 ? (
-                        <li aria-hidden className="flex shrink-0 items-center">
-                          <OutlineNeckX className="h-14 w-5" />
-                        </li>
-                      ) : null}
-                      <li className="flex w-28 shrink-0 snap-start flex-col gap-1 rounded-3xl border border-fg/10 px-4 py-3">
-                        <div className="flex flex-col">
-                          <span className="text-[0.6875rem] text-muted first-letter:uppercase">
-                            {shortDay(day)}
-                          </span>
-                          <span className="font-display text-xl font-semibold text-accent tabular-nums">
-                            {t("feedback.gain", { xp: total })}
-                          </span>
-                        </div>
-                      </li>
-                    </Fragment>
-                  );
-                })}
-              </ul>
+              <ol className="flex h-32 items-end gap-2 pt-4 pb-1">
+                {week.map(({ day, xp }) => (
+                  <li key={day} className="flex h-full flex-1 flex-col items-center gap-1.5">
+                    <span className="sr-only">
+                      {shortDay(day)} : {t("feedback.gain", { xp })}
+                    </span>
+                    {/* Une colonne de liquide par jour, à l'échelle du meilleur jour. */}
+                    <span
+                      aria-hidden
+                      className="relative w-full flex-1 overflow-hidden rounded-full bg-fg/5"
+                    >
+                      <span
+                        className="absolute inset-x-0 bottom-0 h-(--fill) rounded-full bg-accent transition-[height] duration-700 motion-reduce:transition-none"
+                        style={
+                          { "--fill": `${Math.round((xp / weekMax) * 100)}%` } as CSSProperties
+                        }
+                      />
+                    </span>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "text-[0.6875rem] tabular-nums first-letter:uppercase",
+                        day === clock.today ? "font-semibold text-fg" : "text-muted",
+                      )}
+                    >
+                      {narrowDay(day)}
+                    </span>
+                  </li>
+                ))}
+              </ol>
             )}
           </ToneBlock>
         </LinkedBlocks>

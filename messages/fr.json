@@ -161,14 +161,12 @@
     "description": "Tout ce que tu as confié à FLUID, rangé et retrouvable.",
     "history": "Historique des dumps",
     "askTitle": "Demande à ton cerveau",
-    "askHint": "Je réponds avec tes notes, sources à l'appui.",
     "placeholder": "Pose ta question…",
     "inputLabel": "Ta question",
     "send": "Envoyer",
     "stop": "Arrêter",
     "newChat": "Nouvelle conversation",
     "conversations": "Conversations",
-    "noConversations": "Tes conversations apparaîtront ici.",
     "messages": "{count, plural, =1 {# message} other {# messages}}",
     "back": "Retour à Mon cerveau",
     "rename": "Renommer",
@@ -229,17 +227,30 @@
     },
     "suggestions": {
       "title": "Pour commencer",
-      "budgetWeek": "Il me reste combien dans mon budget cette semaine ?",
-      "spentRestaurants": "Combien j'ai dépensé en restaurants ce mois-ci ?",
-      "workoutsMonth": "Combien de séances de sport j'ai fait ce mois-ci ?",
-      "tonight": "Qu'est-ce que je mange ce soir ?",
-      "thirtyMinutes": "J'ai 30 minutes devant moi, je fais quoi ?",
-      "recentNotes": "Qu'est-ce que j'ai noté cette semaine ?",
-      "whatToRead": "Qu'est-ce que je pourrais lire ensuite ?",
-      "whenRead": "À quel moment je lis le plus ?",
-      "habitStreak": "Où j'en suis avec « {habit} » ?",
-      "nextBook": "Je lis quoi après « {book} » ?",
-      "tripPrep": "Qu'est-ce qu'il me reste à préparer pour {trip} ?"
+      "budgetWeek": "Mon budget cette semaine",
+      "spentRestaurants": "Mes restos ce mois-ci",
+      "workoutsMonth": "Mes séances ce mois-ci",
+      "tonight": "Je mange quoi ce soir ?",
+      "thirtyMinutes": "J'ai 30 min, je fais quoi ?",
+      "recentNotes": "Mes notes de la semaine",
+      "whatToRead": "Je lis quoi ensuite ?",
+      "whenRead": "Quand je lis le plus ?",
+      "habitStreak": "Où j'en suis : {habit}",
+      "nextBook": "Après « {book} » ?",
+      "tripPrep": "Reste à préparer : {trip}"
+    },
+    "conversationsAll": "Tout voir",
+    "conversationsLess": "Réduire",
+    "memoryTitle": "Ce que tu m'as confié",
+    "memoryEmpty": "Rien pour l'instant. Dis-moi tout, je range.",
+    "memoryOpen": "Voir l'historique",
+    "searchResults": "Dans tes données",
+    "searchNone": "Rien trouvé. Envoie pour demander à FLUID.",
+    "searchAsk": "Envoie pour une vraie réponse",
+    "memoryCounts": {
+      "dumps": "{count, plural, one {# dump} other {# dumps}}",
+      "notes": "{count, plural, one {# note} other {# notes}}",
+      "quotes": "{count, plural, one {# citation} other {# citations}}"
     }
   },
   "progress": {
@@ -401,7 +412,9 @@
           "name": "Niveau 25",
           "desc": "Atteindre le niveau 25."
         }
-      }
+      },
+      "all": "Tout voir",
+      "less": "Réduire"
     },
     "titles": {
       "current": "Titre actuel",
@@ -435,10 +448,11 @@
         "sand": "Sable",
         "rose": "Rose poudré",
         "moss": "Mousse"
-      }
+      },
+      "nextTheme": "Nouveau thème au niveau {level}"
     },
     "history": {
-      "title": "XP récente",
+      "title": "Cette semaine",
       "empty": "Ta première action utile apparaîtra ici.",
       "backfill": "historique",
       "revoked": "annulé",
@@ -1227,9 +1241,7 @@
         "WORK": "Pour ton métier",
         "PLEASURE": "Pour le plaisir"
       },
-      "categoryLegend": "Catégorie de recos",
       "refreshing": "Je cherche…",
-      "all": "Tout",
       "short": {
         "GOAL": "Objectif",
         "WORK": "Métier",
@@ -1269,27 +1281,22 @@
       "status": "Statut",
       "rating": "Ta note",
       "rateLabel": "{count, plural, one {# étoile} other {# étoiles}}",
-      "clearRating": "Retirer la note",
       "progress": "Progression",
       "pageInput": "Page atteinte",
       "save": "Enregistrer",
       "notInLibrary": "Ce livre n'est pas dans ta bibliothèque.",
       "addToList": "Ajouter à ma liste",
       "notes": "Notes et citations",
-      "noNotes": "Aucune note pour l'instant. Tu peux aussi les dicter dans un dump.",
       "addNote": "Ajouter",
       "notePlaceholder": "Une citation ou une idée…",
       "notePage": "Page",
       "deleteNote": "Supprimer cette note",
       "sessions": "Sessions de lecture",
-      "noSessions": "Aucune session enregistrée.",
       "sessionPages": "{count, plural, one {# page} other {# pages}}",
       "sessionNoPages": "Lecture",
       "showMore": "Lire la suite",
       "showLess": "Réduire",
       "ofPages": "sur {count} pages",
-      "statPages": "pages",
-      "statYear": "parution",
       "about": "À propos",
       "pagePlaceholder": "Page",
       "changeStatus": "Statut : {status}. Changer",
@@ -1308,12 +1315,6 @@
     },
     "onboardingHighlight": "Tes premières recos lecture",
     "moduleLabel": "Module",
-    "summary": {
-      "label": "Ta lecture en chiffres",
-      "reading": "en cours",
-      "read": "{count, plural, one {lu} other {lus}}",
-      "toRead": "à lire"
-    },
     "pageOf": "p. {page} / {total}",
     "add": {
       "trigger": "Cherche un livre à ajouter…",
@@ -1355,7 +1356,6 @@
       "overdueSince": "depuis le {date}",
       "markDone": "Marquer « {title} » comme fait",
       "markTodo": "Remettre « {title} » à faire",
-      "history": "Historique",
       "hello": "Salut {name}, bon {weekday} !",
       "helloAnonymous": "Salut, bon {weekday} !",
       "label": "Ton brief",
@@ -1443,7 +1443,8 @@
       "brief": "Brief du matin",
       "checkin": "Check-in du soir",
       "saved": "Enregistré",
-      "error": "Heure invalide"
+      "error": "Heure invalide",
+      "pastBriefs": "Tes briefs passés"
     }
   },
   "routines": {
@@ -1483,7 +1484,6 @@
     "frequencyWeekdays": "Le {days}",
     "minutes": "{count} min",
     "paused": "En pause",
-    "calendarLabel": "Les 4 dernières semaines de « {name} »",
     "legend": {
       "done": "Fait",
       "joker": "Joker",
@@ -1540,7 +1540,7 @@
       "edit": "Modifier",
       "pause": "Mettre en pause",
       "resume": "Reprendre",
-      "archive": "Archiver",
+      "archive": "Supprimer",
       "archived": "Archivée",
       "linkedTo": "Pour devenir : {aspiration}",
       "source": {
@@ -1558,13 +1558,15 @@
     },
     "streakUnitDays": "{count, plural, one {jour} other {jours}} de suite",
     "streakUnitWeeks": "{count, plural, one {semaine} other {semaines}} de suite",
-    "regularityShort": "{percent} % de régularité",
     "momentsShort": {
       "MORNING": "Matin",
       "AFTERNOON": "Aprèm",
       "EVENING": "Soir",
       "ANYTIME": "Aujourd'hui"
-    }
+    },
+    "delete": "Supprimer « {name} »",
+    "deleteYes": "Supprimer",
+    "deleteNo": "Annuler"
   },
   "sport": {
     "title": "Sport",

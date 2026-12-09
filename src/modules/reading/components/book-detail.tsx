@@ -2,13 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 
-import { ArrowLeftIcon, StarIcon } from "@/components/ui/icons";
-import { InfoGroup, InfoRow, StatTile } from "@/components/ui/info-group";
-import { SectionHeader } from "@/components/ui/section-header";
+import { ArrowLeftIcon, BookIcon, HistoryIcon, StarIcon } from "@/components/ui/icons";
+import { LinkedBlocks, ToneBlock } from "@/components/ui/tone-block";
 
 import { cleanDescription } from "../catalog/clean";
 import { getBookDetail } from "../queries";
-import { AddToLibraryBar, ProgressPanel, RatingPanel, StatusMenu } from "./book-controls";
+import { AddToLibraryBar, ProgressPanel, RatingStars, StatusMenu } from "./book-controls";
 import { AmbientCover, BookCover } from "./book-cover";
 import { BookNotes } from "./book-notes";
 import { ExpandableText } from "./expandable-text";
@@ -24,6 +23,11 @@ export async function BookDetail({ userId, bookId }: { userId: string; bookId: s
   const { book, userBook } = detail;
   // Nettoyé aussi à l'affichage : les fiches enregistrées avant le nettoyage à l'import.
   const description = cleanDescription(book.description);
+  // Année et nombre de pages : une seule ligne discrète sous l'auteur.
+  const meta = [
+    book.publishedYear ? String(book.publishedYear) : null,
+    book.pageCount ? t("detail.pages", { count: book.pageCount }) : null,
+  ].filter((part): part is string => part !== null);
 
   return (
     <div className="relative isolate flex flex-col gap-8">
@@ -76,75 +80,76 @@ export async function BookDetail({ userId, bookId }: { userId: string; bookId: s
             {book.title}
           </h1>
           {book.authors.length > 0 ? <p className="text-soft">{book.authors.join(", ")}</p> : null}
+          {meta.length > 0 ? (
+            <p className="text-sm text-muted tabular-nums">{meta.join(" · ")}</p>
+          ) : null}
+          {userBook ? <RatingStars bookId={book.id} rating={userBook.rating} /> : null}
         </div>
       </header>
 
-      <div className="grid grid-cols-3 gap-3">
-        <StatTile value={book.pageCount ?? "—"} label={t("detail.statPages")} />
-        <StatTile value={book.publishedYear ?? "—"} label={t("detail.statYear")} />
-        <StatTile
-          value={userBook?.rating ? `${userBook.rating}/5` : "—"}
-          label={t("detail.rating")}
-        />
+      {/* Les blocs de la fiche, reliés comme sur l'accueil. */}
+      <div className="flex flex-col">
+        <LinkedBlocks>
+          {userBook ? (
+            <ProgressPanel
+              bookId={book.id}
+              title={book.title}
+              pageCount={book.pageCount}
+              progress={detail.progress}
+              progressPages={userBook.progressPages}
+              eveningsLeft={detail.eveningsLeft}
+              coverColor={detail.coverColor}
+            />
+          ) : null}
+
+          {description ? (
+            <ToneBlock
+              tone="read"
+              icon={BookIcon}
+              title={t("detail.about")}
+              titleId="book-about"
+              className="pb-5"
+            >
+              <div className="pt-3">
+                <ExpandableText text={description} />
+              </div>
+            </ToneBlock>
+          ) : null}
+
+          <BookNotes bookId={book.id} notes={detail.notes} />
+
+          {/* Les sessions, seulement s'il y en a : date, pages lues. */}
+          {detail.sessions.length > 0 ? (
+            <ToneBlock
+              tone="read"
+              icon={HistoryIcon}
+              title={t("detail.sessions")}
+              titleId="book-sessions"
+              aside={
+                <span className="text-sm text-muted tabular-nums">{detail.sessions.length}</span>
+              }
+            >
+              <ul className="flex flex-col divide-y divide-fg/8 pt-1">
+                {detail.sessions.map((session) => (
+                  <li
+                    key={session.id}
+                    className="flex items-center justify-between gap-3 py-3 text-sm"
+                  >
+                    <span className="first-letter:uppercase">
+                      {format.dateTime(session.date, "long")}
+                    </span>
+                    <span className="text-muted tabular-nums">
+                      {session.pages
+                        ? t("detail.sessionPages", { count: session.pages })
+                        : t("detail.sessionNoPages")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </ToneBlock>
+          ) : null}
+        </LinkedBlocks>
       </div>
-
-      {userBook ? (
-        <>
-          <ProgressPanel
-            bookId={book.id}
-            title={book.title}
-            pageCount={book.pageCount}
-            progress={detail.progress}
-            progressPages={userBook.progressPages}
-            eveningsLeft={detail.eveningsLeft}
-            coverColor={detail.coverColor}
-          />
-          <RatingPanel bookId={book.id} rating={userBook.rating} />
-        </>
-      ) : null}
-
-      {description ? (
-        <section aria-labelledby="book-about" className="flex flex-col gap-3">
-          <SectionHeader id="book-about" title={t("detail.about")} />
-          <ExpandableText text={description} />
-        </section>
-      ) : null}
-
-      <BookNotes bookId={book.id} notes={detail.notes} />
-
-      <section aria-labelledby="book-sessions" className="flex flex-col gap-4">
-        <SectionHeader
-          id="book-sessions"
-          title={t("detail.sessions")}
-          action={
-            detail.sessions.length > 0 ? (
-              <span className="text-sm text-muted tabular-nums">{detail.sessions.length}</span>
-            ) : undefined
-          }
-        />
-        {detail.sessions.length === 0 ? (
-          <p className="text-sm text-muted">{t("detail.noSessions")}</p>
-        ) : (
-          <InfoGroup>
-            {detail.sessions.map((session) => (
-              <InfoRow
-                key={session.id}
-                label={
-                  <span className="first-letter:uppercase">
-                    {format.dateTime(session.date, "long")}
-                  </span>
-                }
-              >
-                <span className="rounded-full bg-module-read/12 px-3 py-1 text-sm font-medium text-module-read tabular-nums">
-                  {session.pages
-                    ? t("detail.sessionPages", { count: session.pages })
-                    : t("detail.sessionNoPages")}
-                </span>
-              </InfoRow>
-            ))}
-          </InfoGroup>
-        )}
-      </section>
 
       {userBook ? null : <AddToLibraryBar title={book.title} author={book.authors[0] ?? null} />}
     </div>

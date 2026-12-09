@@ -66,7 +66,7 @@ export function Library({ entries }: { entries: LibraryEntry[] }) {
       />
 
       {list.length === 0 ? (
-        <div className="flex items-center gap-4 rounded-4xl border border-border bg-surface/70 p-5 inset-shadow-glass">
+        <div className="flex items-center gap-4 rounded-4xl border border-fg/12 p-5">
           <FluidEntity size="sm" className="shrink-0" />
           <p className="text-soft">{t(`empty.${tab}`)}</p>
         </div>

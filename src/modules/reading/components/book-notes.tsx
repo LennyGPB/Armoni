@@ -7,8 +7,8 @@ import { useId, useState, useTransition } from "react";
 import { BareTextarea } from "@/components/ui/bare-textarea";
 import { Button } from "@/components/ui/button";
 import { ChipGroup } from "@/components/ui/chip-group";
-import { TrashIcon } from "@/components/ui/icons";
-import { SectionHeader } from "@/components/ui/section-header";
+import { PencilIcon, TrashIcon } from "@/components/ui/icons";
+import { ToneBlock } from "@/components/ui/tone-block";
 
 import { addBookNote, deleteBookNote } from "../actions";
 import { NOTE_KINDS, type BookNoteKindKey } from "../types";
@@ -21,7 +21,7 @@ type Note = {
   createdAt: Date;
 };
 
-/** Notes et citations d'un livre : liste + ajout manuel. */
+/** Notes et citations d'un livre : la liste, puis un champ pour en ajouter une. */
 export function BookNotes({ bookId, notes }: { bookId: string; notes: Note[] }) {
   const t = useTranslations("reading.detail");
   const tKinds = useTranslations("dump.noteKinds");
@@ -46,65 +46,26 @@ export function BookNotes({ bookId, notes }: { bookId: string; notes: Note[] }) 
   }
 
   return (
-    <section aria-labelledby={`${uid}-title`} className="flex flex-col gap-5">
-      <SectionHeader
-        id={`${uid}-title`}
-        title={t("notes")}
-        action={
-          notes.length > 0 ? (
-            <span className="text-sm text-muted tabular-nums">{notes.length}</span>
-          ) : undefined
-        }
-      />
-
-      <div
-        key={formKey}
-        className="flex flex-col gap-4 rounded-[1.75rem] border border-border bg-surface/70 p-5 inset-shadow-glass backdrop-blur-md"
-      >
-        <ChipGroup
-          legend={t("notes")}
-          hideLegend
-          options={NOTE_KINDS.map((value) => ({ value, label: tKinds(value) }))}
-          value={[kind]}
-          onChange={(next) => setKind(NOTE_KINDS.find((value) => value === next[0]) ?? kind)}
-        />
-        <BareTextarea
-          id={`${uid}-note`}
-          label={t("notePlaceholder")}
-          placeholder={t("notePlaceholder")}
-          rows={3}
-          maxLength={1000}
-          onChange={(event) => setContent(event.target.value)}
-        />
-        <Button
-          className="self-end"
-          size="sm"
-          onClick={add}
-          disabled={!content.trim()}
-          loading={pending}
-        >
-          {t("addNote")}
-        </Button>
-      </div>
-
-      {notes.length === 0 ? (
-        <p className="text-sm text-muted">{t("noNotes")}</p>
-      ) : (
-        <ul className="flex flex-col gap-3">
+    <ToneBlock
+      tone="read"
+      icon={PencilIcon}
+      title={t("notes")}
+      titleId={`${uid}-title`}
+      aside={
+        notes.length > 0 ? (
+          <span className="text-sm text-muted tabular-nums">{notes.length}</span>
+        ) : undefined
+      }
+      className="flex flex-col gap-4 pb-4"
+    >
+      {notes.length > 0 ? (
+        <ul className="flex flex-col divide-y divide-fg/8">
           {notes.map((note) => (
             <li
               key={note.id}
-              className="relative flex animate-rise items-start gap-3 rounded-[1.75rem] border border-border bg-surface/70 p-5 inset-shadow-glass motion-reduce:animate-none"
+              className="flex animate-rise items-start gap-3 py-3 motion-reduce:animate-none"
             >
-              {note.kind === "QUOTE" ? (
-                <span
-                  aria-hidden
-                  className="-mt-2 font-display text-5xl leading-none text-module-read select-none"
-                >
-                  “
-                </span>
-              ) : null}
-              <div className="flex min-w-0 flex-1 flex-col gap-2">
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <p
                   className={
                     note.kind === "QUOTE"
@@ -112,11 +73,10 @@ export function BookNotes({ bookId, notes }: { bookId: string; notes: Note[] }) 
                       : "text-fg"
                   }
                 >
-                  {note.content}
+                  {note.kind === "QUOTE" ? `« ${note.content} »` : note.content}
                 </p>
                 <p className="text-xs text-muted">
-                  {tKinds(note.kind)}
-                  {note.page ? ` · ${t("notePage")} ${note.page}` : ""} ·{" "}
+                  {note.page ? `${t("notePage")} ${note.page} · ` : ""}
                   {format.dateTime(note.createdAt, "short")}
                 </p>
               </div>
@@ -124,6 +84,7 @@ export function BookNotes({ bookId, notes }: { bookId: string; notes: Note[] }) 
                 variant="ghost"
                 size="icon"
                 aria-label={t("deleteNote")}
+                className="-mr-2 text-muted"
                 onClick={() =>
                   start(async () => {
                     await deleteBookNote(note.id);
@@ -136,7 +97,33 @@ export function BookNotes({ bookId, notes }: { bookId: string; notes: Note[] }) 
             </li>
           ))}
         </ul>
-      )}
-    </section>
+      ) : null}
+
+      {/* Ajout : on écrit directement, le type et le bouton viennent ensuite. */}
+      <div key={formKey} className="flex flex-col gap-3">
+        <BareTextarea
+          id={`${uid}-note`}
+          label={t("notePlaceholder")}
+          placeholder={t("notePlaceholder")}
+          rows={2}
+          maxLength={1000}
+          onChange={(event) => setContent(event.target.value)}
+        />
+        {content.trim() ? (
+          <div className="flex animate-rise items-center justify-between gap-3 motion-reduce:animate-none">
+            <ChipGroup
+              legend={t("notes")}
+              hideLegend
+              options={NOTE_KINDS.map((value) => ({ value, label: tKinds(value) }))}
+              value={[kind]}
+              onChange={(next) => setKind(NOTE_KINDS.find((value) => value === next[0]) ?? kind)}
+            />
+            <Button size="sm" onClick={add} loading={pending}>
+              {t("addNote")}
+            </Button>
+          </div>
+        ) : null}
+      </div>
+    </ToneBlock>
   );
 }

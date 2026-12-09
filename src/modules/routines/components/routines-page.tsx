@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 
-import { OutlineNeckX } from "@/components/daily/liquid-neck";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
-import { LinkedBlocks } from "@/components/ui/tone-block";
+import { ListIcon } from "@/components/ui/icons";
+import { LinkedBlocks, ToneBlock } from "@/components/ui/tone-block";
 import { getUserClock } from "@/lib/daily/clock";
 import { prisma } from "@/lib/prisma";
 
@@ -15,7 +15,7 @@ import { TodayHabits } from "./today-habits";
 
 /**
  * Page Routines (/routines) : « Aujourd'hui » (jauge liquide, habitudes par moment),
- * la suggestion d'allègement éventuelle, « Mes habitudes » (cartes avec calendrier en gouttes),
+ * la suggestion d'allègement éventuelle, « Mes habitudes » (liste simple),
  * et « Nouvelle habitude ». Sans habitude : 3 propositions de l'IA.
  */
 export async function RoutinesPage({ userId }: { userId: string }) {
@@ -39,7 +39,7 @@ export async function RoutinesPage({ userId }: { userId: string }) {
         <HabitIdeas />
       ) : (
         <>
-          {/* « Aujourd'hui » et l'allègement éventuel : reliés par un col liquide. */}
+          {/* « Aujourd'hui », l'allègement éventuel et toutes les habitudes : reliés. */}
           <div className="flex flex-col">
             <LinkedBlocks>
               <TodayHabits
@@ -55,34 +55,25 @@ export async function RoutinesPage({ userId }: { userId: string }) {
               {adjust?.adjustment ? (
                 <AdjustCard habitId={adjust.id} name={adjust.name} adjustment={adjust.adjustment} />
               ) : null}
+              {/* Toutes les habitudes, en liste : le détail est sur chaque fiche. */}
+              <ToneBlock
+                tone="routine"
+                icon={ListIcon}
+                title={t("mine")}
+                titleId="routines-mine"
+                aside={<span className="text-sm text-muted tabular-nums">{habits.length}</span>}
+                className="pb-3"
+              >
+                <ul className="flex flex-col pt-2">
+                  {habits.map((habit) => (
+                    <li key={habit.id}>
+                      <HabitCard habit={habit} />
+                    </li>
+                  ))}
+                </ul>
+              </ToneBlock>
             </LinkedBlocks>
           </div>
-
-          <section aria-labelledby="routines-mine" className="flex flex-col gap-4">
-            <div className="flex items-baseline justify-between">
-              <h2 id="routines-mine" className="font-display text-xl font-semibold tracking-tight">
-                {t("mine")}
-              </h2>
-              <span className="rounded-full bg-module-routine/12 px-2.5 py-0.5 text-xs font-semibold text-module-routine tabular-nums">
-                {habits.length}
-              </span>
-            </div>
-            {/* Rangée horizontale (la carte suivante dépasse à droite) : les cartes, à bordure seule,
-                sont reliées par un col au trait. */}
-            <ul
-              aria-label={t("mine")}
-              className="-mx-5 flex snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] items-center overflow-x-auto px-5 pb-1 md:-mx-8 md:scroll-px-8 md:px-8 [&::-webkit-scrollbar]:hidden"
-            >
-              {habits.map((habit, index) => (
-                <li key={habit.id} className="flex shrink-0 items-center">
-                  {index > 0 ? <OutlineNeckX /> : null}
-                  <div className="w-72 snap-start">
-                    <HabitCard habit={habit} />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
         </>
       )}
 

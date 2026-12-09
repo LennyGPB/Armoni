@@ -7,9 +7,9 @@ import { useEffect, useId, useRef, useState, useTransition, type KeyboardEvent }
 import { AddActionButton } from "@/components/ui/add-action-button";
 import { BareInput } from "@/components/ui/bare-input";
 import { Button } from "@/components/ui/button";
-import { CheckIcon, ChevronDownIcon, StarIcon } from "@/components/ui/icons";
-import { InfoGroup, InfoRow } from "@/components/ui/info-group";
+import { BookIcon, CheckIcon, ChevronDownIcon, StarIcon } from "@/components/ui/icons";
 import { LiquidTube } from "@/components/ui/liquid-tube";
+import { ToneBlock } from "@/components/ui/tone-block";
 import { cn } from "@/lib/utils";
 
 import { addBook, setRating, setReadingStatus, updateProgress } from "../actions";
@@ -27,7 +27,7 @@ function useRun() {
   return [pending, run] as const;
 }
 
-/** Carte de progression : tube liquide, pourcentage, soirs restants, page atteinte. */
+/** Bloc progression : pourcentage, tube liquide, page atteinte (et soirs restants). */
 export function ProgressPanel(props: {
   bookId: string;
   title: string;
@@ -49,18 +49,18 @@ export function ProgressPanel(props: {
     parsedPage !== props.progressPages;
 
   return (
-    <section
-      aria-labelledby={`${uid}-title`}
-      className="flex flex-col gap-5 rounded-[1.75rem] border border-border bg-surface/70 p-5 inset-shadow-glass backdrop-blur-md"
-    >
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id={`${uid}-title`} className="text-sm text-soft">
-          {t("detail.progress")}
-        </h2>
-        <span className="font-display text-3xl leading-none font-semibold text-module-read tabular-nums">
+    <ToneBlock
+      tone="read"
+      icon={BookIcon}
+      title={t("detail.progress")}
+      titleId={`${uid}-title`}
+      aside={
+        <span className="font-display text-xl font-semibold text-module-read tabular-nums">
           {t("progress", { percent: props.progress })}
         </span>
-      </div>
+      }
+      className="flex flex-col gap-4 pb-4"
+    >
       <LiquidTube
         percent={props.progress}
         tone="read"
@@ -68,13 +68,8 @@ export function ProgressPanel(props: {
         label={t("progressLabel", { title: props.title })}
         valueText={t("progress", { percent: props.progress })}
       />
-      {props.eveningsLeft !== null ? (
-        <p className="self-start rounded-full bg-module-read/12 px-3 py-1 text-sm text-soft">
-          {t("eveningsLeft", { count: props.eveningsLeft })}
-        </p>
-      ) : null}
       <form
-        className="flex items-end gap-3 border-t border-border pt-4"
+        className="flex items-end gap-3"
         onSubmit={(event) => {
           event.preventDefault();
           if (pageValid)
@@ -82,7 +77,7 @@ export function ProgressPanel(props: {
         }}
       >
         <div className="flex min-w-0 flex-1 items-baseline gap-2">
-          <div className="w-24">
+          <div className="w-20">
             <BareInput
               id={`${uid}-page`}
               label={t("detail.pageInput")}
@@ -92,60 +87,59 @@ export function ProgressPanel(props: {
               onChange={(event) => setPage(event.target.value.replace(/\D/g, ""))}
             />
           </div>
-          {props.pageCount ? (
-            <span className="truncate text-sm text-muted">
-              {t("detail.ofPages", { count: props.pageCount })}
-            </span>
-          ) : null}
+          <span className="truncate text-sm text-muted">
+            {[
+              props.pageCount ? t("detail.ofPages", { count: props.pageCount }) : null,
+              props.eveningsLeft !== null ? t("eveningsLeft", { count: props.eveningsLeft }) : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </span>
         </div>
-        <Button type="submit" size="sm" disabled={!pageValid} loading={pending}>
-          {t("detail.save")}
-        </Button>
+        {/* Le bouton n'apparaît que quand la page a changé. */}
+        {pageValid ? (
+          <Button type="submit" size="sm" loading={pending}>
+            {t("detail.save")}
+          </Button>
+        ) : null}
       </form>
-    </section>
+    </ToneBlock>
   );
 }
 
-/** Note (étoiles), dans une carte. */
-export function RatingPanel(props: { bookId: string; rating: number | null }) {
+/** Ta note : cinq étoiles discrètes sous l'auteur. Un second tap sur la même étoile l'efface. */
+export function RatingStars(props: { bookId: string; rating: number | null }) {
   const t = useTranslations("reading");
   const [pending, run] = useRun();
 
   return (
-    <InfoGroup>
-      <InfoRow label={t("detail.rating")}>
-        <div role="group" aria-label={t("detail.rating")} className="-my-2 -mr-2 flex">
-          {[1, 2, 3, 4, 5].map((value) => {
-            const active = props.rating !== null && value <= props.rating;
-            return (
-              <button
-                key={value}
-                type="button"
-                aria-label={t("detail.rateLabel", { count: value })}
-                aria-pressed={props.rating === value}
-                disabled={pending}
-                onClick={() =>
-                  run(() =>
-                    setRating({
-                      bookId: props.bookId,
-                      rating: props.rating === value ? null : value,
-                    }),
-                  )
-                }
-                className="grid size-10 place-items-center rounded-full transition-[scale] duration-200 outline-none hover:scale-110 focus-visible:outline-2 focus-visible:outline-accent active:scale-90 motion-reduce:transition-none"
-              >
-                <StarIcon
-                  className={cn(
-                    "size-6",
-                    active ? "fill-module-read text-module-read" : "text-fg/25",
-                  )}
-                />
-              </button>
-            );
-          })}
-        </div>
-      </InfoRow>
-    </InfoGroup>
+    <div role="group" aria-label={t("detail.rating")} className="-ml-1.5 flex">
+      {[1, 2, 3, 4, 5].map((value) => {
+        const active = props.rating !== null && value <= props.rating;
+        return (
+          <button
+            key={value}
+            type="button"
+            aria-label={t("detail.rateLabel", { count: value })}
+            aria-pressed={props.rating === value}
+            disabled={pending}
+            onClick={() =>
+              run(() =>
+                setRating({
+                  bookId: props.bookId,
+                  rating: props.rating === value ? null : value,
+                }),
+              )
+            }
+            className="grid size-9 place-items-center rounded-full transition-[scale] duration-200 outline-none hover:scale-110 focus-visible:outline-2 focus-visible:outline-accent active:scale-90 motion-reduce:transition-none"
+          >
+            <StarIcon
+              className={cn("size-5", active ? "fill-module-read text-module-read" : "text-fg/25")}
+            />
+          </button>
+        );
+      })}
+    </div>
   );
 }
 

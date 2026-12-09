@@ -8,7 +8,6 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { AddActionButton } from "@/components/ui/add-action-button";
 import { BlobPlus } from "@/components/ui/blob-plus";
-import { ChipGroup } from "@/components/ui/chip-group";
 import { FluidEntity } from "@/components/ui/fluid-entity";
 import { ArrowRightIcon, CloseIcon, SparkIcon } from "@/components/ui/icons";
 import { MediaPill } from "@/components/ui/media-pill";
@@ -19,14 +18,12 @@ import { cn } from "@/lib/utils";
 
 import { answerRecommendation, ensureRecommendations, refreshRecommendations } from "../actions";
 import type { RecommendationView } from "../queries";
-import { RECOMMENDATION_CATEGORIES, type RecommendationCategoryKey } from "../types";
 import { AmbientCover, BookCover } from "./book-cover";
 
 type Answer = "add" | "already_read" | "dismiss";
-type Filter = "ALL" | RecommendationCategoryKey;
 
 /**
- * « Pour toi » : filtre par catégorie (puces), rangée de grandes cartes-couvertures,
+ * « Pour toi » : rangée de grandes cartes-couvertures,
  * et une fiche en bas d'écran pour lire la raison et répondre en un tap.
  * Moins de 3 recos actives à l'ouverture → un nouveau lot est généré automatiquement.
  */
@@ -43,7 +40,6 @@ export function RecoSection({
   const [loading, startLoading] = useTransition();
   const [, startAnswer] = useTransition();
   const [failed, setFailed] = useState(false);
-  const [filter, setFilter] = useState<Filter>("ALL");
   const [opened, setOpened] = useState<RecommendationView | null>(null);
   const autoStarted = useRef(false);
 
@@ -75,11 +71,6 @@ export function RecoSection({
   }
 
   const visible = recos.filter((reco) => !hidden.has(reco.id));
-  const categories = RECOMMENDATION_CATEGORIES.filter((key) =>
-    visible.some((reco) => reco.category === key),
-  );
-  const active: Filter = filter !== "ALL" && categories.includes(filter) ? filter : "ALL";
-  const shown = active === "ALL" ? visible : visible.filter((reco) => reco.category === active);
 
   return (
     <section aria-labelledby="reading-recos" className="flex flex-col gap-5">
@@ -108,38 +99,15 @@ export function RecoSection({
       {visible.length === 0 ? (
         <div
           role={loading ? "status" : undefined}
-          className="flex items-center gap-5 rounded-4xl border border-border bg-surface/70 p-6 inset-shadow-glass"
+          className="flex items-center gap-4 rounded-4xl border border-fg/12 p-5"
         >
-          <FluidEntity size="md" lively={loading} className="shrink-0" />
-          <p className="font-display text-lg leading-snug font-semibold tracking-tight text-soft">
-            {loading ? t("loading") : t("empty")}
-          </p>
+          <FluidEntity size="sm" lively={loading} className="shrink-0" />
+          <p className="text-soft">{loading ? t("loading") : t("empty")}</p>
         </div>
       ) : (
         <>
-          {categories.length > 1 ? (
-            <ChipGroup
-              legend={t("categoryLegend")}
-              hideLegend
-              compact
-              options={[
-                { value: "ALL", label: t("all") },
-                ...categories.map((key) => ({ value: key, label: t(`short.${key}`) })),
-              ]}
-              value={[active]}
-              onChange={(next) => {
-                const picked = next[0];
-                if (picked === "ALL") setFilter("ALL");
-                else {
-                  const key = categories.find((category) => category === picked);
-                  if (key) setFilter(key);
-                }
-              }}
-            />
-          ) : null}
-
-          <SnapCarousel key={active} label={t("title")} itemClassName="w-56">
-            {shown.map((reco, index) => (
+          <SnapCarousel label={t("title")} itemClassName="w-56">
+            {visible.map((reco, index) => (
               <RecoCard
                 key={reco.id}
                 reco={reco}

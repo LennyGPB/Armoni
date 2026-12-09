@@ -9,7 +9,6 @@ import { HomeSkeleton } from "@/components/layout/page-skeletons";
 import { ReviewCard } from "@/components/review/review-card";
 import { CheckinCta } from "@/components/daily/checkin-cta";
 import { DayProgram } from "@/components/daily/day-program";
-import { OutlineNeck } from "@/components/daily/liquid-neck";
 import { ModuleCard } from "@/components/home/module-card";
 import { HomeProgress, HomeProgressSkeleton } from "@/components/progress/home-progress";
 import { PageBackdrop } from "@/components/ui/page-backdrop";
@@ -33,8 +32,8 @@ const enabledHas = (modules: { key: string }[], key: string) =>
   modules.some((module) => module.key === key);
 
 /**
- * Accueil : le brief du matin (programme du jour, ou check-in le soir), la progression,
- * puis les modules.
+ * Accueil : le brief, ce qu'il y a à faire aujourd'hui (ou le check-in le soir, en tête),
+ * les modules, puis un rappel de progression.
  */
 export default function HomePage({ searchParams }: PageProps<"/">) {
   // Le squelette s'affiche dès le tap (coquille préchargée) ; le contenu arrive en flux.
@@ -112,6 +111,16 @@ async function HomeContent({ searchParams }: Pick<PageProps<"/">, "searchParams"
       <PageBackdrop />
 
       <div className="flex flex-col gap-12">
+        {/* Le soir, une seule chose à faire : le check-in passe en tête. */}
+        {showCheckin ? (
+          <section
+            aria-label={t("brief.today")}
+            className="rounded-4xl bg-surface p-6 inset-shadow-glass"
+          >
+            <CheckinCta steps={checkin.steps} autoOpen={askCheckin} />
+          </section>
+        ) : null}
+
         {/* Dimanche soir → lundi soir : la revue de la semaine, tant qu'elle n'est pas faite. */}
         <Suspense fallback={null}>
           <ReviewCard userId={userId} />
@@ -119,60 +128,51 @@ async function HomeContent({ searchParams }: Pick<PageProps<"/">, "searchParams"
 
         <BriefCard clock={clock} />
 
-        {/* « Aujourd'hui » et la progression : reliés par un col liquide, comme deux gouttes. */}
-        <div className="flex flex-col">
-          <section
-            aria-label={t("brief.today")}
-            className={showCheckin ? "rounded-4xl bg-surface p-6 inset-shadow-glass" : undefined}
-          >
-            {showCheckin ? (
-              <CheckinCta steps={checkin.steps} autoOpen={askCheckin} />
-            ) : (
-              <DayProgram tasks={tasks} overdue={overdue} habits={habits} workout={workout} />
-            )}
+        {/* Le cœur de la page : ce qu'il y a à faire aujourd'hui. */}
+        {showCheckin ? null : (
+          <section aria-label={t("brief.today")}>
+            <DayProgram tasks={tasks} overdue={overdue} habits={habits} workout={workout} />
           </section>
-
-          {/* La progression : niveau, titre, série, quête de la semaine. */}
-          <OutlineNeck className="mx-auto" />
-
-          <Suspense fallback={<HomeProgressSkeleton />}>
-            <HomeProgress userId={userId} />
-          </Suspense>
-        </div>
-      </div>
-
-      <section aria-labelledby="home-modules" className="mt-14 flex flex-col gap-4">
-        <div className="flex items-baseline justify-between">
-          <h2 id="home-modules" className="font-display text-lg font-semibold tracking-tight">
-            {tModules("title")}
-          </h2>
-          <Link href="/modules" className={SECTION_ACTION}>
-            {tModules("manage")}
-          </Link>
-        </div>
-        {enabled.length === 0 ? (
-          <p className="text-sm text-muted">{tModules("none")}</p>
-        ) : (
-          // Rangée horizontale : la carte suivante dépasse à droite, barre de défilement masquée.
-          <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] gap-3 overflow-x-auto px-5 pb-1 md:-mx-8 md:scroll-px-8 md:px-8 [&::-webkit-scrollbar]:hidden">
-            {enabled.map((key) => {
-              const HomeCard = MODULE_SERVER[key]?.HomeCard;
-              if (HomeCard) return <HomeCard key={key} userId={userId} locale={locale} />;
-              return (
-                <ModuleCard
-                  key={key}
-                  tone={MODULES[key].tone}
-                  icon={MODULES[key].icon}
-                  label={lookupMessage(messages, `registry.${key}.name`) ?? key}
-                  title={tModules("soon")}
-                  detail={tModules("soonDetail")}
-                  muted
-                />
-              );
-            })}
-          </div>
         )}
-      </section>
+
+        <section aria-labelledby="home-modules" className="flex flex-col gap-4">
+          <div className="flex items-baseline justify-between">
+            <h2 id="home-modules" className="font-display text-lg font-semibold tracking-tight">
+              {tModules("title")}
+            </h2>
+            <Link href="/modules" className={SECTION_ACTION}>
+              {tModules("manage")}
+            </Link>
+          </div>
+          {enabled.length === 0 ? (
+            <p className="text-sm text-muted">{tModules("none")}</p>
+          ) : (
+            // Rangée horizontale : la carte suivante dépasse à droite, barre de défilement masquée.
+            <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] gap-3 overflow-x-auto px-5 pb-1 md:-mx-8 md:scroll-px-8 md:px-8 [&::-webkit-scrollbar]:hidden">
+              {enabled.map((key) => {
+                const HomeCard = MODULE_SERVER[key]?.HomeCard;
+                if (HomeCard) return <HomeCard key={key} userId={userId} locale={locale} />;
+                return (
+                  <ModuleCard
+                    key={key}
+                    tone={MODULES[key].tone}
+                    icon={MODULES[key].icon}
+                    label={lookupMessage(messages, `registry.${key}.name`) ?? key}
+                    title={tModules("soon")}
+                    detail={tModules("soonDetail")}
+                    muted
+                  />
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* La progression en rappel : le détail est dans son onglet. */}
+        <Suspense fallback={<HomeProgressSkeleton />}>
+          <HomeProgress userId={userId} />
+        </Suspense>
+      </div>
     </div>
   );
 }
