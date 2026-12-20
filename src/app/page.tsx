@@ -17,7 +17,7 @@ export default function Home() {
         <div className="order-2 w-full max-w-xl px-5 text-center wide:order-1 wide:w-auto wide:max-w-none wide:min-w-0 wide:flex-1 wide:px-0 wide:text-left">
           <h1 className="title rise font-display leading-[0.95] font-semibold tracking-[-0.045em]">
             {/* Alignement optique : le T dépasse un peu à gauche, car son pied est en retrait. */}
-            <span className="block wide:-ml-[0.1em]">Ton second</span>{" "}
+            <span className="block wide:-ml-[0.115em]">Ton second</span>{" "}
             <span className="block wide:-ml-[0.024em]">cerveau.</span>
           </h1>
           <p className="rise mt-4 text-lg text-soft [animation-delay:120ms] sm:text-2xl wide:mt-[2svh] wide:-ml-[0.08em] wide:text-[clamp(1.05rem,1.6vw,1.6rem)]">
