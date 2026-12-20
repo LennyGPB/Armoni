@@ -9,9 +9,9 @@ import {
   type ModuleKey as ActionModuleKey,
 } from "./schemas";
 
-/** Les miroirs côté client doivent rester alignés sur les enums Prisma. */
-type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
-const enumsInSync: Same<ItemTypeKey, ItemType> & Same<ActionModuleKey, ModuleKey> = true;
+/** Les miroirs côté client restent dans les enums Prisma (la base en a d'autres, pour l'app mobile). */
+type Within<A, B> = [A] extends [B] ? true : never;
+const enumsInSync: Within<ItemTypeKey, ItemType> & Within<ActionModuleKey, ModuleKey> = true;
 void enumsInSync;
 
 type ItemDraft = Omit<Prisma.ItemCreateManyInput, "userId" | "sourceDumpId">;

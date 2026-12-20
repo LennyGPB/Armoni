@@ -8,6 +8,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { IDENTITIES, isKnownOption, readRhythm } from "@/lib/profile/options";
 import { buildSteps, isOnboardingStep } from "@/lib/profile/steps";
+import { knownModules } from "@/modules/keys";
 import { MODULE_KEYS, readRoutinesSettings, type ModuleAnswers } from "@/modules/registry";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,7 +40,7 @@ export default async function OnboardingPage() {
     user?.modules.some((module) => module.key === key && module.enabled),
   );
   const moduleAnswers: OnboardingInitial["moduleAnswers"] = {};
-  for (const row of user?.modules ?? []) {
+  for (const row of knownModules(user?.modules ?? [])) {
     if (typeof row.settings === "object" && row.settings && !Array.isArray(row.settings)) {
       moduleAnswers[row.key] = row.settings as ModuleAnswers;
     }

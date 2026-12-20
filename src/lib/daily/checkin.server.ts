@@ -9,6 +9,7 @@ import { getHabitViews } from "@/modules/routines/service";
 import { getWeek } from "@/modules/sport/service";
 import { getFoodOverview } from "@/modules/food/service";
 
+import { knownModules } from "@/modules/keys";
 import { getDayTasks } from "./tasks.server";
 
 export type CheckinData = { done: boolean; steps: CheckinStep[] };
@@ -42,7 +43,7 @@ export async function getCheckinData(clock: UserClock): Promise<CheckinData> {
   return {
     done: existing !== null,
     steps: buildCheckinSteps({
-      modules: modules.map((module) => module.key),
+      modules: knownModules(modules).map((module) => module.key),
       currentBook: current?.book ?? null,
       todoTasks: tasks
         .filter((task) => task.status === "TODO")

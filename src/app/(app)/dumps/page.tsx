@@ -9,6 +9,7 @@ import { Chip, type ChipTone } from "@/components/ui/chip";
 import type { DumpStatus } from "@/generated/prisma/enums";
 import { proposedActionsSchema } from "@/lib/ai/dump/schemas";
 import { auth } from "@/lib/auth";
+import { isModuleKey } from "@/modules/keys";
 import { prisma } from "@/lib/prisma";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -88,9 +89,12 @@ export default async function DumpsPage() {
                       <ul className="flex flex-wrap gap-2">
                         {dump.items.map((item) => (
                           <li key={item.id}>
-                            <Chip tone={moduleTone(item.module)} className="max-w-full">
+                            <Chip
+                              tone={moduleTone(isModuleKey(item.module) ? item.module : null)}
+                              className="max-w-full"
+                            >
                               <span className="truncate">
-                                {item.module
+                                {isModuleKey(item.module)
                                   ? tDump(`moduleNames.${item.module}`)
                                   : tDump("general")}
                                 {" · "}

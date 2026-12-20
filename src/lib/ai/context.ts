@@ -6,6 +6,7 @@ import type { ToneKey } from "@/lib/profile/options";
 import { defaultCurrency, readBudgetCurrency } from "@/modules/registry";
 
 import { formatUserContext } from "./context-format";
+import { knownModules } from "@/modules/keys";
 import type { DumpUserContext } from "./dump/run";
 
 /**
@@ -51,7 +52,7 @@ export async function getUserContext(
     rhythm: user.profile?.rhythm,
     tone,
     // Habitudes (module Routines) : la table `Habit` fait foi.
-    modules: user.modules.map((module) =>
+    modules: knownModules(user.modules).map((module) =>
       module.key === "ROUTINES"
         ? {
             ...module,

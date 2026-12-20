@@ -21,6 +21,7 @@ import { getUserClock } from "@/lib/daily/clock";
 import { isAfterLocalTime } from "@/lib/daily/day";
 import { getDayTasks, getOverdueTasks } from "@/lib/daily/tasks.server";
 import { prisma } from "@/lib/prisma";
+import { isModuleKey } from "@/modules/keys";
 import { MODULES } from "@/modules/registry";
 import { MODULE_SERVER } from "@/modules/registry.server";
 import { getHabitViews } from "@/modules/routines/service";
@@ -99,7 +100,7 @@ async function HomeContent({ searchParams }: Pick<PageProps<"/">, "searchParams"
         }
       : null;
   // Ordre choisi sur la page Modules (glisser-déposer).
-  const enabled = modules.map((m) => m.key);
+  const enabled = modules.map((m) => m.key).filter(isModuleKey);
   // Après l'heure du check-in (ou depuis la notification), tant qu'il n'est pas fait.
   const askCheckin = params.checkin === "1";
   const showCheckin =

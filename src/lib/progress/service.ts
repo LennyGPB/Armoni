@@ -29,7 +29,7 @@ import {
   type QuestState,
   type WeekData,
 } from "./quests";
-import { XP_RULES, type XpSourceKey } from "./rules";
+import { isXpSource, XP_RULES, type XpSourceKey } from "./rules";
 import { globalStreak, type GlobalStreak } from "./streak";
 import { isAccentKey, type AccentKey } from "./themes";
 
@@ -187,14 +187,20 @@ export const syncProgress = cache(async (userId: string): Promise<SyncResult> =>
       };
     });
 
+  // Quêtes de l'app mobile (humeur, nuits) : le web ne sait pas les mesurer, il n'y touche pas.
+  const known = new Set(quests.map((quest) => quest.id));
+  const foreign = new Set(questRows.filter((row) => !known.has(row.id)).map((row) => row.id));
   const plan = planLedger({
-    existing: existing.map((event) => ({
-      source: event.source,
-      key: event.sourceKey,
-      day: dbDateToDay(event.day),
-      amount: event.amount,
-      revoked: event.revokedAt !== null,
-    })),
+    existing: existing
+      .filter(isXpSource)
+      .filter((event) => event.source !== "QUEST" || !foreign.has(event.sourceKey))
+      .map((event) => ({
+        source: event.source,
+        key: event.sourceKey,
+        day: dbDateToDay(event.day),
+        amount: event.amount,
+        revoked: event.revokedAt !== null,
+      })),
     facts: [...collected.facts, ...questFacts],
     windowStart: from,
     startDay,
@@ -283,7 +289,11 @@ export const syncProgress = cache(async (userId: string): Promise<SyncResult> =>
   }
 
   const streak = globalStreak(
-    activeDays(events.map((e) => ({ source: e.source, day: dbDateToDay(e.day), revoked: false }))),
+    activeDays(
+      events
+        .filter(isXpSource)
+        .map((e) => ({ source: e.source, day: dbDateToDay(e.day), revoked: false })),
+    ),
     today,
   );
 
@@ -502,7 +512,7 @@ export async function pendingFeedback(userId: string): Promise<XpFeedback> {
   });
   const info = levelInfo(sync.xp, sync.level);
   return {
-    gains,
+    gains: gains.filter(isXpSource),
     xp: sync.xp,
     level: info.level,
     ratio: info.ratio,

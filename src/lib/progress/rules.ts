@@ -20,6 +20,16 @@ export const XP_SOURCES = [
 ] as const;
 export type XpSourceKey = (typeof XP_SOURCES)[number];
 
+/**
+ * Les gains que le web sait recalculer. Ceux de l'app mobile (humeur, nuits…) existent aussi en
+ * base : ils comptent dans l'XP, mais le web ne doit jamais les annuler faute de les connaître.
+ */
+export function isXpSource<T extends { source: string }>(
+  event: T,
+): event is T & { source: XpSourceKey } {
+  return (XP_SOURCES as readonly string[]).includes(event.source);
+}
+
 type Rule = {
   /** XP de base (une quête porte sa propre récompense). */
   xp: number;

@@ -9,6 +9,7 @@ import { MODULE_SERVER } from "@/modules/registry.server";
 import type { UserClock } from "./clock";
 import { dayToDbDate, localInstant, shiftDay, type LocalDay } from "./day";
 import type { BriefFacts } from "./facts-schema";
+import { knownModules } from "@/modules/keys";
 import { getDayTasks, getOverdueTasks } from "./tasks.server";
 
 const answersSchema = z.object({ postponed: z.array(z.string()).optional() }).catch({});
@@ -32,7 +33,7 @@ export async function collectBriefFacts(clock: UserClock, day: LocalDay): Promis
   ]);
 
   const sections = await Promise.all(
-    modules.map(async ({ key }) => {
+    knownModules(modules).map(async ({ key }) => {
       const definition = MODULE_SERVER[key];
       if (!definition) return null;
       // Une section en échec ne doit pas priver l'utilisateur de son brief.
