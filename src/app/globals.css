@@ -28,7 +28,7 @@ html {
 /* ─── Scène ─────────────────────────────────────────────── */
 
 .scene {
-  width: max(240px, min(100vw - 12px, 100svh - 390px, 640px));
+  width: max(240px, min(100vw - 12px, 100svh - 370px, 640px));
   touch-action: pan-y;
 
   @variant wide {
