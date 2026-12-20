@@ -2,64 +2,35 @@ import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
 import { Inter, Outfit } from "next/font/google";
-import { NextIntlClientProvider } from "next-intl";
-import { Suspense } from "react";
 
-import { PreferenceScript } from "@/components/layout/preference-script";
-import { PreferenceSync } from "@/components/layout/preference-sync";
-import { FluidEntity } from "@/components/ui/fluid-entity";
-import { defaultLocale } from "@/i18n/config";
+import { SITE_URL } from "@/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 
+const title = "Armoni · Ton second cerveau";
+const description =
+  "Dis-lui tout, il range : budget, repas, sport, lecture, voyages, habitudes. Une seule app.";
+
 export const metadata: Metadata = {
-  title: { default: "FLUID", template: "%s · FLUID" },
-  applicationName: "FLUID",
+  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
+  title: { default: title, template: "%s · Armoni" },
+  description,
+  applicationName: "Armoni",
+  openGraph: { title, description, siteName: "Armoni", locale: "fr_FR", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
   viewportFit: "cover",
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  colorScheme: "dark",
+  themeColor: "#000000",
 };
 
-/**
- * Layout racine 100 % statique (Cache Components) :
- * - thème et `lang` posés avant le paint par PreferenceScript (cookies) ;
- * - tout ce qui dépend de la requête (langue, session) est rendu sous <Suspense>.
- */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang={defaultLocale}
-      className={`${inter.variable} ${outfit.variable}`}
-      suppressHydrationWarning
-    >
-      <head>
-        <PreferenceScript />
-      </head>
-      <body className="min-h-dvh bg-bg font-sans text-fg antialiased">
-        <Suspense fallback={<Splash />}>
-          <NextIntlClientProvider>
-            <PreferenceSync />
-            {children}
-          </NextIntlClientProvider>
-        </Suspense>
-      </body>
+    <html lang="fr" className={`${inter.variable} ${outfit.variable}`}>
+      <body className="bg-bg font-sans text-fg antialiased">{children}</body>
     </html>
-  );
-}
-
-function Splash() {
-  return (
-    <div className="grid min-h-dvh place-items-center">
-      <FluidEntity size="md" />
-    </div>
   );
 }
