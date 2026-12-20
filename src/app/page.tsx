@@ -16,8 +16,8 @@ export default function Home() {
       <main className="flex flex-1 flex-col items-center justify-center wide:flex-row wide:justify-between wide:gap-4 wide:pr-[2vw] wide:pl-[5vw]">
         <div className="order-2 w-full max-w-xl px-5 text-center wide:order-1 wide:w-auto wide:max-w-none wide:min-w-0 wide:flex-1 wide:px-0 wide:text-left">
           <h1 className="title rise font-display leading-[0.95] font-semibold tracking-[-0.045em]">
-            {/* Marges négatives : le bord des lettres tombe pile sur celui des boutons. */}
-            <span className="block wide:-ml-[0.019em]">Ton second</span>{" "}
+            {/* Alignement optique : le T dépasse un peu à gauche, car son pied est en retrait. */}
+            <span className="block wide:-ml-[0.075em]">Ton second</span>{" "}
             <span className="block wide:-ml-[0.024em]">cerveau.</span>
           </h1>
           <p className="rise mt-4 text-lg text-soft [animation-delay:120ms] sm:text-2xl wide:mt-[2svh] wide:-ml-[0.08em] wide:text-[clamp(1.05rem,1.6vw,1.6rem)]">
